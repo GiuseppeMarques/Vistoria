@@ -174,7 +174,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v172</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v173</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -211,6 +211,7 @@
           <option value="1">Risco 1</option><option value="2">Risco 2</option><option value="3">Risco 3</option>
           <option value="4">Risco 4</option><option value="5">Risco 5</option>
         </select>
+        <select id="edifFiltroOcup" onchange="renderEdificacoes()" style="width:auto"><option value="">Ocupação: todas</option><option value="desoc">🏚️ Desocupadas/desativadas</option><option value="semf">❌ Ativas sem F vigente (notificar)</option></select>
         <select id="edifFiltroMunicipio" onchange="renderEdificacoes()" style="width:auto"><option value="">Município: todos</option></select>
         <select id="edifFiltroBairro" onchange="renderEdificacoes()" style="width:auto"><option value="">Bairro: todos</option></select>
         <select id="edifFiltroRota" onchange="renderEdificacoes()" style="width:auto"><option value="">Rota: todas</option></select>
@@ -1761,6 +1762,11 @@ function renderEdificacoes(){
   var fBairro = document.getElementById('edifFiltroBairro').value;
   var fMostrarForaComp = document.getElementById('edifFiltroForaComp').checked;
   var fFalta = document.getElementById('edifFiltroFalta').checked;
+  var selOcup = document.getElementById('edifFiltroOcup'), fOcup = selOcup.value;
+  var qDesoc = 0, qSemF = 0;
+  todas.forEach(function(e){ var df = dosFunc(e); if(df.desocupada) qDesoc++; else if(df.vencido || df.semFunc) qSemF++; });
+  selOcup.options[1].text = '🏚️ Desocupadas/desativadas ('+qDesoc+')';
+  selOcup.options[2].text = '❌ Ativas sem F vigente, notificar ('+qSemF+')';
   var qtdFalta = todas.filter(function(e){ return dadosFaltando(e).length; }).length;
   document.getElementById('edifFaltaQtd').textContent = '('+qtdFalta+')';
   var ordenacao = document.getElementById('edifOrdenacao').value;
@@ -1778,6 +1784,7 @@ function renderEdificacoes(){
     if(rotaSel && ordemRota[e.id]==null) return false;
     if(e.competencia==='fora' && !fMostrarForaComp) return false;
     if(fFalta && !dadosFaltando(e).length) return false;
+    if(fOcup){ var dfo = dosFunc(e); if(fOcup==='desoc' && !dfo.desocupada) return false; if(fOcup==='semf' && (dfo.desocupada || !(dfo.vencido || dfo.semFunc))) return false; }
     if(fRisco && String(riscoEfetivo(e)||'')!==fRisco) return false;
     if(fMunicipio && (e.municipio||'')!==fMunicipio) return false;
     if(fBairro && (e.bairro||'')!==fBairro) return false;
@@ -2665,6 +2672,15 @@ function ntfMostrarPrevia(){
   document.getElementById('ntfPrevia').innerHTML = h;
   document.getElementById('ntfBtnAplicar').style.display = (plano.criar.length || comPreench.length || plano.func.length) ? '' : 'none';
 }
+// o BI não tem campo de ocupação: só marca "desocupada/desativada" quando o nome vem assim (ex.: "(Desativado)")
+function ntfMarcarDesocupadasPorNome(db, agora){
+  var n = 0;
+  (db.edificacoes||[]).forEach(function(e){
+    var m = /desativad|desocupad/i.exec(e.nome||''); if(!m || e.desocupada || e.desocupadaManual===false) return;
+    e.desocupada = true; e.situacaoOcupacao = /desativad/i.test(m[0]) ? 'desativada' : 'desocupada'; e.desocupadaOrigem = 'nome no BI'; e.atualizadoEm = agora; n++;
+  });
+  return n;
+}
 function ntfAplicar(){
   var db = loadDB(), plano = ntfPlanejar(db, ntfLinhas), agora = new Date().toISOString();
   plano.criar.forEach(function(d){
@@ -2693,10 +2709,11 @@ function ntfAplicar(){
   var nFunc = 0;
   plano.func.forEach(function(a){ if(ntfGravarFunc(a.e, a.r, agora)){ a.e.atualizadoEm = agora; nFunc++; } });
   db.funcBIAtualizadoEm = agora;
+  var nDes = ntfMarcarDesocupadasPorNome(db, agora);
   saveDB(db);
   document.getElementById('modalImportarNotificacao').style.display = 'none';
   renderEdificacoes();
-  alert('Importação concluída: '+plano.criar.length+' nova(s), '+plano.atualizar.filter(function(a){return a.preencher.length;}).length+' completada(s) e '+nFunc+' funcionamento(s) atualizado(s) pelo BI. O que veio da notificação aparece como "a conferir".');
+  alert('Importação concluída: '+plano.criar.length+' nova(s), '+plano.atualizar.filter(function(a){return a.preencher.length;}).length+' completada(s) e '+nFunc+' funcionamento(s) atualizado(s) pelo BI.'+(nDes?' '+nDes+' marcada(s) como desocupada/desativada pelo nome.':'')+' O que veio da notificação aparece como "a conferir".');
 }
 function conferirEdifQuartel(){
   if(!edifEmEdicaoId) return;
@@ -3127,6 +3144,7 @@ function salvarFormEdif(){
     blocos: efBlocos,
     grauRisco: document.getElementById('ef-risco').value || null,
     desocupada: document.getElementById('ef-desocupada').checked,
+    desocupadaManual: document.getElementById('ef-desocupada').checked ? true : (/desativad|desocupad/i.test(document.getElementById('ef-nome').value) ? false : undefined),
     vigenciaFuncionamento: {
       situacao: linhaFuncAtual ? 'possui' : 'nao_possui',
       protocolo: linhaFuncAtual ? (linhaFuncAtual.num||'') : '',
