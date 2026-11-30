@@ -174,7 +174,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v173</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v174</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -2674,10 +2674,16 @@ function ntfMostrarPrevia(){
 }
 // o BI não tem campo de ocupação: só marca "desocupada/desativada" quando o nome vem assim (ex.: "(Desativado)")
 function ntfMarcarDesocupadasPorNome(db, agora){
-  var n = 0;
+  var n = 0, porRe = {};
+  // no BI o e-SCI marca assim: nome começando com "(Desativado)" ou "(Desocupada)"
+  (ntfLinhas||[]).forEach(function(row){
+    var re = String(ntfCampo(row,'re')||'').trim(), m = /^\s*\((desativad|desocupad)[oa]?\)/i.exec(String(ntfCampo(row,'nome')||''));
+    if(re && m) porRe[re] = m[1];
+  });
   (db.edificacoes||[]).forEach(function(e){
-    var m = /desativad|desocupad/i.exec(e.nome||''); if(!m || e.desocupada || e.desocupadaManual===false) return;
-    e.desocupada = true; e.situacaoOcupacao = /desativad/i.test(m[0]) ? 'desativada' : 'desocupada'; e.desocupadaOrigem = 'nome no BI'; e.atualizadoEm = agora; n++;
+    var t = porRe[e.re] || (/desativad|desocupad/i.exec(e.nome||'')||[])[0];
+    if(!t || e.desocupada || e.desocupadaManual===false) return;
+    e.desocupada = true; e.situacaoOcupacao = /desativad/i.test(t) ? 'desativada' : 'desocupada'; e.desocupadaOrigem = 'nome no BI'; e.atualizadoEm = agora; n++;
   });
   return n;
 }
