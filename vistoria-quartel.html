@@ -174,7 +174,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v174</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v175</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -203,6 +203,8 @@
         <button class="btn" onclick="document.getElementById('xlsxImportInput').click()">📊 Importar Excel</button>
         <button class="btn" style="background:var(--red2)" onclick="abrirImportarESCI()">📥 Importar do e-SCI</button>
         <button class="btn" style="background:var(--red2)" onclick="abrirImportarNotificacao()">📍 Importar notificação</button>
+        <button class="btn" onclick="document.getElementById('cnpjArquivo').click()">🏷️ Importar CNPJs</button>
+        <input type="file" id="cnpjArquivo" accept=".xlsx,.xls,.csv" style="display:none" onchange="cnpjImportar(this)">
         <button class="btn primary" onclick="abrirFormEdif(null)">+ Nova edificação</button>
       </div>
       <div class="toolbar" style="margin-top:-6px">
@@ -211,7 +213,7 @@
           <option value="1">Risco 1</option><option value="2">Risco 2</option><option value="3">Risco 3</option>
           <option value="4">Risco 4</option><option value="5">Risco 5</option>
         </select>
-        <select id="edifFiltroOcup" onchange="renderEdificacoes()" style="width:auto"><option value="">Ocupação: todas</option><option value="desoc">🏚️ Desocupadas/desativadas</option><option value="semf">❌ Ativas sem F vigente (notificar)</option></select>
+        <select id="edifFiltroOcup" onchange="renderEdificacoes()" style="width:auto"><option value="">Ocupação: todas</option><option value="desoc">🏚️ Desocupadas/desativadas</option><option value="semf">❌ Ativas sem F vigente (notificar)</option><option value="semcnpj">🏷️ Sem CNPJ vinculado</option></select>
         <select id="edifFiltroMunicipio" onchange="renderEdificacoes()" style="width:auto"><option value="">Município: todos</option></select>
         <select id="edifFiltroBairro" onchange="renderEdificacoes()" style="width:auto"><option value="">Bairro: todos</option></select>
         <select id="edifFiltroRota" onchange="renderEdificacoes()" style="width:auto"><option value="">Rota: todas</option></select>
@@ -845,6 +847,8 @@
     <input type="text" id="ef-nome" style="margin-bottom:12px">
     <label class="lbl">Ocupação (pode ter mais de uma)</label>
     <div id="ef-ocup-box"></div>
+    <label class="lbl">CNPJs vinculados (pode ter mais de um por RE)</label>
+    <div id="ef-cnpj-box"></div>
     <label class="lbl">Endereço</label>
     <input type="text" id="ef-endereco" style="margin-bottom:12px" placeholder="Rua, número">
     <div class="frow">
@@ -1626,6 +1630,74 @@ function efOcupRender(){ var b=document.getElementById('ef-ocup-box'); if(b) b.i
 function efOcupAdd(){ var i=document.getElementById('ef-ocup-in'); ocupAdd(efOcup, i.value); efOcupRender(); document.getElementById('ef-ocup-in').focus(); }
 function efOcupDel(n){ efOcup.splice(n,1); efOcupRender(); }
 
+// ── CNPJs vinculados à edificação (vários por RE) ──
+var efCnpjs = [];
+function cnpjLimpo(t){ return String(t||'').replace(/\D/g,''); }
+function cnpjFmt(t){ var d = cnpjLimpo(t); return d.length===14 ? d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5') : String(t||''); }
+function cnpjValido(t){
+  var d = cnpjLimpo(t); if(d.length!==14 || /^(\d)\1+$/.test(d)) return false;
+  function dv(n){ var pesos = n===12 ? [5,4,3,2,9,8,7,6,5,4,3,2] : [6,5,4,3,2,9,8,7,6,5,4,3,2], soma = 0; for(var i=0;i<n;i++) soma += Number(d.charAt(i))*pesos[i]; var r = soma%11; return r<2 ? 0 : 11-r; }
+  return dv(12)===Number(d.charAt(12)) && dv(13)===Number(d.charAt(13));
+}
+function cnpjExtrair(v){
+  var txt = (typeof v==='number') ? String(v) : String(v==null?'':v), out = [];
+  if(/^\s*\d{8,13}\s*$/.test(txt)) txt = ('00000000000000'+txt.trim()).slice(-14);   // Excel perde zeros à esquerda
+  (txt.match(/\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}/g)||[]).forEach(function(m){ var d = cnpjLimpo(m); if(out.indexOf(d)<0) out.push(d); });
+  return out;
+}
+function efCnpjRender(){
+  var b = document.getElementById('ef-cnpj-box'); if(!b) return;
+  var h = efCnpjs.map(function(c,i){
+    return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:13px"><span style="flex:1;min-width:0"><b>'+cnpjFmt(c.cnpj)+'</b>'+(c.razao?' · '+String(c.razao).replace(/</g,'&lt;'):'')+(cnpjValido(c.cnpj)?'':' <span style="color:var(--red2)">(dígito verificador inválido)</span>')+(c.origem?' <span class="sub">['+c.origem+']</span>':'')+'</span><button type="button" class="btn" style="width:auto;padding:2px 10px" onclick="efCnpjDel('+i+')">✖</button></div>';
+  }).join('');
+  b.innerHTML = (h || '<div class="sub" style="margin-bottom:6px">Nenhum CNPJ vinculado.</div>')+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"><input type="text" id="ef-cnpj-in" placeholder="CNPJ" inputmode="numeric" style="flex:1;min-width:150px"><input type="text" id="ef-cnpj-razao" placeholder="Razão social (opcional)" style="flex:2;min-width:150px"><button type="button" class="btn" style="width:auto" onclick="efCnpjAdd()">+ Adicionar</button></div>';
+}
+function efCnpjAdd(){
+  var v = document.getElementById('ef-cnpj-in').value, r = document.getElementById('ef-cnpj-razao').value.trim();
+  var lista = cnpjExtrair(v); if(!lista.length){ alert('CNPJ inválido: informe os 14 dígitos.'); return; }
+  lista.forEach(function(d){
+    if(efCnpjs.some(function(c){ return c.cnpj===d; })) return;
+    efCnpjs.push({cnpj:d, razao:(lista.length===1?r:''), origem:'manual'});
+  });
+  efCnpjRender(); document.getElementById('ef-cnpj-in').focus();
+}
+function efCnpjDel(n){ efCnpjs.splice(n,1); efCnpjRender(); }
+// planilha da Malha Fiscal (RE, endereço, CNPJ, razão social) ou qualquer uma com colunas RE e CNPJ
+function cnpjImportar(input){
+  var file = input.files && input.files[0]; if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    try{
+      var ehCsv = /\.csv$/i.test(file.name), linhas = [];
+      var wb = XLSX.read(new Uint8Array(ev.target.result), ehCsv ? {type:'array', raw:true} : {type:'array'});
+      wb.SheetNames.forEach(function(n){ linhas = linhas.concat(XLSX.utils.sheet_to_json(wb.Sheets[n], {defval:'', raw:false})); });
+      var db = loadDB(), agora = new Date().toISOString(), nAdd = 0, nEdif = 0, semRe = [], jaTinha = 0, sins = {re:['re','registro','registro edificacao','numero re','n re'], cnpj:['cnpj','cnpj responsavel','cnpjs','cnpj empresa','cnpj estabelecimento'], razao:['razao social','nome empresarial','empresa','razao']};
+      var porRe = {}; db.edificacoes.forEach(function(e){ if(e.re) porRe[String(e.re).trim().toUpperCase()] = e; });
+      var tocadas = {};
+      linhas.forEach(function(row){
+        var m = {}; Object.keys(row).forEach(function(k){ m[ntfNorm(k)] = row[k]; });
+        var pega = function(ch){ for(var i=0;i<sins[ch].length;i++){ var v = m[sins[ch][i]]; if(v!=null && String(v).trim()!=='') return v; } return ''; };
+        var re = String(pega('re')).trim().toUpperCase(), cn = cnpjExtrair(pega('cnpj')), rz = String(pega('razao')).trim();
+        if(!cn.length) return;
+        var e = porRe[re];
+        if(!e){ if(semRe.length<8 && semRe.indexOf(re||'(sem RE)')<0) semRe.push(re||'(sem RE)'); return; }
+        e.cnpjs = e.cnpjs || [];
+        cn.forEach(function(d){
+          var ex = e.cnpjs.find(function(c){ return c.cnpj===d; });
+          if(ex){ jaTinha++; if(!ex.razao && rz && cn.length===1) ex.razao = rz; return; }
+          e.cnpjs.push({cnpj:d, razao:(cn.length===1?rz:''), origem:'importado '+new Date().toLocaleDateString('pt-BR')}); nAdd++; tocadas[e.id] = 1; e.atualizadoEm = agora;
+        });
+      });
+      nEdif = Object.keys(tocadas).length;
+      saveDB(db); renderEdificacoes();
+      alert('CNPJs importados: '+nAdd+' vinculado(s) em '+nEdif+' edificação(ões); '+jaTinha+' já estavam vinculados.'+(semRe.length?'\nRE não encontrado no app (ex.: '+semRe.join(', ')+').':''));
+    } catch(err){ alert('Não consegui ler essa planilha. Confirme o formato (.xlsx ou .csv) e as colunas RE e CNPJ.'); }
+    input.value = '';
+  };
+  reader.readAsArrayBuffer(file);
+}
+
 function corRisco(r){ return {1:'#34C759',2:'#A8D93A',3:'#FF9F0A',4:'#FF5E3A',5:'#C0272D'}[r] || '#8E8E93'; }
 
 function riscoEfetivo(e){
@@ -1767,6 +1839,7 @@ function renderEdificacoes(){
   todas.forEach(function(e){ var df = dosFunc(e); if(df.desocupada) qDesoc++; else if(df.vencido || df.semFunc) qSemF++; });
   selOcup.options[1].text = '🏚️ Desocupadas/desativadas ('+qDesoc+')';
   selOcup.options[2].text = '❌ Ativas sem F vigente, notificar ('+qSemF+')';
+  selOcup.options[3].text = '🏷️ Sem CNPJ vinculado ('+todas.filter(function(e){ return !(e.cnpjs&&e.cnpjs.length); }).length+')';
   var qtdFalta = todas.filter(function(e){ return dadosFaltando(e).length; }).length;
   document.getElementById('edifFaltaQtd').textContent = '('+qtdFalta+')';
   var ordenacao = document.getElementById('edifOrdenacao').value;
@@ -1784,11 +1857,14 @@ function renderEdificacoes(){
     if(rotaSel && ordemRota[e.id]==null) return false;
     if(e.competencia==='fora' && !fMostrarForaComp) return false;
     if(fFalta && !dadosFaltando(e).length) return false;
-    if(fOcup){ var dfo = dosFunc(e); if(fOcup==='desoc' && !dfo.desocupada) return false; if(fOcup==='semf' && (dfo.desocupada || !(dfo.vencido || dfo.semFunc))) return false; }
+    if(fOcup==='semcnpj' && (e.cnpjs&&e.cnpjs.length)) return false;
+    if(fOcup && fOcup!=='semcnpj'){ var dfo = dosFunc(e); if(fOcup==='desoc' && !dfo.desocupada) return false; if(fOcup==='semf' && (dfo.desocupada || !(dfo.vencido || dfo.semFunc))) return false; }
     if(fRisco && String(riscoEfetivo(e)||'')!==fRisco) return false;
     if(fMunicipio && (e.municipio||'')!==fMunicipio) return false;
     if(fBairro && (e.bairro||'')!==fBairro) return false;
     if(!busca) return true;
+    var buscaNum = busca.replace(/\D/g,'');
+    if(buscaNum.length>=4 && (e.cnpjs||[]).some(function(c){ return String(c.cnpj).indexOf(buscaNum)>=0; })) return true;
     return (e.re||'').toLowerCase().indexOf(busca)>=0 ||
            (e.nome||'').toLowerCase().indexOf(busca)>=0 ||
            (e.municipio||'').toLowerCase().indexOf(busca)>=0 ||
@@ -1837,7 +1913,7 @@ function renderEdificacoes(){
       '<div class="elist-row">'+
         badge+
         '<div style="flex:1;min-width:0">'+
-          '<div class="elist-t">'+(e.nome||'Sem nome')+tagConferir(e)+paradaTag+origemTag+foraCompTag+desocupadaTag+'</div>'+
+          '<div class="elist-t">'+(e.nome||'Sem nome')+tagConferir(e)+paradaTag+origemTag+foraCompTag+desocupadaTag+((e.cnpjs&&e.cnpjs.length)?'<span style="font-size:10px;font-weight:700;color:#34C759;border:1px solid #34C759;border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:middle">🏷️ '+e.cnpjs.length+' CNPJ</span>':'')+'</div>'+
           '<div class="elist-s">'+(e.competencia==='fora' ? (e.competenciaMotivo||'Sem motivo informado') : (e.re||'Sem RE')+(e.bairro?' · '+e.bairro:'')+(e.municipio?' · '+e.municipio:'')+(venc?' · vence '+venc:'')+' · '+hsInfo[0]+' '+hsInfo[1])+'</div>'+
           ultTxt+ocupLinhaCard(ocupLista(e))+(e.obsCampo ? '<div class="elist-s" style="margin-top:3px;white-space:pre-wrap">📝 '+escHtmlCart(e.obsCampo)+'</div>' : '')+tagNaoCumprida(e)+tagFaltando(e)+
         '</div>'+fotoMiniEdif(dbLista, e)+
@@ -3031,6 +3107,7 @@ function abrirFormEdif(id){
   document.getElementById('ef-desocupada').checked = !!(e && e.desocupada);
   document.getElementById('ef-nome').value = e ? (e.nome||'') : '';
   efOcup = ocupLista(e); efOcupRender();
+  efCnpjs = ((e && e.cnpjs)||[]).map(function(c){ return {cnpj:c.cnpj, razao:c.razao||'', origem:c.origem||''}; }); efCnpjRender();
   document.getElementById('ef-endereco').value = e ? (e.endereco||'') : '';
   document.getElementById('ef-bairro').value = e ? (e.bairro||'') : '';
   document.getElementById('ef-municipio').value = e ? (e.municipio||'') : '';
@@ -3127,6 +3204,7 @@ function salvarFormEdif(){
     bairro: document.getElementById('ef-bairro').value.trim(),
     nome: nome,
     ocupacoes: efOcup.slice(), ocupacao: ocupTexto(efOcup),
+    cnpjs: efCnpjs.map(function(c){ return {cnpj:c.cnpj, razao:c.razao||'', origem:c.origem||''}; }),
     endereco: document.getElementById('ef-endereco').value.trim(),
     area: document.getElementById('ef-area').value.trim(),
     altura: document.getElementById('ef-altura').value.trim(),
