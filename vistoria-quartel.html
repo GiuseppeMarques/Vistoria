@@ -174,7 +174,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v171</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v172</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -5875,12 +5875,52 @@ function dividirDesenhar(){
   var db = loadDB(), r = (db.rotas||[]).find(function(x){return x.id===dividirRotaId;}), ov = document.getElementById('modalDividir'); if(!r) return;
   var vs = (r.vistorias||[]).map(function(id){ return db.vistorias.find(function(x){return x.id===id;}); }).filter(function(v){ return v && !v.concluida; });
   var n = vs.filter(function(v){return dividirSel[v.id];}).length;
-  ov.innerHTML = '<div class="modal"><h3>✂️ Dividir "'+r.nome+'"</h3><div class="sub" style="margin-bottom:8px">Marque as paradas que vão para uma nova rota. As demais ficam nesta.</div>'+
+  ov.innerHTML = '<div class="modal"><h3>✂️ Dividir "'+r.nome+'"</h3><div class="sub" style="margin-bottom:8px">Marque as paradas que vão para uma nova rota. As demais ficam nesta.</div>'+dividirSugHtml(db, r, vs)+
     '<div style="max-height:50vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0 8px">'+
     (vs.map(function(v){ var e = db.edificacoes.find(function(x){return x.id===v.edificacaoId;})||{};
       return '<label style="display:flex;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer"><input type="checkbox" '+(dividirSel[v.id]?'checked':'')+' onchange="dividirMarcar(\''+v.id+'\')"><span><b>'+(e.re||'')+'</b> — '+(e.nome||'')+'<br><span class="sub">'+(e.bairro||'')+' · '+(v.tipo==='cartorio'?'Cartório':'Funcionamento')+'</span></span></label>'; }).join('')||'<div class="sub" style="padding:10px">Sem paradas pendentes.</div>')+'</div>'+
     '<div class="btnrow" style="gap:8px;margin-top:10px"><button class="btn" onclick="document.getElementById(\'modalDividir\').style.display=\'none\'">Cancelar</button>'+
     '<button class="btn primary" style="flex:1" onclick="dividirConfirmar()" '+((n&&n<vs.length)?'':'disabled')+'>Mover '+n+' para nova rota</button></div></div>';
+}
+// sugestão automática: se a rota passa do limite, propõe dividir por bairro (mesma lógica dos geradores)
+function dividirSugGrupos(db, vs){
+  if(!vs || vs.length<2) return null;
+  if(!excedeLimiteRota(estimarRota(db, vs))) return null;
+  var g = dividirParadasEmRotas(db, vs);
+  if(!g || g.length<2) return null;
+  g.sort(function(a,b){ return estimarRota(db,b).minutos - estimarRota(db,a).minutos; });
+  return g;
+}
+function dividirSugHtml(db, r, vs){
+  var g = dividirSugGrupos(db, vs);
+  if(!g) return '<div class="sub" style="margin-bottom:8px">✅ Esta rota está dentro do limite ('+ROTA_MAX_EDIF+' edificações e '+(ROTA_MAX_MIN/60)+'h). Divida só se quiser.</div>';
+  var linhas = g.map(function(gr,i){
+    var est = estimarRota(db, gr), bs = [];
+    gr.forEach(function(v){ var e = db.edificacoes.find(function(x){return x.id===v.edificacaoId;}); var b = (e && e.bairro) || 'sem bairro'; if(bs.indexOf(b)<0) bs.push(b); });
+    return '• <b>'+(i===0 ? 'Fica nesta rota' : 'Nova rota '+(i+1))+'</b>: '+est.edificacoes+' edificação(ões), ~'+fmtMinutosRota(est.minutos)+' ('+bs.join(', ')+')';
+  }).join('<br>');
+  return '<div style="background:rgba(10,132,255,.1);border:1px solid rgba(10,132,255,.4);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px"><b>💡 Sugestão: dividir em '+g.length+' rotas (por bairro, sem misturar cidades)</b><br>'+linhas+
+    '<div style="margin-top:8px"><button type="button" class="btn primary" style="width:auto;padding:6px 12px" onclick="dividirAplicarSugestao()">Aplicar sugestão</button></div></div>';
+}
+function dividirAplicarSugestao(){
+  var db = loadDB(), r = (db.rotas||[]).find(function(x){return x.id===dividirRotaId;}); if(!r) return;
+  var vs = (r.vistorias||[]).map(function(id){ return db.vistorias.find(function(x){return x.id===id;}); }).filter(function(v){ return v && !v.concluida; });
+  var g = dividirSugGrupos(db, vs); if(!g) return;
+  if(!confirm('Dividir "'+r.nome+'" em '+g.length+' rotas?\n\nA primeira fica com o nome atual; as outras viram "(parte 2)", "(parte 3)"...')) return;
+  for(var i=1;i<g.length;i++){
+    var ids = g[i].map(function(v){return v.id;});
+    var nova = {id:novoId('rota'), nome:r.nome+' (parte '+(i+1)+')', data:r.data||'', vistorias:ids, modelo:modeloRota(db, r), distanciaEstimadaKm:0, ordemOtimizada:true, atualizadoEm:new Date().toISOString()};
+    ['origem','rotaFixaId','mesRef'].forEach(function(k){ if(r[k]!==undefined) nova[k]=r[k]; });
+    r.vistorias = r.vistorias.filter(function(id){ return ids.indexOf(id)<0; });
+    db.rotas.push(nova);
+    ids.forEach(function(id){ var v = db.vistorias.find(function(x){return x.id===id;}); if(v) v.rotaId = nova.id; });
+    reordenarRota(db, nova);
+  }
+  reordenarRota(db, r);
+  saveDB(db);
+  document.getElementById('modalDividir').style.display='none';
+  renderRotas();
+  if(typeof qmap!=='undefined' && qmap) renderQMapaConteudo();
 }
 function dividirConfirmar(){
   var db = loadDB(), r = (db.rotas||[]).find(function(x){return x.id===dividirRotaId;}); if(!r) return;
