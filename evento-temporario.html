@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evento Temporário — CBMSC</title>
+<link rel="icon" id="fIcon" type="image/svg+xml" href="#">
+<link rel="manifest" id="mLink" href="#">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Evento CBMSC">
+<meta name="theme-color" content="#B71C1C">
+<script>
+(function(){
+  var ic='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIwIiBmaWxsPSIjQjcxQzFDIi8+PHJlY3QgeD0iMjYiIHk9IjIwIiB3aWR0aD0iNDgiIGhlaWdodD0iNjIiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMzgiIHk9IjE0IiB3aWR0aD0iMjQiIGhlaWdodD0iMTQiIHJ4PSI0IiBmaWxsPSIjOGExNDE0Ii8+PGcgc3Ryb2tlPSIjQjcxQzFDIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PGxpbmUgeDE9IjM0IiB5MT0iNDIiIHgyPSI2NiIgeTI9IjQyIi8+PGxpbmUgeDE9IjM0IiB5MT0iNTUiIHgyPSI2NiIgeTI9IjU1Ii8+PGxpbmUgeDE9IjM0IiB5MT0iNjgiIHgyPSI1MiIgeTI9IjY4Ii8+PC9nPjxwYXRoIGQ9Ik01NiA2NCBMNjEgNzAgTDcwIDU4IiBmaWxsPSJub25lIiBzdHJva2U9IiMxYTdhM2MiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+';
+  var p192='data:image/png;base64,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';
+  var p512='data:image/png;base64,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';
+  /* manifesto montado por Blob, de forma síncrona (método que instala certo como app) */
+  var base=location.href.split('#')[0].split('?')[0];
+  var man={name:'Evento Temporário — CBMSC',short_name:'Evento CBMSC',start_url:base,scope:base.replace(/[^\/]*$/,''),display:'standalone',background_color:'#f4f1ea',theme_color:'#B71C1C',
+    icons:[{src:p192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:p512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
+  var mf=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));
+  var fi=document.getElementById('fIcon');if(fi)fi.href=ic;
+  var ml=document.getElementById('mLink');if(ml)ml.href=mf;
+  var al=document.createElement('link');al.rel='apple-touch-icon';al.href=p192;document.head.appendChild(al);
+})();
+</script>
+<style>
+:root{
+  --red:#B71C1C; --red-dark:#8a1414; --ink:#222; --gray:#666; --line:#d8d3c8;
+  --bg:#f4f1ea; --panel:#ffffff; --box:#f2f0ea; --green:#1a7a3c; --amber:#a5670a;
+  --radius:8px;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+header{background:var(--red);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.15);}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px;}
+header .sub{font-size:11.5px;opacity:.9;font-weight:400;margin-top:2px;}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;}
+.toolbar button, .toolbar select{background:#fff;color:var(--red);border:none;border-radius:6px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;}
+.toolbar button:hover{background:#ffe9e5;}
+.toolbar button.ghost{background:rgba(255,255,255,.15);color:#fff;}
+.toolbar button.ghost:hover{background:rgba(255,255,255,.28);}
+.layout{display:grid;grid-template-columns:minmax(420px,1fr) minmax(380px,560px);gap:0;min-height:calc(100vh - 62px);}
+@media (max-width:980px){.layout{grid-template-columns:1fr;}}
+.formcol{padding:22px 26px 80px;overflow-y:auto;}
+.outcol{background:#fbfaf7;border-left:1px solid var(--line);padding:0;position:sticky;top:62px;align-self:start;height:calc(100vh - 62px);overflow-y:auto;}
+fieldset{border:none;margin:0 0 22px;padding:0;}
+legend{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:7px 12px;border-radius:6px;width:100%;margin-bottom:12px;}
+.field{margin-bottom:12px;}
+.field label.title{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px;color:var(--ink);}
+.field input[type=text], .field input[type=number], .field input[type=date], .field input[type=time], .field input[type=email], .field textarea, .field select{
+  width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font-size:13px;font-family:inherit;background:#fff;
+}
+.row{display:flex;gap:12px;}
+.row > div{flex:1;min-width:0;}
+.box{background:var(--box);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;}
+.box .q{font-weight:600;font-size:13px;margin-bottom:6px;}
+.yn{display:flex;gap:16px;margin-bottom:4px;}
+.yn label{font-size:13px;display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:400;}
+.hint{font-size:11px;color:var(--gray);font-style:italic;margin-top:4px;line-height:1.4;}
+.note{font-size:11px;color:var(--gray);font-style:italic;}
+.detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);}
+.detail.show{display:block;}
+.choices label{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;margin:2px 14px 2px 0;font-weight:400;cursor:pointer;}
+.stack .field{margin-bottom:10px;}
+.section-help{font-size:11.5px;color:var(--gray);margin:-6px 0 12px;}
+/* output panel */
+.outhead{background:var(--red);color:#fff;padding:14px 20px;position:sticky;top:0;z-index:2;}
+.outhead h2{margin:0;font-size:14px;}
+.tabs{display:flex;gap:6px;padding:12px 20px 0;background:#fbfaf7;position:sticky;top:48px;z-index:2;border-bottom:1px solid var(--line);}
+.tabs button{background:none;border:none;padding:9px 14px;font-size:12.5px;font-weight:700;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;}
+.tabs button.active{color:var(--red);border-bottom-color:var(--red);}
+.outbody{padding:18px 20px 60px;}
+.porte-badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;color:#fff;margin-bottom:14px;}
+.porte-isento{background:#5a5a5a;}
+.porte-pequeno{background:var(--green);}
+.porte-medio{background:var(--amber);}
+.porte-grande{background:var(--red);}
+.checklist-group{margin-bottom:16px;}
+.checklist-group h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--red-dark);margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px;}
+.checklist-item{display:flex;gap:8px;font-size:13px;padding:5px 0;line-height:1.4;}
+.checklist-item .box-ico{flex:none;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px;}
+.checklist-item .txt b{display:block;}
+.checklist-item .txt .ref{color:var(--gray);font-size:11px;}
+.empty-msg{color:var(--gray);font-size:13px;padding:20px 0;}
+#txtPadrao{white-space:pre-wrap;font-size:13px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;}
+.copybtn{margin-top:10px;background:var(--red);color:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;}
+.copybtn:hover{background:var(--red-dark);}
+.savedbar{display:flex;gap:8px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);font-size:12px;}
+.savedbar select{flex:1;padding:5px 8px;border-radius:6px;border:1px solid var(--line);}
+/* Impressão: o botão Imprimir sai com a classificação, o checklist e o texto padrão;
+   o botão Imprimir anexo (classe printAnexo) sai só com o anexo oficial. */
+@media print{
+  header,.tabs,.savedbar,.toolbar,.formcol,.copybtn{display:none!important;}
+  .layout{display:block;}
+  .outcol{position:static!important;height:auto!important;overflow:visible!important;border:none!important;}
+  body:not(.printAnexo) #tabChecklist, body:not(.printAnexo) #tabTexto{display:block!important;}
+  body:not(.printAnexo) #tabAnexo{display:none!important;}
+  body:not(.printAnexo) #tabTexto{margin-top:18px;}
+}
+footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
+
+.anexo-doc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 26px;font-size:12px;line-height:1.5;}
+.anexo-doc h2{font-size:15px;text-align:center;margin:0 0 2px;}
+.anexo-doc .subt{text-align:center;font-weight:700;margin-bottom:14px;font-size:12.5px;}
+.anexo-doc table{width:100%;border-collapse:collapse;margin-bottom:10px;}
+.anexo-doc td, .anexo-doc th{border:1px solid #999;padding:4px 6px;font-size:11.5px;vertical-align:top;}
+.anexo-doc th{background:#eee;text-align:center;font-weight:700;width:34px;}
+.anexo-doc td.qcell{width:auto;}
+.anexo-doc td.chk{text-align:center;width:34px;cursor:pointer;user-select:none;font-size:13px;}
+.anexo-doc .grouphead td{background:#ddd;font-weight:700;}
+.anexo-doc td.qcell.pend{background:#fff6cc;}
+.anexo-doc td.chk.man{color:#1f4fa3;font-weight:700;}
+.anexo-legenda{font-size:12px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:10px;}
+.anexo-legenda .amostra{display:inline-block;width:14px;height:11px;background:#fff6cc;border:1px solid #d8c47a;vertical-align:middle;margin-right:3px;}
+.anexo-legenda button{margin-top:6px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;}
+@media print{
+  .anexo-legenda{display:none!important;}
+  .anexo-doc td.qcell.pend{background:none!important;}
+  .anexo-doc td.chk.man{color:#000!important;font-weight:400!important;}
+}
+.anexo-doc .idlabel{font-weight:700;font-size:11px;}
+.anexo-doc .idval{font-size:11.5px;min-height:14px;}
+.anexo-doc .secttitle{font-weight:700;font-size:12.5px;margin:14px 0 6px;}
+.anexo-doc td.cab{width:34px;text-align:center;font-weight:700;}
+.anexo-doc table.notas td{font-size:10.5px;}
+.anexo-doc td.nnum{width:22px;text-align:center;}
+.anexo-doc table.saidas th{width:auto;font-size:10px;font-weight:700;}
+.anexo-doc table.saidas td{height:20px;}
+.anexo-doc td.obs{height:54px;font-weight:700;}
+.anexo-doc td.assin{text-align:center;padding-top:26px;font-size:11px;}
+.anexo-doc .termo{border:1px solid #999;padding:8px 10px;}
+.anexo-doc .termo p{margin:0 0 8px;}
+.anexo-doc .sign{margin-top:22px;font-size:11.5px;}
+.anexo-doc .sign .line{border-top:1px solid #333;width:70%;margin-top:36px;padding-top:3px;}
+@media print{
+  body.printAnexo header,body.printAnexo .savedbar,body.printAnexo .tabs,body.printAnexo .outhead,body.printAnexo .formcol,body.printAnexo .copybtn{display:none!important;}
+  body.printAnexo .layout{display:block;}
+  body.printAnexo .outcol{border:none;height:auto;overflow:visible;position:static;}
+  body.printAnexo #tabChecklist,body.printAnexo #tabTexto{display:none!important;}
+  body.printAnexo #tabAnexo{display:block!important;}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Evento Temporário — CBMSC</h1>
+    <div class="sub">Classificação de porte e checklist de documentos — IN 24/CBMSC e normas correlatas</div>
+  </div>
+  <div class="toolbar">
+    <button class="ghost" id="btnNovo">+ Novo</button>
+    <button id="btnSalvar">Salvar</button>
+    <button id="btnExport">Exportar JSON</button>
+    <button id="btnImport">Importar JSON</button>
+    <input type="file" id="fileImport" accept="application/json" style="display:none">
+    <button id="btnImportForm" title="Importar o .csv baixado da planilha de respostas do Formulário Google">Importar Formulário</button>
+    <input type="file" id="fileImportForm" accept=".csv,text/csv" style="display:none">
+    <button id="btnColarWA" title="Colar a mensagem que chegou pelo WhatsApp, enviada pela Triagem do GBM">Colar do WhatsApp</button>
+    <button id="btnImprimir">Imprimir</button>
+  </div>
+</header>
+
+<div id="waModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:10px;padding:18px 20px;width:min(720px,92vw);display:flex;flex-direction:column;gap:10px;">
+    <b style="font-size:15px;">Colar a mensagem do WhatsApp (Triagem do GBM)</b>
+    <span class="note">No WhatsApp do quartel, segure a mensagem do solicitante, toque em Copiar e cole aqui. O evento entra em "Eventos salvos" e abre na tela.</span>
+    <textarea id="waTexto" rows="14" style="width:100%;font-family:inherit;font-size:13px;padding:8px;border:1px solid var(--line);border-radius:6px;"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button id="waCancelar" style="padding:7px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;">Cancelar</button>
+      <button id="waImportar" class="copybtn" style="margin:0;">Importar</button>
+    </div>
+  </div>
+</div>
+
+<div class="savedbar">
+  <span>Eventos salvos:</span>
+  <select id="selSalvos"><option value="">— selecionar —</option></select>
+  <button id="btnAbrir" style="padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;">Abrir</button>
+  <button id="btnExcluir" style="padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;">Excluir</button>
+</div>
+
+<div class="layout">
+  <div class="formcol" id="formcol">
+
+    <fieldset>
+      <legend>1. Identificação do evento</legend>
+      <div class="field"><label class="title">Nome do evento</label><input type="text" id="ev_nome"></div>
+      <div class="field">
+        <label class="title">Tipo de evento</label>
+        <select id="ev_tipo">
+          <option value="">Selecionar…</option>
+          <option>Show musical</option><option>Festa junina</option><option>Feira</option>
+          <option>Evento esportivo</option><option>Evento religioso</option><option>Evento social/corporativo</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div class="field"><label class="title">Observação breve / detalhe do tipo</label><input type="text" id="ev_obs"></div>
+      <div class="box"><div class="q">Haverá cobrança de ingresso?</div>
+        <div class="yn"><label><input type="radio" name="ev_ingresso" value="sim">Sim</label><label><input type="radio" name="ev_ingresso" value="nao">Não</label></div>
+      </div>
+      <div class="box"><div class="q">Quem pode participar do evento?</div>
+        <div class="choices">
+          <label><input type="radio" name="ev_quem" value="aberto">Aberto ao público em geral</label>
+          <label><input type="radio" name="ev_quem" value="residencia">Familiar ou particular, em residência, só para convidados</label>
+          <label><input type="radio" name="ev_quem" value="empresa">De empresa, nas dependências da própria empresa, só funcionários, familiares e convidados</label>
+          <label><input type="radio" name="ev_quem" value="outro">Outro</label>
+        </div>
+        <div class="hint">Usado nas isenções do Art. 6º, II e III da IN 24 (sem cobrança de ingresso).</div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="title">Data início</label><input type="date" id="ev_dataIni"></div>
+        <div class="field"><label class="title">Horário</label><input type="time" id="ev_horaIni"></div>
+        <div class="field"><label class="title">Data encerramento</label><input type="date" id="ev_dataFim"></div>
+        <div class="field"><label class="title">Horário</label><input type="time" id="ev_horaFim"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Local do evento</legend>
+      <div class="row">
+        <div class="field" style="flex:3"><label class="title">Endereço</label><input type="text" id="loc_end"></div>
+        <div class="field"><label class="title">Nº</label><input type="text" id="loc_num"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="title">Bairro</label><input type="text" id="loc_bairro"></div>
+        <div class="field"><label class="title">Cidade</label><input type="text" id="loc_cidade"></div>
+        <div class="field"><label class="title">CEP</label><input type="text" id="loc_cep"></div>
+      </div>
+      <div class="field"><label class="title">Complemento / ponto de referência</label><input type="text" id="loc_compl"></div>
+
+      <div class="box">
+        <div class="q">Se o local já é uma edificação regularizada no CBMSC, informe:</div>
+        <div class="field"><label class="title">RE (Registro da Edificação)</label><input type="text" id="loc_re"></div>
+        <div class="row">
+          <div class="field"><label class="title">Protocolo de Funcionamento do bloco/imóvel</label><input type="text" id="loc_protocolo"></div>
+          <div class="field"><label class="title">Validade</label><input type="date" id="loc_validade"></div>
+        </div>
+      </div>
+      <div class="box"><div class="q">O evento usará somente as áreas já regularizadas conforme o protocolo informado acima?</div>
+        <div class="yn"><label><input type="radio" name="loc_soAreasReg" value="sim">Sim</label><label><input type="radio" name="loc_soAreasReg" value="nao">Não</label></div>
+      </div>
+      <div class="box"><div class="q">Haverá alteração no dimensionamento/eficiência dos SMSCI já existentes?</div>
+        <div class="yn"><label><input type="radio" name="loc_altSMSCI" value="sim">Sim</label><label><input type="radio" name="loc_altSMSCI" value="nao">Não</label></div>
+      </div>
+      <div class="box"><div class="q">O imóvel está regularizado (ou em regularização) com ocupação do grupo F (reunião de público: salão de festas, clube, igreja, ginásio, auditório etc.)?</div>
+        <div class="yn"><label><input type="radio" name="loc_grupoF" value="sim">Sim</label><label><input type="radio" name="loc_grupoF" value="nao">Não</label></div>
+        <div class="hint">Conferir pelo RE no e-SCI. Com "Sim", somente áreas regularizadas e sem alteração dos SMSCI, o evento fica isento (Art. 6º, V da IN 24).</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Responsável pelo evento</legend>
+      <div class="field"><label class="title">Nome / Razão social</label><input type="text" id="resp_nome"></div>
+      <div class="row">
+        <div class="field"><label class="title">CPF/CNPJ</label><input type="text" id="resp_cpf"></div>
+        <div class="field"><label class="title">Telefone</label><input type="text" id="resp_tel"></div>
+      </div>
+      <div class="field"><label class="title">E-mail</label><input type="email" id="resp_email"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Responsável Técnico (RT)</legend>
+      <div class="field"><label class="title">Nome</label><input type="text" id="rt_nome"></div>
+      <div class="row">
+        <div class="field"><label class="title">CPF</label><input type="text" id="rt_cpf"></div>
+        <div class="field"><label class="title">Telefone</label><input type="text" id="rt_tel"></div>
+      </div>
+      <div class="field"><label class="title">Nº de registro no conselho de classe</label><input type="text" id="rt_registro"></div>
+      <div class="field"><label class="title">E-mail</label><input type="email" id="rt_email"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. Características do local e público</legend>
+      <div class="box">
+        <div class="q">Como será o evento</div>
+        <div class="choices">
+          <label><input type="radio" name="car_tipoLocal" value="ar_livre_sem">Ar livre SEM delimitação de área</label>
+          <label><input type="radio" name="car_tipoLocal" value="ar_livre_com">Ar livre COM delimitação de área</label>
+          <label><input type="radio" name="car_tipoLocal" value="coberto_aberto">Coberto e ABERTO nas laterais</label>
+          <label><input type="radio" name="car_tipoLocal" value="coberto_fechado">Coberto e FECHADO nas laterais</label>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="title">Público total previsto (pessoas)</label><input type="number" min="0" id="car_publico"></div>
+        <div class="field"><label class="title">Público flutuante, se diferente</label><input type="number" min="0" id="car_publicoFlut"></div>
+      </div>
+      <div class="box">
+        <div class="q">Forma de definição do público</div>
+        <div class="choices">
+          <label><input type="radio" name="car_formaDef" value="lotacao">Dimensionamento de lotação (IN 9)</label>
+          <label><input type="radio" name="car_formaDef" value="ingressos">Quantidade de ingressos</label>
+          <label><input type="radio" name="car_formaDef" value="limitacao">Limitação sem controle por ingresso</label>
+        </div>
+      </div>
+      <div class="box stack">
+        <div class="q">Quadro de áreas</div>
+        <div class="field"><label class="title">Área total utilizada no evento (m²)</label><input type="number" min="0" id="car_areaTotal"></div>
+        <div class="field"><label class="title">Área das instalações permanentes (m²)</label><input type="number" min="0" id="car_areaPerm"></div>
+        <div class="field"><label class="title">Área das estruturas provisórias (m²)</label><input type="number" min="0" id="car_areaProv"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. Estruturas temporárias</legend>
+
+      <div class="box">
+        <div class="q">Haverá tendas ou bloco de tendas?</div>
+        <div class="yn"><label><input type="radio" name="est_tendaTem" value="sim">Sim</label><label><input type="radio" name="est_tendaTem" value="nao">Não</label></div>
+        <div class="detail" id="det_tenda">
+          <div class="row">
+            <div class="field"><label class="title">Qtd. de tendas/blocos separados</label><input type="number" min="0" id="est_tendaQtd"></div>
+            <div class="field"><label class="title">Área de cada tenda (m²)</label><input type="number" min="0" id="est_tendaArea"></div>
+            <div class="field"><label class="title">Afastamento entre elas (m)</label><input type="number" min="0" id="est_tendaAfast"></div>
+          </div>
+          <div class="hint">Tenda única (ou bloco único): informe quantidade 1 — o afastamento de 2 m só é exigido entre tendas/blocos. Com a quantidade em branco, o afastamento continua sendo exigido.</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="q">As tendas ficam em local descoberto, abertas lateralmente em pelo menos 50% do perímetro, com caminhamento até a área externa aberta ≤15m?</div>
+        <div class="yn"><label><input type="radio" name="est_lonaDispensa" value="sim">Sim</label><label><input type="radio" name="est_lonaDispensa" value="nao">Não</label></div>
+        <div class="note">Só se aplica se houver tendas. Define se a lona é dispensada de laudo (Classe IV-B) ou exige laudo (Classe III-A).</div>
+      </div>
+
+      <div class="box">
+        <div class="q">Haverá palco / tablado / camarote / estrutura congênere?</div>
+        <div class="yn"><label><input type="radio" name="est_palcoTem" value="sim">Sim</label><label><input type="radio" name="est_palcoTem" value="nao">Não</label></div>
+        <div class="detail" id="det_palco">
+          <div class="row">
+            <div class="field"><label class="title">Área (m²)</label><input type="number" min="0" id="est_palcoArea"></div>
+            <div class="field"><label class="title">Altura do piso em relação ao solo (cm)</label><input type="number" min="0" id="est_palcoAltura"></div>
+          </div>
+          <div class="hint">Campo crítico: acima de 60 cm muda a classificação do evento e exige DRT da estrutura.</div>
+        </div>
+      </div>
+
+      <div class="box"><div class="q">Haverá arquibancada provisória?</div>
+        <div class="yn"><label><input type="radio" name="est_arqui" value="sim">Sim</label><label><input type="radio" name="est_arqui" value="nao">Não</label></div>
+      </div>
+
+      <div class="box">
+        <div class="q">Haverá grandes brinquedos mecânicos ("atrações" de parque)?</div>
+        <div class="yn"><label><input type="radio" name="est_brinq" value="sim">Sim</label><label><input type="radio" name="est_brinq" value="nao">Não</label></div>
+        <div class="detail" id="det_brinq">
+          <div class="field"><label class="title">Quantidade / tipos</label><input type="text" id="est_brinqTipos"></div>
+        </div>
+      </div>
+
+      <div class="box"><div class="q">Haverá pontes, passarelas ou estruturas similares?</div>
+        <div class="yn"><label><input type="radio" name="est_pontes" value="sim">Sim</label><label><input type="radio" name="est_pontes" value="nao">Não</label></div>
+      </div>
+
+      <div class="box"><div class="q">Haverá estruturas metálicas (sujeitas a aterramento)?</div>
+        <div class="yn"><label><input type="radio" name="est_metal" value="sim">Sim</label><label><input type="radio" name="est_metal" value="nao">Não</label></div>
+      </div>
+
+      <div class="box">
+        <div class="q">Serão usados materiais de acabamento, revestimento ou decorativos NÃO previstos originalmente para o local?</div>
+        <div class="yn"><label><input type="radio" name="est_cmarTem" value="sim">Sim</label><label><input type="radio" name="est_cmarTem" value="nao">Não</label></div>
+        <div class="detail" id="det_cmar">
+          <div class="q" style="margin-top:6px;">Haverá material com tratamento termoacústico?</div>
+          <div class="yn"><label><input type="radio" name="est_termo" value="sim">Sim</label><label><input type="radio" name="est_termo" value="nao">Não</label></div>
+        </div>
+        <div class="hint">Se sim: aciona Declaração do RT + DRT de execução dos materiais (e laudo, se houver termoacústico).</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. Gás Liquefeito de Petróleo (GLP)</legend>
+      <div class="box">
+        <div class="q">Haverá uso de GLP?</div>
+        <div class="yn"><label><input type="radio" name="glp_tem" value="sim">Sim</label><label><input type="radio" name="glp_tem" value="nao">Não</label></div>
+        <div class="detail" id="det_glp">
+          <div class="row">
+            <div class="field"><label class="title">Qtd. em central/abrigo — CONTA no limite (kg)</label><input type="number" min="0" id="glp_kgCentral"></div>
+            <div class="field"><label class="title">Qtd. em P-13 individuais — NÃO conta no limite (kg)</label><input type="number" min="0" id="glp_kgP13"></div>
+            <div class="field"><label class="title">Nº de unidades de P-13</label><input type="number" min="0" id="glp_unidP13"></div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>8. Instalações elétricas</legend>
+      <div class="box"><div class="q">Haverá iluminação especial/cênica além da padrão do local?</div>
+        <div class="yn"><label><input type="radio" name="ele_ilum" value="sim">Sim</label><label><input type="radio" name="ele_ilum" value="nao">Não</label></div>
+      </div>
+      <div class="box"><div class="q">Haverá sonorização?</div>
+        <div class="yn"><label><input type="radio" name="ele_som" value="sim">Sim</label><label><input type="radio" name="ele_som" value="nao">Não</label></div>
+      </div>
+      <div class="box"><div class="q">Haverá grupo motogerador (gerador de emergência)?</div>
+        <div class="yn"><label><input type="radio" name="ele_gerador" value="sim">Sim</label><label><input type="radio" name="ele_gerador" value="nao">Não</label></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>9. Exigências específicas</legend>
+      <div class="box"><div class="q">Haverá festa junina com fogueira?</div>
+        <div class="yn"><label><input type="radio" name="ex_junina" value="sim">Sim</label><label><input type="radio" name="ex_junina" value="nao">Não</label></div>
+      </div>
+      <div class="box"><div class="q">Haverá esportes de aventura (paredão de escalada, arvorismo, etc.)?</div>
+        <div class="yn"><label><input type="radio" name="ex_aventura" value="sim">Sim</label><label><input type="radio" name="ex_aventura" value="nao">Não</label></div>
+      </div>
+      <div class="box">
+        <div class="q">Haverá competição/exibição automobilística, motociclística, de aeronaves, rodeio, balonismo ou similar?</div>
+        <div class="yn"><label><input type="radio" name="ex_auto" value="sim">Sim</label><label><input type="radio" name="ex_auto" value="nao">Não</label></div>
+        <div class="detail" id="det_auto">
+          <div class="q" style="margin-top:6px;">Se sim — há área fiscalizável pelo CBMSC (fora de pistas/manobras)?</div>
+          <div class="yn"><label><input type="radio" name="ex_autoArea" value="sim">Sim</label><label><input type="radio" name="ex_autoArea" value="nao">Não</label></div>
+        </div>
+      </div>
+      <div class="box"><div class="q">É um evento itinerante (mesmo evento em múltiplos municípios)?</div>
+        <div class="yn"><label><input type="radio" name="ex_itin" value="sim">Sim</label><label><input type="radio" name="ex_itin" value="nao">Não</label></div>
+      </div>
+      <div class="box">
+        <div class="q">Haverá food trucks?</div>
+        <div class="yn"><label><input type="radio" name="ex_food" value="sim">Sim</label><label><input type="radio" name="ex_food" value="nao">Não</label></div>
+        <div class="detail" id="det_food">
+          <div class="field"><label class="title">Quantidade de food trucks</label><input type="number" min="0" id="ex_foodQtd"></div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="q">Haverá concentração de mais de 1 food truck em local coberto/aberto ou com delimitação de área?</div>
+        <div class="yn"><label><input type="radio" name="ex_foodConc" value="sim">Sim</label><label><input type="radio" name="ex_foodConc" value="nao">Não</label></div>
+        <div class="note">Só se aplica se houver food trucks.</div>
+      </div>
+
+      <div class="box">
+        <div class="q">Haverá espetáculo pirotécnico (queima de fogos de artifício) no evento?</div>
+        <div class="yn"><label><input type="radio" name="pir_tem" value="sim">Sim</label><label><input type="radio" name="pir_tem" value="nao">Não</label></div>
+        <div class="detail" id="det_pir">
+          <div class="field"><label class="title">Ambiente da queima</label>
+            <div class="choices">
+              <label><input type="radio" name="pir_ambiente" value="aberto">Aberto/descoberto</label>
+              <label><input type="radio" name="pir_ambiente" value="fechado">Fechado/coberto</label>
+            </div>
+          </div>
+          <div class="field"><label class="title">Classe(s) dos fogos (marcar todas que se aplicam)</label>
+            <div class="choices">
+              <label><input type="checkbox" name="pir_classe" value="A">A</label>
+              <label><input type="checkbox" name="pir_classe" value="B">B</label>
+              <label><input type="checkbox" name="pir_classe" value="C">C</label>
+              <label><input type="checkbox" name="pir_classe" value="D">D</label>
+              <label><input type="checkbox" name="pir_classe" value="Indoor">Indoor</label>
+            </div>
+          </div>
+          <div class="field"><label class="title">Nº de conjuntos (se classe B, C ou D)</label><input type="number" min="0" id="pir_conjuntos"></div>
+          <div class="field"><label class="title">Nº de tubos por conjunto</label><input type="number" min="0" id="pir_tubos"></div>
+          <div class="field"><label class="title">Calibre dos tubos (mm)</label><input type="number" min="0" id="pir_calibre"></div>
+          <div class="box"><div class="q">A área de queima terá concentração/presença de público na área de apresentação?</div>
+            <div class="yn"><label><input type="radio" name="pir_publico" value="sim">Sim</label><label><input type="radio" name="pir_publico" value="nao">Não</label></div>
+            <div class="note">Só relevante se ao ar livre com uso exclusivo de fogos classe A — presença de público retira a isenção (Art. 5º §2º IN27).</div>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>10. Observações gerais</legend>
+      <div class="field"><textarea id="obs_gerais" rows="4"></textarea></div>
+    </fieldset>
+
+    <footer class="credit">Baseado na IN 24, IN 6, IN 9, IN 11, IN 13, IN 18, IN 19, IN 27 e IN 28 do CBMSC (vigentes desde 24/04/2024) e nas Notas Técnicas 01/2025 e 02/2025/DSCI.</footer>
+  </div>
+
+  <div class="outcol">
+    <div class="outhead"><h2>Classificação &amp; Saídas</h2></div>
+    <div class="tabs">
+      <button class="active" data-tab="checklist">Checklist</button>
+      <button data-tab="texto">Texto padrão</button>
+      <button data-tab="anexo">Anexo oficial</button>
+    </div>
+    <div class="outbody">
+      <div id="tabChecklist"></div>
+      <div id="tabTexto" style="display:none;">
+        <div id="txtPadrao"></div>
+        <button class="copybtn" id="btnCopiar">Copiar texto</button>
+      </div>
+      <div id="tabAnexo" style="display:none;">
+        <div id="anexoWrap"></div>
+        <div style="margin-top:12px;display:flex;gap:8px;">
+          <button class="copybtn" id="btnImprimirAnexo">Imprimir anexo</button>
+          <button class="copybtn" id="btnBaixarDocx" style="background:#2b5fa3;" title="Arquivo .doc: abre no Word e no LibreOffice; para enviar, salve como .docx ou PDF">Baixar para Word (.doc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== helpers ===================== */
+function num(v){ v=parseFloat(v); return isNaN(v)?0:v; }
+function val(id){ var e=document.getElementById(id); return e?e.value:''; }
+function radioVal(name){ var els=document.getElementsByName(name); for(var i=0;i<els.length;i++){ if(els[i].checked) return els[i].value; } return null; }
+function checkedVals(name){ var els=document.getElementsByName(name); var out=[]; for(var i=0;i<els.length;i++){ if(els[i].checked) out.push(els[i].value); } return out; }
+function setRadio(name,value){ var els=document.getElementsByName(name); for(var i=0;i<els.length;i++){ els[i].checked = (els[i].value===value); } }
+function setChecks(name,values){ var els=document.getElementsByName(name); for(var i=0;i<els.length;i++){ els[i].checked = values && values.indexOf(els[i].value)>=0; } }
+function setVal(id,v){ var e=document.getElementById(id); if(e) e.value = v==null?'':v; }
+function yn(v){ return v==='sim'; }
+
+/* ===================== collect state from form ===================== */
+function collectState(){
+  return {
+    evento:{ nome:val('ev_nome'), tipo:val('ev_tipo'), obs:val('ev_obs'), ingresso:radioVal('ev_ingresso'), quem:radioVal('ev_quem'), dataIni:val('ev_dataIni'), horaIni:val('ev_horaIni'), dataFim:val('ev_dataFim'), horaFim:val('ev_horaFim') },
+    local:{ end:val('loc_end'), num:val('loc_num'), bairro:val('loc_bairro'), cidade:val('loc_cidade'), cep:val('loc_cep'), compl:val('loc_compl'),
+      re:val('loc_re'), protocolo:val('loc_protocolo'), validade:val('loc_validade'),
+      soAreasReg: radioVal('loc_soAreasReg'), altSMSCI: radioVal('loc_altSMSCI'), grupoF: radioVal('loc_grupoF') },
+    resp:{ nome:val('resp_nome'), cpf:val('resp_cpf'), tel:val('resp_tel'), email:val('resp_email') },
+    rt:{ nome:val('rt_nome'), cpf:val('rt_cpf'), tel:val('rt_tel'), registro:val('rt_registro'), email:val('rt_email') },
+    car:{ tipoLocal: radioVal('car_tipoLocal'), publico: val('car_publico'), publicoFlut: val('car_publicoFlut'),
+      formaDef: radioVal('car_formaDef'), areaTotal: val('car_areaTotal'), areaPerm: val('car_areaPerm'), areaProv: val('car_areaProv') },
+    est:{
+      tendaTem: radioVal('est_tendaTem'), tendaQtd: val('est_tendaQtd'), tendaArea: val('est_tendaArea'), tendaAfast: val('est_tendaAfast'),
+      lonaDispensa: radioVal('est_lonaDispensa'),
+      palcoTem: radioVal('est_palcoTem'), palcoArea: val('est_palcoArea'), palcoAltura: val('est_palcoAltura'),
+      arqui: radioVal('est_arqui'),
+      brinq: radioVal('est_brinq'), brinqTipos: val('est_brinqTipos'),
+      pontes: radioVal('est_pontes'),
+      metal: radioVal('est_metal'),
+      cmarTem: radioVal('est_cmarTem'), termo: radioVal('est_termo')
+    },
+    glp:{ tem: radioVal('glp_tem'), kgCentral: val('glp_kgCentral'), kgP13: val('glp_kgP13'), unidP13: val('glp_unidP13') },
+    ele:{ ilum: radioVal('ele_ilum'), som: radioVal('ele_som'), gerador: radioVal('ele_gerador') },
+    ex:{
+      junina: radioVal('ex_junina'), aventura: radioVal('ex_aventura'),
+      auto: radioVal('ex_auto'), autoArea: radioVal('ex_autoArea'),
+      itin: radioVal('ex_itin'),
+      food: radioVal('ex_food'), foodQtd: val('ex_foodQtd'), foodConc: radioVal('ex_foodConc'),
+      pirTem: radioVal('pir_tem'), pirAmbiente: radioVal('pir_ambiente'), pirClasses: checkedVals('pir_classe'),
+      pirConjuntos: val('pir_conjuntos'), pirTubos: val('pir_tubos'), pirCalibre: val('pir_calibre'), pirPublico: radioVal('pir_publico')
+    },
+    obsGerais: val('obs_gerais'),
+    anexo: JSON.parse(JSON.stringify(anexoAnswers))
+  };
+}
+
+function applyState(s){
+  if(!s) return;
+  setVal('ev_nome', s.evento.nome); setVal('ev_tipo', s.evento.tipo); setVal('ev_obs', s.evento.obs);
+  setVal('ev_dataIni', s.evento.dataIni); setVal('ev_horaIni', s.evento.horaIni); setVal('ev_dataFim', s.evento.dataFim); setVal('ev_horaFim', s.evento.horaFim);
+  setVal('loc_end', s.local.end); setVal('loc_num', s.local.num); setVal('loc_bairro', s.local.bairro); setVal('loc_cidade', s.local.cidade);
+  setVal('loc_cep', s.local.cep); setVal('loc_compl', s.local.compl); setVal('loc_re', s.local.re); setVal('loc_protocolo', s.local.protocolo); setVal('loc_validade', s.local.validade);
+  setRadio('loc_soAreasReg', s.local.soAreasReg); setRadio('loc_altSMSCI', s.local.altSMSCI); setRadio('loc_grupoF', s.local.grupoF);
+  setRadio('ev_ingresso', s.evento.ingresso); setRadio('ev_quem', s.evento.quem);
+  setVal('resp_nome', s.resp.nome); setVal('resp_cpf', s.resp.cpf); setVal('resp_tel', s.resp.tel); setVal('resp_email', s.resp.email);
+  setVal('rt_nome', s.rt.nome); setVal('rt_cpf', s.rt.cpf); setVal('rt_tel', s.rt.tel); setVal('rt_registro', s.rt.registro); setVal('rt_email', s.rt.email);
+  setRadio('car_tipoLocal', s.car.tipoLocal); setVal('car_publico', s.car.publico); setVal('car_publicoFlut', s.car.publicoFlut);
+  setRadio('car_formaDef', s.car.formaDef); setVal('car_areaTotal', s.car.areaTotal); setVal('car_areaPerm', s.car.areaPerm); setVal('car_areaProv', s.car.areaProv);
+  setRadio('est_tendaTem', s.est.tendaTem); setVal('est_tendaQtd', s.est.tendaQtd); setVal('est_tendaArea', s.est.tendaArea); setVal('est_tendaAfast', s.est.tendaAfast);
+  setRadio('est_lonaDispensa', s.est.lonaDispensa);
+  setRadio('est_palcoTem', s.est.palcoTem); setVal('est_palcoArea', s.est.palcoArea); setVal('est_palcoAltura', s.est.palcoAltura);
+  setRadio('est_arqui', s.est.arqui); setRadio('est_brinq', s.est.brinq); setVal('est_brinqTipos', s.est.brinqTipos);
+  setRadio('est_pontes', s.est.pontes); setRadio('est_metal', s.est.metal);
+  setRadio('est_cmarTem', s.est.cmarTem); setRadio('est_termo', s.est.termo);
+  setRadio('glp_tem', s.glp.tem); setVal('glp_kgCentral', s.glp.kgCentral); setVal('glp_kgP13', s.glp.kgP13); setVal('glp_unidP13', s.glp.unidP13);
+  setRadio('ele_ilum', s.ele.ilum); setRadio('ele_som', s.ele.som); setRadio('ele_gerador', s.ele.gerador);
+  setRadio('ex_junina', s.ex.junina); setRadio('ex_aventura', s.ex.aventura);
+  setRadio('ex_auto', s.ex.auto); setRadio('ex_autoArea', s.ex.autoArea); setRadio('ex_itin', s.ex.itin);
+  setRadio('ex_food', s.ex.food); setVal('ex_foodQtd', s.ex.foodQtd); setRadio('ex_foodConc', s.ex.foodConc);
+  setRadio('pir_tem', s.ex.pirTem); setRadio('pir_ambiente', s.ex.pirAmbiente); setChecks('pir_classe', s.ex.pirClasses);
+  setVal('pir_conjuntos', s.ex.pirConjuntos); setVal('pir_tubos', s.ex.pirTubos); setVal('pir_calibre', s.ex.pirCalibre); setRadio('pir_publico', s.ex.pirPublico);
+  setVal('obs_gerais', s.obsGerais);
+  anexoAnswers = (s.anexo && typeof s.anexo==='object') ? JSON.parse(JSON.stringify(s.anexo)) : {};
+  toggleDetails(); recalc();
+}
+
+/* ===================== show/hide conditional blocks ===================== */
+function toggleDetails(){
+  document.getElementById('det_tenda').classList.toggle('show', radioVal('est_tendaTem')==='sim');
+  document.getElementById('det_palco').classList.toggle('show', radioVal('est_palcoTem')==='sim');
+  document.getElementById('det_brinq').classList.toggle('show', radioVal('est_brinq')==='sim');
+  document.getElementById('det_cmar').classList.toggle('show', radioVal('est_cmarTem')==='sim');
+  document.getElementById('det_glp').classList.toggle('show', radioVal('glp_tem')==='sim');
+  document.getElementById('det_auto').classList.toggle('show', radioVal('ex_auto')==='sim');
+  document.getElementById('det_food').classList.toggle('show', radioVal('ex_food')==='sim');
+  document.getElementById('det_pir').classList.toggle('show', radioVal('pir_tem')==='sim');
+}
+
+/* ===================== RULES ENGINE (IN24 + correlatas) ===================== */
+/* Tenda fora dos limites de isenção/pequeno porte: mais de 100 m², ou afastamento menor que 2 m
+   ENTRE tendas/blocos. Com uma única tenda/bloco (quantidade = 1) não há afastamento a exigir.
+   Quantidade em branco (ex.: eventos salvos antes deste campo existir) mantém a regra antiga. */
+function tendaForaDoLimite(e){
+  if(!yn(e.tendaTem)) return false;
+  if(num(e.tendaArea) > 100) return true;
+  var unica = String(e.tendaQtd==null?'':e.tendaQtd).trim()!=='' && num(e.tendaQtd) === 1;
+  return !unica && num(e.tendaAfast) < 2;
+}
+
+function estruturasAtendemPequeno(s){
+  var e = s.est, glp = num(s.glp.kgCentral);
+  var tendaOk = !tendaForaDoLimite(e);
+  var palcoOk = !yn(e.palcoTem) || num(e.palcoAltura) <= 60;
+  return tendaOk && !yn(e.arqui) && palcoOk && !yn(e.brinq) && glp <= 90;
+}
+
+/* Isenção (Art. 6º da IN 24): basta um dos incisos e, cumulativamente, os requisitos do § 1º
+   (estruturas e GLP). Devolve o motivo (texto) ou null. */
+function motivoIsencao(s){
+  if(!estruturasAtendemPequeno(s)) return null;
+  var publico = num(s.car.publico), tipo = s.car.tipoLocal;
+  var semIngresso = s.evento.ingresso==='nao', quem = s.evento.quem;
+  if(tipo==='ar_livre_sem' && publico<=500) return {inc:'I, a', txt:'evento ao ar livre, sem delimitação de área, com público de até 500 pessoas'};
+  if((tipo==='ar_livre_com' || tipo==='coberto_aberto') && publico<=100) return {inc:'I, b', txt:'evento ao ar livre com delimitação de área, ou coberto e aberto nas laterais, com público de até 100 pessoas'};
+  if(quem==='residencia' && semIngresso) return {inc:'II', txt:'evento de natureza familiar ou particular, sem cobrança de ingresso, realizado em residência (a IN 24 vale como recomendação)'};
+  if(quem==='empresa' && semIngresso && publico<=100) return {inc:'III', txt:'evento de empresa, sem cobrança de ingresso e restrito a familiares e convidados, nas dependências da empresa, com público de até 100 pessoas (a IN 24 vale como recomendação)'};
+  if(s.local.grupoF==='sim' && s.local.soAreasReg==='sim' && s.local.altSMSCI==='nao') return {inc:'V', txt:'evento em imóvel regularizado (ou em regularização) do grupo F, usando somente as áreas regularizadas e sem alterar os SMSCI, que devem manter as características do PPCI'};
+  return null;
+}
+function isento(s){ return !!motivoIsencao(s); }
+
+function porteByPublico(tipo, publico){
+  switch(tipo){
+    case 'ar_livre_sem': return 1;
+    case 'ar_livre_com': return publico<=1000?1:(publico<=2500?2:3);
+    case 'coberto_aberto': return publico<=500?1:(publico<=1250?2:3);
+    case 'coberto_fechado': return publico<=100?1:(publico<=500?2:3);
+    default: return 1;
+  }
+}
+
+function classificar(s){
+  if(!s.car.tipoLocal || !s.car.publico) return {porte:null};
+  if(isento(s)) return {porte:'isento'};
+  var publico = num(s.car.publico);
+  var rank = porteByPublico(s.car.tipoLocal, publico);
+  if(!estruturasAtendemPequeno(s) && rank<2) rank = 2;
+  var glp = num(s.glp.kgCentral);
+  if(glp>190) rank = 3;
+  else if(glp>90 && rank<2) rank = 2;
+  if(num(s.est.palcoAltura)>60 && yn(s.est.palcoTem) && rank<2) rank = 2;
+  var portes = {1:'pequeno',2:'medio',3:'grande'};
+  return {porte:portes[rank]};
+}
+
+function pirotecniaAplica(p){
+  if(!yn(p.pirTem)) return {aplica:false};
+  if(p.pirAmbiente==='fechado') return {aplica:true, motivo:'Ambiente fechado/coberto — aplica-se sempre (Art. 5º, II da IN 27)'};
+  var conj = num(p.pirConjuntos), tubos = num(p.pirTubos), cal = num(p.pirCalibre);
+  var temBCD = (p.pirClasses||[]).some(function(c){return ['B','C','D'].indexOf(c)>=0;});
+  if(temBCD){
+    if(cal>76.2) return {aplica:true, motivo:'Calibre acima de 76,2mm (Art. 5º, I)'};
+    if(conj>2 && cal<=45 && tubos<=120) return {aplica:true, motivo:'Mais de 2 conjuntos, calibre ≤45mm, até 120 tubos (Art. 5º, I)'};
+    if(conj>2 && cal>45 && cal<=76.2 && tubos<=6) return {aplica:true, motivo:'Mais de 2 conjuntos, calibre 45–76,2mm, até 6 tubos (Art. 5º, I)'};
+  }
+  return {aplica:false, motivo:'Fogos classe A, ou B/C/D abaixo dos limites do Art. 5º — isento de fiscalização pelo CBMSC (IN 27)'};
+}
+
+function controleLotacao(s){
+  var publico = num(s.car.publico), tipo = s.car.tipoLocal;
+  if(tipo==='coberto_fechado'){
+    if(publico>1000) return 'automatizado';
+    if(publico>=500) return 'manual';
+  }
+  if((tipo==='ar_livre_com' || tipo==='coberto_aberto') && publico>5000) return 'obrigatorio';
+  return null;
+}
+
+/* ===================== DRT (Art. 34 IN 24) — lista única, sem repetição ===================== */
+function drtNecessarios(s){
+  var e = s.est, lista = [], vistos = {};
+  function d(item, ref){ var k = item.toLowerCase(); if(vistos[k]) return; vistos[k] = 1; lista.push({item:item, ref:ref}); }
+  var ele = [];
+  if(yn(s.ele.ilum)) ele.push('iluminação');
+  if(yn(s.ele.som)) ele.push('sonorização');
+  if(yn(s.ele.gerador)) ele.push('gerador');
+  function juntar(a){ return a.length<=1 ? a.join('') : a.slice(0,-1).join(', ') + ' e ' + a[a.length-1]; }
+
+  if(tendaForaDoLimite(e)) d('Montagem das tendas / bloco de tendas', 'IN24 Art.34,I,a');
+  if(yn(e.arqui)) d('Montagem da arquibancada provisória', 'IN24 Art.34,I,b');
+  if(yn(e.palcoTem) && num(e.palcoAltura)>60) d('Montagem do palco / tablado / camarote (altura acima de 60 cm)', 'IN24 Art.34,I,c / NT 02/2025');
+  if(yn(e.brinq)) d('Montagem dos grandes brinquedos mecânicos (admite-se um único DRT, com os brinquedos relacionados individualmente)', 'IN24 Art.34,I,d');
+  if(yn(e.pontes)) d('Montagem de pontes, passarelas e estruturas similares', 'IN24 Art.34,I,e');
+  // aterramento: estruturas metálicas e instalação elétrica num DRT só
+  if(yn(e.metal) || ele.length){
+    var at = [];
+    if(yn(e.metal)) at.push('das estruturas metálicas');
+    if(ele.length) at.push('da instalação elétrica');
+    d('Aterramento ' + at.join(' e ') + ' (NBR 5410)', 'IN24 Art.34,II / IN19');
+  }
+  // instalação elétrica de baixa tensão: iluminação, sonorização e gerador num DRT só
+  if(ele.length) d('Instalação / manutenção das instalações elétricas de baixa tensão (' + juntar(ele) + ')', 'IN24 Art.34,III / IN19');
+  if(yn(e.cmarTem)) d('Execução / instalação dos materiais de acabamento e revestimento', 'IN24 Art.34,IV / IN18 Art.14,II');
+  if(yn(s.ex.aventura)) d('Instalações artificiais de esportes de aventura', 'IN24 Art.34,V,a');
+  if(glpKg(s)>90) d('Dimensionamento e execução do sistema de GLP (acima de 90 kg em central/abrigo)', 'IN24 Art.34,VI');
+  d('Dimensionamento e instalação / execução dos SMSCI do evento', 'IN24 Art.34,VII');
+  return lista;
+}
+
+/* documentos da vistoria que NÃO são DRT (laudos, declarações, comprovações) */
+function outrosDocsVistoria(s){
+  var e = s.est, l = [];
+  if(yn(e.cmarTem)){
+    l.push({grupo:'Materiais de acabamento (CMAR)', item:'Declaração do RT de cumprimento integral dos requisitos de CMAR.', ref:'IN18 Art.14,I / Art.16', texto:'Declaração do RT de cumprimento dos requisitos de CMAR (IN 18)'});
+    if(yn(e.termo)) l.push({grupo:'Materiais de acabamento (CMAR)', item:'Laudo/ensaio do material com tratamento termoacústico.', ref:'IN18 Art.14,III / Art.16', texto:'Laudo/ensaio do material com tratamento termoacústico'});
+  }
+  if(yn(e.tendaTem) && e.lonaDispensa==='nao'){
+    l.push({grupo:'Materiais de acabamento (CMAR)', item:'Laudo da lona de cobertura (Classe III-A — não atende aos critérios de dispensa da Nota "f").', ref:'IN18 Anexo B, Nota f', texto:'Laudo do revestimento da tenda (lona)'});
+  }
+  if(yn(s.ex.aventura)){
+    l.push({grupo:'Exigências específicas', item:'Comprovação de profissional treinado responsável pela condução dos trabalhos.', ref:'IN24 Art.34,V,b', texto:'Comprovação de profissional treinado responsável pelos esportes de aventura'});
+    l.push({grupo:'Exigências específicas', item:'Registro da empresa operadora de esportes de aventura no CBMSC (Atestado de Funcionamento).', ref:'IN28... Lei 13.621/2005', texto:'Registro da empresa operadora de esportes de aventura no CBMSC'});
+  }
+  return l;
+}
+
+function gerarChecklist(s){
+  var cls = classificar(s);
+  var porte = cls.porte;
+  var groups = [];
+  function add(groupTitle, item, ref){
+    var g = groups.find(function(g){return g.title===groupTitle;});
+    if(!g){ g = {title:groupTitle, items:[]}; groups.push(g); }
+    g.items.push({item:item, ref:ref});
+  }
+
+  if(porte===null){ return {porte:null, groups:[]}; }
+
+  if(porte==='isento'){
+    var mi = motivoIsencao(s);
+    add('Isenção', 'Evento isento de fiscalização pelo CBMSC: ' + mi.txt + '.', 'IN24 Art.6º, ' + mi.inc + ' e §1º');
+    add('Isenção', 'A isenção não exime o organizador de garantir a segurança contra incêndio do evento.', 'IN24 Art.6º §3º');
+    // o espetáculo pirotécnico não altera a classificação, mas, quando a IN 27 se aplica,
+    // tem regularização própria mesmo em evento isento (Art. 6º, VII e § 4º, IN 24)
+    var aplicaPirIsento = blocoPirotecnia(s, add);
+    return {porte:porte, groups:groups, aplicaPirotecnia:aplicaPirIsento};
+  }
+
+  add('Documentos gerais', 'Formulário/solicitação via sistema e-SCI.', 'IN24 Art.16');
+  add('Documentos gerais', 'Comprovante de pagamento da Taxa de Prevenção Contra Sinistros (TPCS).', 'IN24 Art.15/16');
+
+  if(porte==='pequeno'){
+    add('Documentos gerais', 'Termo de Responsabilidade (Anexo B) — até 2 dias úteis antes do evento.', 'IN24 Art.17');
+  }
+  if(porte==='medio'){
+    add('Documentos gerais', 'Laudo de Conformidade dos SMSCI + DRT (Anexo C) — até 2 dias úteis antes.', 'IN24 Art.19');
+  }
+  if(porte==='grande'){
+    add('Documentos gerais', 'Memorial Técnico de Segurança Contra Incêndio + DRT (Anexo D) — até 2 dias úteis antes.', 'IN24 Art.20');
+    add('Documentos gerais', 'Croqui do local contemplando estruturas e SMSCI (larguras de acessos/portas/escadas/rampas/descarga, leiaute de assentos/setores/corredores).', 'IN24 Art.20 / IN9 Art.22,III');
+    add('Documentos gerais', 'Laudo de Comissionamento + DRT (Anexo E) — após execução dos SMSCI, antes da liberação.', 'IN24 Art.20');
+  }
+
+  // PIBI / Brigada
+  if(porte==='medio' || porte==='grande'){
+    add('Brigada de Incêndio', 'PIBI — Plano de Implantação da Brigada de Incêndio, com descrição do evento, público, data/hora e relação nominal dos brigadistas particulares.', 'IN28 Art.11/22');
+    if(porte==='grande'){
+      add('Brigada de Incêndio', 'PIBI apresentado no momento do protocolo, junto aos demais documentos.', 'IN28 Art.57 §2º');
+    }
+  }
+
+  // DRT (Art. 34) — somente médio/grande: UM grupo "DRT", cada DRT listado uma única vez
+  if(porte==='medio' || porte==='grande'){
+    drtNecessarios(s).forEach(function(d){ add('DRT', d.item, d.ref); });
+    var e = s.est;
+    if(yn(s.ele.ilum) || yn(s.ele.som) || yn(s.ele.gerador)){
+      add('Instalações elétricas', 'Nota no PPCI/RPCI do evento certificando cumprimento da IN 19.', 'IN19 (extensão, análogo Art.17)');
+    }
+    outrosDocsVistoria(s).forEach(function(d){ add(d.grupo, d.item, d.ref); });
+  }
+
+  // IN9 — saídas / lotação (todos os portes não isentos)
+  add('Saídas de emergência (IN 9)', 'Atestado de Vistoria para Funcionamento deve constar a lotação máxima autorizada.', 'IN9 Art.28,I');
+  var tipo = s.car.tipoLocal, publico = num(s.car.publico);
+  if((porte==='medio'||porte==='grande') && (tipo==='ar_livre_com'||tipo==='coberto_aberto'||tipo==='coberto_fechado')){
+    add('Saídas de emergência (IN 9)', 'Placa de lotação máxima (mín. 40×20cm, resistência NBR 13434) junto à entrada.', 'IN9 Art.28,II/III');
+  }
+  var ctrl = controleLotacao(s);
+  if(ctrl==='manual') add('Saídas de emergência (IN 9)', 'Sistema de controle de lotação MANUAL.', 'IN9 Art.29,II,a');
+  if(ctrl==='automatizado') add('Saídas de emergência (IN 9)', 'Sistema de controle de lotação AUTOMATIZADO com monitor/placar eletrônico visível ao público.', 'IN9 Art.29,II,b');
+  if(ctrl==='obrigatorio') add('Saídas de emergência (IN 9)', 'Sistema de controle de lotação obrigatório (público acima de 5.000 em área delimitada).', 'IN9 Art.29,I');
+
+  // Plano de Emergência / DEA / SAL-SIE autonomia
+  if((porte==='medio'||porte==='grande') && tipo==='coberto_fechado' && publico>1000){
+    add('Outras exigências', 'Plano de Emergência obrigatório (lotação acima de 1.000 pessoas em local fechado).', 'IN24 Anexo A, nota 5');
+    add('Outras exigências', 'Sinalização de Abandono (SAL) e Iluminação de Emergência (SIE) com autonomia mínima de 3 horas.', 'IN13 Art.22,III / IN11 Art.8º,III');
+  }
+  if(publico>=1500){
+    add('Outras exigências', 'Desfibrilador Externo Automático (DEA) obrigatório, com pessoal capacitado.', 'IN24 Art.33 / IN28 Art.34');
+  }
+  if(publico>200){
+    add('Outras exigências', 'Placa luminosa de SAL constantemente iluminada durante o evento (lotação acima de 200 pessoas)' +
+      (tipo==='coberto_fechado' ? '.' : '; dispensada se o evento for realizado exclusivamente durante o dia, em local aberto (parágrafo único).'), 'IN24 Art.30');
+  }
+
+  // Exigências específicas gerais
+  if(yn(s.ex.junina)){
+    add('Exigências específicas', 'Fogueira: distanciamento mínimo de 1,5x a altura de edificações/vias/rede elétrica; proibido fogos de artifício na fogueira; regras de cabo de aço.', 'IN24 Art.35-39');
+  }
+  if(yn(s.ex.auto)){
+    if(s.ex.autoArea==='sim'){
+      add('Exigências específicas', 'Competição automobilística/similar com área fiscalizável — segue exigências normais de regularização para essa área.', 'IN24 Art.42');
+    } else {
+      add('Exigências específicas', 'Sem área fiscalizável pelo CBMSC — dispensado de regularização (segurança do público é responsabilidade do organizador).', 'IN24 Art.42 §2º');
+    }
+  }
+  if(yn(s.ex.itin)){
+    add('Exigências específicas', 'Evento itinerante: atestado válido restrito ao período em cada município.', 'IN24 Art.43');
+  }
+  if(yn(s.ex.food) && s.ex.foodConc==='sim'){
+    add('Exigências específicas', 'Concentração de food trucks tratada como local de reunião de público — área complementar deve ser regularizada (veículos em si não são fiscalizados).', 'IN24 Art.44');
+  }
+
+  // Pirotecnia IN27
+  var aplicaPir = blocoPirotecnia(s, add);
+
+  return {porte:porte, groups:groups, aplicaPirotecnia: aplicaPir};
+}
+
+/* Espetáculo pirotécnico (IN 27): usado em todos os portes, inclusive no evento isento */
+function blocoPirotecnia(s, add){
+  var pir = pirotecniaAplica(s.ex);
+  var aplicaPir = pir.aplica === true;
+  if(yn(s.ex.pirTem)){
+    if(aplicaPir){
+      add('Espetáculo Pirotécnico (IN 27)', 'Requerimento (Anexo A) com termo de responsabilidade do RT/organizador — protocolo com antecedência mínima de 2 dias úteis.', 'IN27 Art.10');
+      add('Espetáculo Pirotécnico (IN 27)', 'Plano de Segurança (Anexo B): dados do evento, responsáveis, relação de artefatos, carteira do Blaster (SC), assinatura eletrônica do RT.', 'IN27 Art.10/12');
+      add('Espetáculo Pirotécnico (IN 27)', 'Croqui do local (Anexo C) ou projeto de segurança.', 'IN27 Art.10');
+      add('Espetáculo Pirotécnico (IN 27)', 'Cópia do registro atualizado do Operador/Blaster e do Responsável Técnico.', 'IN27 Art.10');
+      add('Espetáculo Pirotécnico (IN 27)', 'Comprovante de pagamento da taxa específica do espetáculo (cumulativa com a taxa do evento).', 'IN27 Art.8º §3º/§4º');
+      if(s.ex.pirAmbiente==='aberto'){
+        add('Espetáculo Pirotécnico (IN 27)', 'Croqui outdoor com posição das baterias/tubos, área de isolamento, cotas de distância de segurança e vias/edificações vizinhas.', 'IN27 Art.13');
+        add('Espetáculo Pirotécnico (IN 27)', 'Diâmetro mínimo de segurança da área de queima conforme calibre do maior tubo (Tabela 1, Art.14).', 'IN27 Art.14');
+      }
+    } else if(pir.motivo) {
+      add('Espetáculo Pirotécnico (IN 27)', 'Isento de fiscalização específica da IN 27: ' + pir.motivo + '.', 'IN27 Art.5º/6º');
+    }
+    if(yn(s.ex.junina)){
+      add('Espetáculo Pirotécnico (IN 27)', 'ATENÇÃO: fogos de artifício são proibidos em fogueiras — verificar incompatibilidade com a festa junina informada.', 'IN27 Art.8º §5º');
+    }
+    if(s.ex.pirAmbiente==='aberto' && (s.ex.pirClasses||[]).length===1 && s.ex.pirClasses[0]==='A' && s.ex.pirPublico==='sim'){
+      add('Espetáculo Pirotécnico (IN 27)', 'ATENÇÃO: uso de fogos classe A com presença de público na área de queima é PROIBIDO (não apenas não isento).', 'IN27 Art.5º §2º');
+    }
+  }
+
+  return aplicaPir;
+}
+
+function glpKg(s){ return num(s.glp.kgCentral); }
+
+/* ===================== render checklist ===================== */
+function renderChecklist(s){
+  var out = document.getElementById('tabChecklist');
+  var res = gerarChecklist(s);
+  if(res.porte===null){
+    out.innerHTML = '<p class="empty-msg">Preencha ao menos o tipo de local e o público previsto (seção 5) para ver a classificação.</p>';
+    return;
+  }
+  var labelPorte = {isento:'Isento de fiscalização', pequeno:'Pequeno porte', medio:'Médio porte', grande:'Grande porte'}[res.porte];
+  var html = '<span class="porte-badge porte-'+res.porte+'">'+labelPorte+'</span>';
+  if(res.groups.length===0){
+    html += '<p class="empty-msg">Nenhum documento adicional identificado ainda.</p>';
+  }
+  res.groups.forEach(function(g){
+    html += '<div class="checklist-group"><h3>'+g.title+'</h3>';
+    g.items.forEach(function(it){
+      html += '<div class="checklist-item"><div class="box-ico"></div><div class="txt"><b>'+it.item+'</b><span class="ref">'+it.ref+'</span></div></div>';
+    });
+    html += '</div>';
+  });
+  out.innerHTML = html;
+}
+
+/* ===================== texto padrão ===================== */
+/* Modelos tirados do arquivo de textos padrão do quartel (Modelo.odt):
+   pequeno = Aniversário Bier Haus; médio = evento de 19/12/2025 (Praça Leonardo Sell, com RT);
+   grande  = Festa do Colono e do Motorista 2026. Os dados do evento entram automaticamente. */
+function txtData(d){ return d ? d.split('-').reverse().join('/') : '__/__/____'; }
+function txtHora(t){
+  if(!t) return '__h';
+  var p = t.split(':'), hh = String(parseInt(p[0],10)), mm = p[1]||'00';
+  return mm==='00' ? hh+'h' : hh+'h'+mm;
+}
+function txtNum(v){
+  var n = num(v); if(String(v==null?'':v).trim()==='') return '';
+  var neg = n<0; n = Math.abs(n);
+  var inteiro = Math.floor(n), dec = Math.round((n-inteiro)*100);
+  if(dec===100){ inteiro++; dec=0; }
+  var s = String(inteiro).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  if(dec) s += ',' + (dec<10 ? '0'+dec : String(dec)).replace(/0$/,'');
+  return (neg?'-':'') + s;
+}
+function txtOuNI(v){ v = String(v==null?'':v).trim(); return v || '(não informado)'; }
+
+function textoPadrao(s){
+  var res = gerarChecklist(s);
+  if(res.porte===null) return '';
+  var porte = res.porte, L = [];
+  function b(t){ L.push('- ' + t); }
+  var pub = num(s.car.publico);
+  var tipoTxt = {
+    ar_livre_sem:'ao ar livre, sem delimitação de área',
+    ar_livre_com:'ao ar livre, com delimitação de área',
+    coberto_aberto:'em local ou estrutura coberto e aberto nas laterais, possuindo ou não delimitação de área por barreira física nas laterais, desde que estas não comprometam a ventilação',
+    coberto_fechado:'em local ou estrutura coberto e fechado nas laterais'
+  }[s.car.tipoLocal] || '';
+  var local = [s.local.end ? (s.local.end + (s.local.num ? ', nº ' + s.local.num : '')) : '', s.local.bairro].filter(Boolean).join(', ');
+  if(s.local.cidade) local += (local ? ' – ' : '') + s.local.cidade + '/SC';
+  if(s.local.compl) local += ' (' + s.local.compl + ')';
+  var fone = String(s.resp.tel||'').trim();
+
+  // ---------- cabeçalho ----------
+  L.push('EMISSÃO DE ATESTADO DE FUNCIONAMENTO PARA EVENTO TEMPORÁRIO CONFORME NORMAS DE SEGURANÇA CONTRA INCÊNDIO – IN 24');
+  L.push('');
+  L.push('EVENTO: ' + txtOuNI(s.evento.nome));
+  L.push('');
+  L.push('LOCAL: ' + txtOuNI(local));
+  L.push('');
+  L.push('PERÍODO: Início ' + txtData(s.evento.dataIni) + ' às ' + txtHora(s.evento.horaIni) + ' e Término ' + txtData(s.evento.dataFim) + ' às ' + txtHora(s.evento.horaFim));
+  L.push('');
+  if(porte==='grande'){
+    L.push('ORGANIZADOR: ' + txtOuNI(s.resp.nome) + ', CPF/CNPJ: ' + txtOuNI(s.resp.cpf) + (fone ? ' – Fone: ' + fone : ''));
+    L.push('');
+    L.push('RESPONSÁVEL TÉCNICO: ' + txtOuNI(s.rt.nome) + ', CPF: ' + txtOuNI(s.rt.cpf) + (s.rt.registro ? ', ' + s.rt.registro : ''));
+  } else {
+    L.push('RESPONSÁVEL: ' + txtOuNI(s.resp.nome) + ', CPF/CNPJ: ' + txtOuNI(s.resp.cpf));
+    if(fone) L.push('Fone: ' + fone);
+    if(porte==='medio'){
+      L.push('Responsável Técnico: ' + txtOuNI(s.rt.nome) + ' CPF: ' + txtOuNI(s.rt.cpf) + (s.rt.registro ? ' – ' + s.rt.registro : ''));
+      if(s.rt.tel) L.push('Fone: ' + s.rt.tel);
+    }
+  }
+  L.push('');
+
+  var areaPerm = num(s.car.areaPerm) > 0 ? ('Área de instalações permanentes: ' + txtNum(s.car.areaPerm) + ' m²' + (s.local.re ? ' (' + s.local.re + ')' : '') + '.') : '';
+  var areaEvento = 'Área do evento: ' + (txtNum(s.car.areaTotal) || '(não informada)') + ' m².';
+  var palcoTxt = !yn(s.est.palcoTem) ? 'Sem palco.' :
+      ('Palco com altura ' + (String(s.est.palcoAltura||'').trim()==='' ? '(não informada)' : (num(s.est.palcoAltura)>60 ? 'superior a 60 cm' : 'de até 60 cm')) +
+       (txtNum(s.est.palcoArea) ? ': ' + txtNum(s.est.palcoArea) + ' m²' : '') + '.');
+  var caracTxt = tipoTxt ? ('O evento será realizado ' + tipoTxt + ', com previsão de público de ' + txtNum(s.car.publico) + ' pessoas;') : '';
+
+  // ---------- isento (sem modelo no arquivo: texto curto no mesmo padrão) ----------
+  if(porte==='isento'){
+    var mi = motivoIsencao(s);
+    b('Evento isento de fiscalização pelo CBMSC (' + mi.txt + '), conforme Art. 6º, ' + mi.inc + ', e § 1º da IN 24.');
+    if(s.car.publico) b('Público estimado: ' + txtNum(s.car.publico) + ' pessoas.');
+    if(s.car.areaTotal) b(areaEvento);
+    if(yn(s.ex.pirTem) && pirotecniaAplica(s.ex).aplica) b('Espetáculo pirotécnico sujeito à IN 27 (' + pirotecniaAplica(s.ex).motivo + '), com regularização própria junto ao CBMSC, mesmo sendo o evento isento (Art. 6º, VII e § 4º, IN 24).');
+    b('A isenção não exime o organizador do evento ou terceiros contratados para montagem de instalações e/ou prestação de serviços de garantir a segurança contra incêndio e a incolumidade das pessoas (Art. 6º, § 3º, IN 24 – Eventos transitórios).');
+    return L.join('\n');
+  }
+
+  // ---------- corpo ----------
+  if(porte==='pequeno'){
+    b('Evento de Pequeno Porte, conforme Termo de Responsabilidade apresentado.');
+    b('Público estimado: ' + (txtNum(s.car.publico) || '(não informado)') + ' pessoas.');
+    b(areaEvento);
+    if(areaPerm) b(areaPerm);
+    b('Nos eventos de pequeno porte o organizador do evento deve garantir as condições de segurança em conformidade com as NSCI (Art. 18, IN 24 – Eventos transitórios).');
+    b('Dispensado da contratação de responsável técnico e da apresentação de DRT de instalação, montagem ou execução de cada uma das estruturas que vierem a ser montadas para a emissão do alvará de funcionamento, orientando-se, entretanto, que o responsável pelo evento procure um profissional habilitado sempre que tiver dúvidas em relação ao dimensionamento e execução de qualquer SMSCI, ou em relação à segurança na montagem e utilização de eventuais estruturas (Art. 34, § 4º, IN 24 – Eventos transitórios).');
+  } else {
+    if(porte==='medio'){
+      b('Evento de Médio Porte, conforme Laudo Técnico (Anexo C) apresentado.');
+    } else {
+      b('Evento de Grande Porte: conforme Anexo D encaminhado.');
+      b('Lotação máxima: ' + (txtNum(s.car.publico) || '(não informada)') + ' pessoas.');
+      if(areaPerm) b(areaPerm);
+    }
+    if(caracTxt) b(caracTxt);
+    b(areaEvento);
+    if(porte==='medio' && areaPerm) b(areaPerm);
+    b(palcoTxt);
+    // DRT: uma única lista, sem repetição
+    b('Deverá apresentar no ato da vistoria:');
+    L.push('   DRT:');
+    var drts = drtNecessarios(s);
+    drts.forEach(function(d, i){ L.push('      • ' + d.item + (i===drts.length-1 ? '.' : ';')); });
+    var outros = outrosDocsVistoria(s).map(function(d){ return d.texto; });
+    outros.push('PIBI – Plano de Implantação da Brigada de Incêndio (IN 28)');
+    L.push('   Demais documentos:');
+    outros.forEach(function(t, i){ L.push('      • ' + t + (i===outros.length-1 ? '.' : ';')); });
+  }
+
+  // ---------- exigências que dependem das características do evento ----------
+  var ctrl = controleLotacao(s);
+  if(ctrl==='manual') b('Prever sistema de controle de lotação manual (Art. 29, IN 9).');
+  if(ctrl==='automatizado') b('Prever sistema de controle de lotação automatizado, com monitor ou placar eletrônico visível ao público (Art. 29, IN 9).');
+  if(ctrl==='obrigatorio') b('Prever sistema de controle de lotação, obrigatório para público acima de 5.000 pessoas em área delimitada (Art. 29, IN 9).');
+  if((porte==='medio'||porte==='grande') && s.car.tipoLocal==='coberto_fechado' && pub>1000){
+    b('É obrigatório o Plano de Emergência, e a sinalização de abandono (SAL) e a iluminação de emergência (SIE) devem ter autonomia mínima de 3 horas.');
+  }
+  if(pub>=1500) b('É obrigatória a disponibilização de DEA, quando a população for igual ou superior a 1.500 pessoas.');
+  if(yn(s.ex.junina)) b('Fogueira: manter distanciamento mínimo de 1,5 vez a altura da fogueira em relação a edificações, vias e rede elétrica, sendo proibido o uso de fogos de artifício na fogueira (Arts. 35 a 39, IN 24).');
+  if(yn(s.ex.pirTem)){
+    var pir = pirotecniaAplica(s.ex);
+    b(pir.aplica ? ('Espetáculo pirotécnico sujeito à IN 27 (' + pir.motivo + '), com regularização própria.') :
+                   'Espetáculo pirotécnico isento de fiscalização específica pela IN 27 (fogos classe A, ou classes B, C ou D abaixo dos limites do Art. 5º da IN 27).');
+  }
+
+  // ---------- fecho dos modelos ----------
+  b('Todas as aberturas utilizadas como Saída de Emergência no evento devem estar desobstruídas. (Não é permitido utilização de gradil ou qualquer outro tipo de barreira física).');
+  b('Fica expressamente proibida a utilização de qualquer artefato pirotécnico no interior das edificações.');
+  if(porte==='grande') b('É obrigatório o dimensionamento do brigadista, conforme IN 28.');
+  b('Toda e qualquer alteração em relação ao evento deverá ser informada ao CBMSC, a fim de nova fiscalização e adequação, conforme as normas vigentes.');
+  b('O CBMSC pode, a qualquer momento, inclusive durante a realização do evento, realizar fiscalização para verificar a veracidade das informações prestadas em autodeclaração, bem como das exigências relacionadas às NSCI (Art. 16, § 1º, IN 24 – Eventos transitórios).');
+  return L.join('\n');
+}
+
+function renderTexto(s){
+  document.getElementById('txtPadrao').textContent = textoPadrao(s);
+}
+
+/* ===================== recalc / wiring ===================== */
+function recalc(){
+  var s = collectState();
+  renderChecklist(s);
+  renderTexto(s);
+  renderAnexo(s);
+}
+
+document.getElementById('formcol').addEventListener('input', function(){ toggleDetails(); recalc(); });
+document.getElementById('formcol').addEventListener('change', function(){ toggleDetails(); recalc(); });
+
+document.querySelectorAll('.tabs button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var tab = btn.getAttribute('data-tab');
+    document.getElementById('tabChecklist').style.display = tab==='checklist' ? 'block':'none';
+    document.getElementById('tabTexto').style.display = tab==='texto' ? 'block':'none';
+    document.getElementById('tabAnexo').style.display = tab==='anexo' ? 'block':'none';
+  });
+});
+
+document.getElementById('btnCopiar').addEventListener('click', function(){
+  var txt = document.getElementById('txtPadrao').textContent;
+  navigator.clipboard.writeText(txt).then(function(){
+    var b = document.getElementById('btnCopiar'); var old=b.textContent; b.textContent='Copiado!'; setTimeout(function(){b.textContent=old;},1500);
+  });
+});
+
+/* ===================== persistence (localStorage) ===================== */
+var STORAGE_KEY = 'evtemp_eventos_v1';
+
+function loadAll(){
+  try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ return {}; }
+}
+function saveAll(obj){ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+
+function refreshSavedList(){
+  var all = loadAll();
+  var sel = document.getElementById('selSalvos');
+  sel.innerHTML = '<option value="">— selecionar —</option>';
+  Object.keys(all).sort().forEach(function(k){
+    var opt = document.createElement('option');
+    opt.value = k;
+    opt.textContent = all[k].evento && all[k].evento.nome ? all[k].evento.nome : k;
+    sel.appendChild(opt);
+  });
+}
+
+document.getElementById('btnSalvar').addEventListener('click', function(){
+  var s = collectState();
+  var nome = s.evento.nome || ('Evento sem nome — ' + new Date().toLocaleString('pt-BR'));
+  var key = nome + ' :: ' + (s.evento.dataIni||'') ;
+  var all = loadAll();
+  all[key] = s;
+  saveAll(all);
+  refreshSavedList();
+  document.getElementById('selSalvos').value = key;
+  alert('Evento salvo: ' + nome);
+});
+
+document.getElementById('btnAbrir').addEventListener('click', function(){
+  var key = document.getElementById('selSalvos').value;
+  if(!key) return;
+  var all = loadAll();
+  applyState(all[key]);
+});
+
+document.getElementById('btnExcluir').addEventListener('click', function(){
+  var key = document.getElementById('selSalvos').value;
+  if(!key) return;
+  if(!confirm('Excluir este evento salvo?')) return;
+  var all = loadAll();
+  delete all[key];
+  saveAll(all);
+  refreshSavedList();
+});
+
+document.getElementById('btnNovo').addEventListener('click', function(){
+  if(!confirm('Limpar o formulário para um novo evento?')) return;
+  document.querySelectorAll('#formcol input[type=text], #formcol input[type=number], #formcol input[type=date], #formcol input[type=time], #formcol input[type=email], #formcol textarea').forEach(function(el){el.value='';});
+  document.querySelectorAll('#formcol input[type=radio], #formcol input[type=checkbox]').forEach(function(el){el.checked=false;});
+  document.getElementById('ev_tipo').value='';
+  anexoAnswers = {};
+  toggleDetails(); recalc();
+});
+
+document.getElementById('btnExport').addEventListener('click', function(){
+  var all = loadAll();
+  var blob = new Blob([JSON.stringify(all, null, 2)], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'eventos-temporarios-cbmsc.json';
+  a.click();
+});
+
+document.getElementById('btnImport').addEventListener('click', function(){
+  document.getElementById('fileImport').click();
+});
+document.getElementById('fileImport').addEventListener('change', function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(evt){
+    try{
+      var imported = JSON.parse(evt.target.result);
+      var all = loadAll();
+      Object.keys(imported).forEach(function(k){ all[k] = imported[k]; });
+      saveAll(all);
+      refreshSavedList();
+      alert('Importação concluída.');
+    }catch(err){ alert('Arquivo inválido.'); }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+});
+
+document.getElementById('btnImprimir').addEventListener('click', function(){
+  window.print();
+});
+
+
+/* ===================== ANEXO OFICIAL COMPLETO (B / C / D da IN 24) =====================
+   Reproduz o modelo oficial inteiro. Marca automaticamente só o que o questionário responde
+   (tipo de local x público, estruturas, GLP, e NA quando o sistema não existe no evento).
+   Itens de dimensionamento e declarações do RT ficam em branco para o engenheiro. */
+var anexoAnswers = {};   // marcações feitas À MÃO no anexo: key -> 'sim'|'nao'|'na'|'' ('' = desmarcado à mão)
+var anexoAutoAtual = {}; // marcações calculadas a partir do questionário (refeitas a cada alteração)
+
+var ANX_BRANCO = '__________';
+function anxEsc(v){
+  return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function anxData(d){ return d ? d.split('-').reverse().join('/') : '___/___/______'; }
+function anxHora(h){ return h ? h : '____:____'; }
+function anxNum(v){ return (typeof txtNum==='function') ? txtNum(v) : String(v||''); }
+
+/* ---------- fatos do evento que o questionário responde ---------- */
+function anexoContexto(s){
+  var e = s.est, tipo = s.car.tipoLocal, pub = num(s.car.publico);
+  var temPub = String(s.car.publico==null?'':s.car.publico).trim()!=='';
+  function sn(x){ return x ? 'sim' : 'nao'; }
+  function resp(v){ return v==='sim' ? 'sim' : (v==='nao' ? 'nao' : ''); }
+  function vazio(v){ return String(v==null?'':v).trim()===''; }
+  var ele = [s.ele.ilum, s.ele.som, s.ele.gerador];
+  var c = {
+    s:s, tipo:tipo, pub:pub,
+    caract: function(cond){ return (tipo && temPub) ? sn(cond) : ''; },
+    tenda: e.tendaTem==='nao' ? 'nao' : (e.tendaTem==='sim' ? sn(tendaForaDoLimite(e)) : ''),
+    arqui: resp(e.arqui),
+    palco: e.palcoTem==='nao' ? 'nao' : (e.palcoTem==='sim' ? (vazio(e.palcoAltura) ? '' : sn(num(e.palcoAltura)>60)) : ''),
+    brinq: resp(e.brinq),
+    pontes: resp(e.pontes),
+    metal: resp(e.metal),
+    eletrica: ele.indexOf('sim')>=0 ? 'sim' : (ele.every(function(v){return v==='nao';}) ? 'nao' : ''),
+    aventura: resp(s.ex.aventura),
+    glpTem: resp(s.glp.tem),
+    glpMais90: s.glp.tem==='nao' ? 'nao' : (s.glp.tem==='sim' ? (vazio(s.glp.kgCentral) ? '' : sn(num(s.glp.kgCentral)>90)) : ''),
+    // NA quando o sistema/estrutura não existe no evento (resposta do questionário)
+    naSemGlp: s.glp.tem==='nao' ? 'na' : '',
+    naSemCmar: e.cmarTem==='nao' ? 'na' : '',
+    naSemPiro: s.ex.pirTem==='nao' ? 'na' : '',
+    naSemGerador: s.ele.gerador==='nao' ? 'na' : '',
+    naSemArqui: e.arqui==='nao' ? 'na' : '',
+    naSemPontes: e.pontes==='nao' ? 'na' : '',
+    naDea: (temPub && pub<1500) ? 'na' : '',
+    naNaoFechado: (tipo && tipo!=='coberto_fechado') ? 'na' : '',
+    naArLivre: (tipo==='ar_livre_sem' || tipo==='ar_livre_com') ? 'na' : '',
+    ctrl: (tipo && temPub) ? (controleLotacao(s) || 'nenhum') : ''
+  };
+  c.naCtrl = c.ctrl==='nenhum' ? 'na' : '';
+  c.naMonitor = (c.ctrl && c.ctrl!=='automatizado') ? 'na' : '';
+  // trechos preenchidos dentro do texto da pergunta
+  c.kg = (s.glp.tem==='sim' && !vazio(s.glp.kgCentral)) ? anxNum(s.glp.kgCentral) : ANX_BRANCO;
+  c.marcaManual = (c.ctrl==='manual' || c.ctrl==='obrigatorio') ? '&nbsp;X&nbsp;' : '___';
+  c.marcaAuto = c.ctrl==='automatizado' ? '&nbsp;X&nbsp;' : '___';
+  return c;
+}
+
+/* ---------- modelos (texto oficial) ----------
+   Cada item: [id, pergunta, regra(c)]. Regra ausente = item do RT (fica em branco). */
+var NOTA_AREAS = '- Área total utilizada no evento: informar toda área utilizada no evento, incluindo estruturas provisórias, instalações permanentes e áreas abertas ao ar livre.<br>- Área das instalações permanentes: informar a soma das áreas de todas instalações permanentes (locais com características de estrutura construtiva definitiva) utilizadas e que necessitam de regularização específica para o evento.<br>- Área das estruturas provisórias: informar a soma das áreas de todas estruturas que não possuem característica construtiva em caráter definitivo montadas no evento, mas fora das instalações permanentes já consideradas, como tendas, arquibancadas, palcos, camarotes, etc.';
+var NOTA_ATRACOES = 'Não são considerados como “atrações” os brinquedos infláveis e os brinquedos de playgrounds públicos ou privados, tais como escorregadores, balanços e similares.';
+var NOTA_P13 = 'Neste caso, para fins de dimensionamento de GLP, não são contabilizados os P-13 individuais utilizados em food trucks, ambulantes, carrinhos de lanches em geral, barracas, etc.';
+var NOTA_DOCS = 'Os documentos físicos dos laudos e DRTs deverão permanecer disponíveis no local do evento para apresentação ao CBMSC em caso de fiscalização.';
+
+var ESTRUT_CD = function(n){ return [
+  ['tendas','Serão utilizadas tendas ou blocos de tendas, ambos com mais de 100 m² ou sem afastamento?', function(c){return c.tenda;}],
+  ['arqui','Serão utilizadas arquibancadas provisórias?', function(c){return c.arqui;}],
+  ['palco','Serão utilizadas estruturas como tablados, camarotes e estruturas congêneres destinadas ao público, com nível superior a 60 cm de altura do seu piso em relação ao solo?', function(c){return c.palco;}],
+  ['brinq','Serão utilizados grandes brinquedos mecânicos denominados “atrações”, como os de parques temáticos ou de diversão?<sup>'+n+'</sup>', function(c){return c.brinq;}],
+  ['pontes','Serão utilizadas estruturas tais como pontes, passarelas e similares?', function(c){return c.pontes;}],
+  ['metal','Serão utilizadas estruturas metálicas?', function(c){return c.metal;}],
+  ['eletr','Serão utilizadas instalações elétricas, englobando iluminação, sonorização, gerador de emergência, dentre outros dispositivos energizados?', function(c){return c.eletrica;}],
+  ['avent','Serão utilizadas estruturas relacionadas a esportes de aventura?', function(c){return c.aventura;}]
+]; };
+
+var ANEXO_MODELOS = {
+  pequeno: {
+    letra:'B', titulo:'Anexo B - Termo de Responsabilidade', sub:'EVENTO DE PEQUENO PORTE',
+    descricao:false, rtIdent:false,
+    grupos:[
+      ['Características gerais', [
+        ['c1','O evento será realizado ao ar livre, sem delimitação de área?', function(c){return c.caract(c.tipo==='ar_livre_sem');}],
+        ['c2','O evento será realizado ao ar livre, com delimitação de área e com limitação de público de até 1.000 pessoas?', function(c){return c.caract(c.tipo==='ar_livre_com' && c.pub<=1000);}],
+        ['c3','O evento será realizado em local ou estrutura coberto e aberto nas laterais, possuindo ou não delimitação de área por barreira física nas laterais, desde que estas não comprometam a ventilação, com previsão de público de até 500 pessoas?', function(c){return c.caract(c.tipo==='coberto_aberto' && c.pub<=500);}],
+        ['c4','O evento será realizado em local ou estrutura coberto e fechado nas laterais, com previsão de público de até 100 pessoas?', function(c){return c.caract(c.tipo==='coberto_fechado' && c.pub<=100);}]
+      ]],
+      ['Instalações de Gás Combustível', [
+        ['glp90','Será utilizado mais de 90 kg de GLP<sup>3</sup>?', function(c){return c.glpMais90;}]
+      ]],
+      ['Estruturas provisórias', [
+        ['tendas','Serão utilizadas tendas ou blocos de tendas com mais de 100 m² cada, que não possuam isolamento de no mínimo 2 metros entre si?', function(c){return c.tenda;}],
+        ['arqui','Serão utilizadas arquibancadas provisórias?', function(c){return c.arqui;}],
+        ['palco','Serão utilizadas estruturas provisórias como tablados, camarotes e estruturas congêneres destinadas ao público, essas com nível superior a 60 cm de altura do seu piso em relação ao solo?', function(c){return c.palco;}],
+        ['brinq','Serão utilizados grandes brinquedos mecânicos denominados “atrações”, como os de parques temáticos ou de diversão<sup>4</sup>?', function(c){return c.brinq;}]
+      ]]
+    ],
+    secaoCaract:'2. CARACTERÍSTICAS DO EVENTO',
+    observacoes:false,
+    notas:[NOTA_AREAS, 'NA = Não se aplica.', NOTA_P13, NOTA_ATRACOES]
+  },
+  medio: {
+    letra:'C', titulo:'Anexo C - Laudo técnico', sub:'EVENTO DE MÉDIO PORTE',
+    descricao:true, rtIdent:true,
+    grupos:[
+      ['Características gerais', [
+        ['c1','O evento será realizado ao ar livre, sem delimitação de área, com a montagem de alguma estrutura (ou GLP) que exceda os limites permitidos para isenção ou eventos de pequeno porte?', function(c){return c.caract(c.tipo==='ar_livre_sem');}],
+        ['c2','O evento será realizado ao ar livre, com delimitação de área e previsão de público de 1.001 até 2.500 pessoas?', function(c){return c.caract(c.tipo==='ar_livre_com' && c.pub>1000 && c.pub<=2500);}],
+        ['c3','O evento será realizado em local ou estrutura coberto e aberto nas laterais, possuindo ou não delimitação de área por barreira física nas laterais, desde que estas não comprometam a ventilação, com previsão de público de 501 a 1.250 pessoas.', function(c){return c.caract(c.tipo==='coberto_aberto' && c.pub>500 && c.pub<=1250);}],
+        ['c4','O evento será realizado em local ou estrutura coberto e fechado nas laterais com previsão de público de 101 a 500 pessoas.', function(c){return c.caract(c.tipo==='coberto_fechado' && c.pub>100 && c.pub<=500);}]
+      ]],
+      ['Estruturas provisórias', ESTRUT_CD(3)],
+      ['SMSCI', [
+        ['glp','Haverá uso de GLP<sup>4</sup>? Se sim, informe a quantidade: [[kg]] kg', function(c){return c.glpTem;}],
+        ['in8','A instalação de gás combustível atende aos requisitos da IN 8?', function(c){return c.naSemGlp;}],
+        ['recip','Os recipientes de GLP estarão posicionados em locais comprovadamente sem acesso ao público e protegidos das intempéries?', function(c){return c.naSemGlp;}],
+        ['in6','A proteção por extintores atende aos requisitos da IN 6?'],
+        ['in9','As saídas de emergência atendem aos requisitos da IN 9?'],
+        ['in11','O sistema de iluminação de emergência atende aos requisitos da IN 11?'],
+        ['in13','O sistema de sinalização para abandono de local atende aos requisitos da IN 13?'],
+        ['in18','Havendo a utilização de materiais de acabamento e revestimento, estes atendem aos requisitos da IN 18 - CMAR?', function(c){return c.naSemCmar;}],
+        ['in27','Havendo espetáculo pirotécnico, este atende aos requisitos da IN 27?', function(c){return c.naSemPiro;}],
+        ['gerador','O grupo motogerador possui o devido isolamento e exaustão de gases da combustão?', function(c){return c.naSemGerador;}],
+        ['in28','O dimensionamento dos brigadistas atende aos requisitos da IN 28, estando estes devidamente certificados/credenciados, com previsão de permanecerem durante todo o funcionamento do evento?'],
+        ['in35','O acesso de viaturas foi previsto e atende os requisitos da IN 35?'],
+        ['outros','Caso sejam necessários outros SMSCI, de acordo com as Tabelas 1 e 2 da IN 24, estes estão previstos e serão executados de acordo com as NSCI?']
+      ]],
+      ['Equipamentos', [
+        ['dea','Sendo o público previsto igual ou superior a 1.500 pessoas, foi previsto desfibrilador externo automático (DEA)?', function(c){return c.naDea;}]
+      ]],
+      ['Documentação', [
+        ['doc34','Os documentos previstos no artigo 34 da IN 24, referentes ao dimensionamento e execução dos SMSCI e de eventuais estruturas montadas no evento, foram emitidos e estão de acordo com as NSCI<sup>5</sup>?']
+      ]]
+    ],
+    secaoCaract:'2. SEGURANÇA CONTRA INCÊNDIO E PÂNICO DO EVENTO',
+    observacoes:6,
+    notas:[NOTA_AREAS, 'NA = Não se aplica.', NOTA_ATRACOES, NOTA_P13, NOTA_DOCS,
+      'Este campo deve ser usado para o preenchimento de características e particularidades do evento e dos SMSCI.'],
+    secaoResp:'3. RESPONSÁVEIS PELO EVENTO', rtTitulo:'RESPONSÁVEL TÉCNICO PELO LAUDO TÉCNICO', respDoc:'CPF/CNPJ',
+    secaoTermo:'4. TERMO DE RESPONSABILIDADE DO RESPONSÁVEL TÉCNICO',
+    termo:['Declaro junto ao Corpo de Bombeiros Militar de Santa Catarina (CBMSC) que estou ciente e assumo total responsabilidade pelas informações do evento temporário acima descritas, as quais enquadram o evento como sendo de Médio Porte, conforme a Instrução Normativa (IN) 24 do CBMSC.',
+      'Atesto que os SMSCI do evento, bem como eventuais estruturas montadas, estão corretamente previstos, dimensionados e serão instalados de acordo com as NSCI, estando em pleno funcionamento durante a realização do evento.',
+      'Declaro ainda estar ciente que o descumprimento das NSCI ou à inveracidade das informações prestadas ensejam infração administrativa, conforme Lei Estadual 13.157/2013, podendo ainda responder civil e criminalmente conforme a legislação vigente.']
+  },
+  grande: {
+    letra:'D', titulo:'Anexo D - Memorial Técnico de Segurança Contra Incêndio', sub:'EVENTO DE GRANDE PORTE',
+    descricao:true, rtIdent:true,
+    grupos:[
+      ['Características gerais', [
+        ['c1','O evento será realizado ao ar livre com delimitação de área e previsão de público acima de 2.500 pessoas?', function(c){return c.caract(c.tipo==='ar_livre_com' && c.pub>2500);}],
+        ['c2','O evento será realizado em local ou estrutura coberto e aberto nas laterais, possuindo ou não delimitação de área por barreira física nas laterais, desde que estas não comprometam a ventilação, com previsão de público acima de 1.250 pessoas?', function(c){return c.caract(c.tipo==='coberto_aberto' && c.pub>1250);}],
+        ['c3','O evento será realizado em local ou estrutura coberto e fechado nas laterais com previsão de público acima de 500 pessoas?', function(c){return c.caract(c.tipo==='coberto_fechado' && c.pub>500);}]
+      ]],
+      ['Estruturas provisórias', ESTRUT_CD(3)],
+      ['Instalações de Gás Combustível', [
+        ['glp','Haverá uso de GLP<sup>4</sup>? Se sim, informe a quantidade: [[kg]] kg', function(c){return c.glpTem;}],
+        ['in8','A instalação de gás combustível atenderá aos requisitos da IN 8?', function(c){return c.naSemGlp;}],
+        ['recip','Os recipientes estarão posicionados em locais comprovadamente sem acesso ao público e protegidos das intempéries?', function(c){return c.naSemGlp;}]
+      ]],
+      ['Sistema Preventivo por Extintores', [
+        ['in6','A proteção por extintores atende aos requisitos da IN 6?'],
+        ['extPort','Informe a quantidade de extintores portáteis previstos para o evento<sup>5</sup>: [[_]] extintores'],
+        ['extRod','Informe a quantidade de extintores sobrerrodas previstos para o evento<sup>5</sup>: [[_]] extintores']
+      ]],
+      ['Saídas de Emergência', [
+        ['in9','As saídas de emergência atendem aos requisitos da IN 9?'],
+        ['locais','Informe a quantidade de estruturas com delimitação de área e ambientes fechados que terão concentração de público no evento: [[_]] locais.'],
+        ['identif','Identifique no item 3 deste memorial, todas as estruturas com delimitação de área e ambientes fechados informadas no item anterior, informando as características do local, previsão de público, área, distância máxima a ser percorrida, quantidade e largura total das saídas de emergência para cada um deles.'],
+        ['duas','Existem, no mínimo, duas alternativas de saídas de emergência para cada ambiente com reunião de público que possibilitem diferentes sentidos de fuga?<sup>6</sup>'],
+        ['larg','Foram atendidas as larguras mínimas das rotas de fuga horizontais (acessos) e verticais (escadas e rampas)?'],
+        ['boate','Para eventos que se assemelham a boates ou shows musicais, quando realizados em locais cobertos e fechados nas laterais, foram atendidas as larguras mínimas admitidas das portas conforme a IN 9?', function(c){return c.naNaoFechado;}],
+        ['abrir','As portas de saída são do tipo “de abrir” e têm sentido de abertura igual ao do fluxo de saída?'],
+        ['abertas','As portas que não abrem no sentido do fluxo de saída permanecerão abertas durante toda a realização do evento?'],
+        ['antip','Foram previstas barras antipânico nas portas de saída?'],
+        ['disp','Foi prevista área de dispersão?'],
+        ['placa','Será fixada placa próximo à entrada, com dimensões mínimas de 40 x 20 cm, indicando a lotação máxima autorizada para o local?'],
+        ['ctrl','Foi previsto controle de lotação de público:<br>([[marcaManual]]) Manual ou automatizado, para eventos ao ar livre ou cobertos sem fechamento lateral, mas que tenham delimitação de área por barreiras físicas nas laterais, com público superior a 5.000 pessoas e nos eventos em locais cobertos e fechados nas laterais para público até 1.000 pessoas.<br>([[marcaAuto]]) Automatizado, para eventos em locais cobertos e fechados nas laterais com público acima de 1.000 pessoas.', function(c){return c.naCtrl;}],
+        ['monitor','Para controle de público automatizado, foi previsto monitor ou placar eletrônico exibindo a lotação existente no local?', function(c){return c.naMonitor;}],
+        ['dist','Para eventos em locais cobertos, as distâncias máximas a serem percorridas atendem à Tabela 9 do Anexo C da IN 9?', function(c){return c.naArLivre;}],
+        ['arquiIn9','Os parâmetros mínimos para as arquibancadas são atendidos conforme a IN 9?', function(c){return c.naSemArqui;}],
+        ['rampas','Foram atendidas as exigências da IN 9 para as rampas? Informe a inclinação máxima das rampas prevista para o evento: [[_]] %'],
+        ['escadas','O evento conta com escadas de emergência conforme a IN 9? Se sim, seus critérios são atendidos?'],
+        ['passar','O local do evento possui passarelas? Se sim, atende aos requisitos da IN 9?', function(c){return c.naSemPontes;}]
+      ]],
+      ['Sistema de Iluminação de Emergência', [
+        ['in11','O Sistema de Iluminação de Emergência atende aos requisitos da IN 11?'],
+        ['sieLoc','Foram previstas luminárias de emergência em todos os locais com desníveis, mudanças de direção e intersecções de corredores na rota de fuga, etc?'],
+        ['sieDist','A distância máxima entre dois pontos de SIE atende ao limite de quatro vezes a altura de instalação destes em relação ao piso?'],
+        ['sieQtd','Informe a quantidade total de luminárias previstas para o evento: [[_]] luminárias.']
+      ]],
+      ['Sinalização para Abandono de Local', [
+        ['in13','O Sistema de Sinalização para Abandono de Local atende aos requisitos da IN 13?'],
+        ['salMud','Foram previstas placas de SAL para assinalar todas as mudanças de direção, saídas, obstáculos, etc, de tal forma que em cada ponto de SAL seja possível visualizar o ponto seguinte?'],
+        ['salFluxo','Foram previstas placas indicativas de fluxo? Se sim, indique a quantidade: [[_]] placas'],
+        ['salDim','As placas de SAL possuem as dimensões mínimas e distâncias de visualização que atendam o previsto na Tabela 1 - Anexo A da IN 13?'],
+        ['salLum','Para eventos que se assemelham a boates ou shows musicais realizados em locais cobertos e fechados nas laterais, foram previstas placas luminosas que devem permanecer constantemente iluminadas durante todo o evento?', function(c){return c.naNaoFechado;}]
+      ]],
+      ['Demais normativas', [
+        ['in18','Serão utilizados materiais de acabamento e revestimento de acordo com a IN 18 - CMAR?', function(c){return c.naSemCmar;}],
+        ['in27','Havendo espetáculo pirotécnico, este atende aos requisitos da IN 27?', function(c){return c.naSemPiro;}],
+        ['gerador','O grupo motogerador previsto possui o devido isolamento e exaustão de gases da combustão?', function(c){return c.naSemGerador;}],
+        ['in28','Os brigadistas previstos atendem aos requisitos da IN 28, com a emissão da respectiva DRT de dimensionamento? Informe a quantidade de brigadistas prevista para o evento: [[_]] brigadistas.'],
+        ['in35','O acesso de viaturas foi previsto e atende aos requisitos da IN 35?'],
+        ['outros','Caso sejam necessários outros SMSCI, de acordo com as Tabelas 1 e 2 da IN 24, estes foram previstos e atendem aos requisitos normativos?'],
+        ['croqui','O croqui apresentado contempla todas estruturas e o dimensionamento e localização de todos os SMSCI previstos para o evento, conforme as NSCI?']
+      ]],
+      ['Equipamentos', [
+        ['dea','Sendo o público previsto igual ou superior a 1.500 pessoas, foi previsto desfibrilador externo automático (DEA)?', function(c){return c.naDea;}]
+      ]],
+      ['Documentação', [
+        ['doc34','Os documentos previstos no Artigo 34 da IN 24, referentes ao dimensionamento dos SMSCI e de eventuais estruturas previstas para o evento, foram emitidos e estão de acordo com as NSCI<sup>7</sup>?']
+      ]]
+    ],
+    secaoCaract:'2. SEGURANÇA CONTRA INCÊNDIO E PÂNICO DO EVENTO',
+    observacoes:8,
+    notas:[NOTA_AREAS, 'NA = Não se aplica.', NOTA_ATRACOES, NOTA_P13,
+      'A quantidade de extintores deve ser definida conforme a Tabela 1 e 2 da IN 6, a depender do tipo de extintor.',
+      'Caso não atenda o mínimo de duas saídas, deverá apresentar fundamentação técnica ou cálculo conforme expresso no Artigo 21 da IN 9 nas observações do presente documento. Para configurar a existência de duas saídas independentes deve haver um afastamento mínimo de 10 m entre elas.',
+      NOTA_DOCS,
+      'Este campo deve ser usado para o preenchimento de características e particularidades do evento e dos SMSCI.'],
+    tabelaSaidas:true,
+    secaoResp:'4. RESPONSÁVEIS PELO EVENTO', rtTitulo:'RESPONSÁVEL TÉCNICO PELO MEMORIAL TÉCNICO', respDoc:'CPF',
+    secaoTermo:'5. TERMO DE RESPONSABILIDADE DO RT',
+    termo:['Declaro junto ao Corpo de Bombeiros Militar de Santa Catarina (CBMSC) que estou ciente e assumo total responsabilidade pelas informações do evento temporário acima descritas, as quais enquadram o evento como sendo de Grande Porte, conforme a Instrução Normativa (IN) 24 do CBMSC.',
+      'Atesto que os SMSCI do evento, bem como eventuais estruturas montadas, estão corretamente previstos e dimensionados, de acordo com as NSCI.',
+      'Declaro ainda estar ciente que o descumprimento das NSCI ou à inveracidade das informações prestadas ensejam infração administrativa, conforme Lei Estadual 13.157/2013, podendo ainda responder civil e criminalmente conforme a legislação vigente.']
+  }
+};
+ANEXO_MODELOS.pequeno.secaoTermo = '3. TERMO DE RESPONSABILIDADE';
+ANEXO_MODELOS.pequeno.termo = [
+  'Declaro junto ao Corpo de Bombeiros Militar de Santa Catarina (CBMSC) que estou ciente e assumo total responsabilidade pelas informações do evento temporário acima descritas, as quais enquadram o evento como sendo de Pequeno Porte, conforme a Instrução Normativa (IN) 24 do CBMSC, e que possuo o dever legal de garantir as condições de segurança do local, adotando, operacionalizando e disponibilizando os Sistemas e Medidas de Segurança Contra Incêndio (SMSCI) para o evento de acordo com as Normas de Segurança Contra Incêndio do CBMSC, em especial o artigo 18 da IN 24.',
+  'Declaro ainda estar ciente que o descumprimento das NSCI ou à inveracidade das informações prestadas ensejam infração administrativa, conforme Lei Estadual 13.157/2013, podendo ainda responder civil e criminalmente conforme a legislação vigente.'];
+ANEXO_MODELOS.pequeno.assinatura = 'Assinatura do Responsável pelo Evento';
+
+/* ---------- marcação automática ---------- */
+function anexoAuto(s){
+  var a = {}, porte = classificar(s).porte, m = ANEXO_MODELOS[porte];
+  if(!m) return a;
+  var c = anexoContexto(s);
+  m.grupos.forEach(function(g){
+    g[1].forEach(function(it){
+      if(typeof it[2]==='function'){ var v = it[2](c); if(v) a[m.letra+'.'+it[0]] = v; }
+    });
+  });
+  return a;
+}
+function anexoEfetivo(key){
+  return anexoAnswers.hasOwnProperty(key) ? anexoAnswers[key] : (anexoAutoAtual[key] || '');
+}
+function anexoCellHtml(key){
+  var v = anexoEfetivo(key), man = anexoAnswers.hasOwnProperty(key);
+  function cell(op){
+    var marcado = v===op;
+    return '<td class="chk'+(marcado && man ? ' man' : '')+'" data-akey="'+key+'" data-aval="'+op+'">'+(marcado ? '✕' : '')+'</td>';
+  }
+  return cell('sim') + cell('nao') + cell('na');
+}
+
+/* ---------- blocos do documento ---------- */
+function anxCampo(rotulo, valor, colspan){
+  return '<td class="idlabel"'+(colspan?' colspan="'+colspan+'"':'')+'>'+rotulo+' <span class="idval">'+anxEsc(valor)+'</span></td>';
+}
+function anexoIdent(s, m){
+  var r = '';
+  r += '<tr>'+anxCampo('Nome do evento:', s.evento.nome, 3)+'</tr>';
+  if(m.descricao) r += '<tr>'+anxCampo('Descrição do evento:', [s.evento.tipo, s.evento.obs].filter(Boolean).join(' — '), 3)+'</tr>';
+  r += '<tr><td class="idlabel">Início: <span class="idval">'+anxData(s.evento.dataIni)+'</span> Horário: <span class="idval">'+anxHora(s.evento.horaIni)+' h</span></td>'+
+       '<td class="idlabel" colspan="2">Encerramento: <span class="idval">'+anxData(s.evento.dataFim)+'</span> Horário: <span class="idval">'+anxHora(s.evento.horaFim)+' h</span></td></tr>';
+  r += '<tr><td class="idlabel" colspan="3">Público total previsto: <span class="idval">'+(anxEsc(anxNum(s.car.publico)) || '_______________')+'</span> pessoas</td></tr>';
+  r += '<tr>'+anxCampo('End.:', s.local.end)+anxCampo('Nº', s.local.num)+anxCampo('CEP:', s.local.cep)+'</tr>';
+  r += '<tr>'+anxCampo('Bairro:', s.local.bairro)+anxCampo('Cidade:', s.local.cidade, 2)+'</tr>';
+  r += '<tr>'+anxCampo('Complemento/Ponto de referência:', s.local.compl, 3)+'</tr>';
+  r += '<tr>'+anxCampo('Responsável pelo evento:', s.resp.nome)+anxCampo('CPF/CNPJ:', s.resp.cpf)+anxCampo('Fone:', s.resp.tel)+'</tr>';
+  if(m.rtIdent) r += '<tr>'+anxCampo('Responsável Técnico:', s.rt.nome)+anxCampo('CPF:', s.rt.cpf)+anxCampo('Fone:', s.rt.tel)+'</tr>';
+  function area(v){ var t = anxNum(v); return t ? t + ' m²' : ''; }
+  r += '<tr class="grouphead"><td colspan="3">Quadro de áreas<sup>1</sup></td></tr>';
+  r += '<tr>'+anxCampo('Área total utilizada no evento:', area(s.car.areaTotal), 3)+'</tr>';
+  r += '<tr>'+anxCampo('Área das instalações permanentes:', area(s.car.areaPerm), 3)+'</tr>';
+  r += '<tr>'+anxCampo('Área das estruturas provisórias:', area(s.car.areaProv), 3)+'</tr>';
+  return '<table>'+r+'</table>';
+}
+function anexoPerguntas(m, c){
+  var h = '<table>';
+  m.grupos.forEach(function(g){
+    h += '<tr class="grouphead"><td>'+g[0]+'</td><td class="cab">Sim</td><td class="cab">Não</td><td class="cab">NA<sup>2</sup></td></tr>';
+    g[1].forEach(function(it){
+      var key = m.letra+'.'+it[0];
+      var q = it[1].replace(/\[\[kg\]\]/g, c.kg).replace(/\[\[marcaManual\]\]/g, c.marcaManual)
+                   .replace(/\[\[marcaAuto\]\]/g, c.marcaAuto).replace(/\[\[_\]\]/g, ANX_BRANCO);
+      h += '<tr><td class="qcell'+(anexoEfetivo(key) ? '' : ' pend')+'">'+q+'</td>'+anexoCellHtml(key)+'</tr>';
+    });
+  });
+  if(m.observacoes) h += '<tr><td colspan="4" class="obs">Observações<sup>'+m.observacoes+'</sup>:</td></tr>';
+  return h + '</table>';
+}
+function anexoNotas(notas, titulo){
+  var h = '<table class="notas"><tr class="grouphead"><td colspan="2">'+(titulo||'NOTAS ESPECÍFICAS')+'</td></tr>';
+  notas.forEach(function(n, i){ h += '<tr><td class="nnum">'+(i+1)+'</td><td>'+n+'</td></tr>'; });
+  return h + '</table>';
+}
+function anexoTabelaSaidas(){
+  var cab = ['Nome do Local<sup>1</sup>','Característica de Boate ou Show Musical<sup>2</sup>','Características do Local<sup>3</sup>','Previsão de Público<sup>4</sup>','Área Destinada ao Público<sup>5</sup>','Distância Máxima a Ser Percorrida no Local<sup>6</sup>','Quantidade de Saídas de Emergência<sup>7-9</sup>','Largura Total das Saídas de Emergência<sup>8-9</sup>'];
+  var h = '<table class="saidas"><tr>'+cab.map(function(t){ return '<th>'+t+'</th>'; }).join('')+'</tr>';
+  for(var i=0;i<6;i++){ h += '<tr>'+cab.map(function(){ return '<td>&nbsp;</td>'; }).join('')+'</tr>'; }
+  h += '</table>';
+  h += anexoNotas([
+    'Identificar o espaço de modo a possibilitar o reconhecimento do mesmo no local do evento. Não é necessário informar estruturas cobertas sem delimitação de área para o público.',
+    'Verificar Artigo 23 da IN 9.',
+    'Caracterizar o local, informando se possui fechamento lateral ou lateral e superior, bem como o tipo da estrutura/ambiente.',
+    'Indicar qual a previsão de público (quantidade de pessoas) para o local informado.',
+    'Informar a área total do local em m² que será utilizada pelo público em geral, desconsiderando as áreas de apoio, como bar, banheiros, palco, camarins, entre outros. Esta coluna não deverá ser preenchida para casos onde a área do local não é critério para definição da lotação.',
+    'Informar a distância máxima a ser percorrida, em metros, para atingir local seguro de cada instalação permanente ou estrutura provisória.',
+    'Neste campo deve ser informado o número total de saídas de emergência do local, em unidades. Para eventos semelhantes a boates ou shows musicais, quando realizados em locais cobertos e fechados nas laterais, a quantidade mínima de portas de saída devem ser definidas conforme os valores da Tabela 4 da IN 9. Já para os demais casos, a quantidade mínima quando a população for de até 300 pessoas é de uma porta de saída, e acima de 300, no mínimo duas portas de saída.',
+    'Deve-se somar a largura de todas saídas de emergência e informar neste campo o valor total, em metros. Para fins de cálculo da capacidade de escoamento, o RT deverá verificar as unidades de passagem de acordo com a disposição e largura de cada saída de emergência, bem como prever as quantidades e tamanho mínimo para cada uma, conforme previsto na IN 9.',
+    'Para as arquibancadas o dimensionamento da quantidade de saídas e da largura total diz respeito somente às suas saídas de emergência, sendo que suas circulações, escadas e demais elementos internos devem atender aos requisitos do Artigo 60 da IN 9.'
+  ]);
+  return h;
+}
+function anexoResponsaveis(s, m){
+  var r = '';
+  r += '<tr class="grouphead"><td colspan="2">'+m.rtTitulo+'</td><td class="idlabel">Nº documento de RT: <span class="idval"></span></td></tr>';
+  r += '<tr>'+anxCampo('Nome:', s.rt.nome, 2)+anxCampo('Nº C. Classe:', s.rt.registro)+'</tr>';
+  r += '<tr>'+anxCampo('End.:', '')+anxCampo('Nº:', '')+anxCampo('CEP:', '')+'</tr>';
+  r += '<tr>'+anxCampo('Bairro:', '')+anxCampo('Cidade:', '', 2)+'</tr>';
+  r += '<tr>'+anxCampo('Complemento/Ponto de referência:', '', 3)+'</tr>';
+  r += '<tr>'+anxCampo('E-mail:', s.rt.email, 2)+anxCampo('Telefone:', s.rt.tel)+'</tr>';
+  r += '<tr><td colspan="3" class="assin">_____________________________________<br>Assinatura</td></tr>';
+  r += '<tr class="grouphead"><td colspan="3">RESPONSÁVEL PELO EVENTO</td></tr>';
+  r += '<tr>'+anxCampo('Nome:', s.resp.nome, 2)+anxCampo(m.respDoc+':', s.resp.cpf)+'</tr>';
+  r += '<tr>'+anxCampo('End.:', '')+anxCampo('Nº:', '')+anxCampo('CEP:', '')+'</tr>';
+  r += '<tr>'+anxCampo('Bairro:', '')+anxCampo('Cidade:', '', 2)+'</tr>';
+  r += '<tr>'+anxCampo('Complemento/Ponto de referência:', '', 3)+'</tr>';
+  r += '<tr>'+anxCampo('E-mail:', s.resp.email, 2)+anxCampo('Telefone:', s.resp.tel)+'</tr>';
+  r += '<tr><td colspan="3" class="assin">_____________________________________<br>Assinatura</td></tr>';
+  return '<table>'+r+'</table>';
+}
+
+function renderAnexo(s){
+  var porte = classificar(s).porte;
+  var wrap = document.getElementById('anexoWrap');
+  if(!porte || porte==='isento'){
+    wrap.innerHTML = '<p class="empty-msg">'+(porte==='isento' ? 'Evento isento — não se aplica anexo de regularização.' : 'Preencha a classificação do evento para gerar o anexo.')+'</p>';
+    return;
+  }
+  var m = ANEXO_MODELOS[porte], c = anexoContexto(s);
+  anexoAutoAtual = anexoAuto(s);
+  var html = '<div class="anexo-doc" id="anexoPrintArea">';
+  html += '<h2>'+m.titulo+'</h2><div class="subt">'+m.sub+'</div>';
+  html += '<div class="secttitle">1. IDENTIFICAÇÃO DO EVENTO</div>' + anexoIdent(s, m);
+  html += '<div class="secttitle">'+m.secaoCaract+'</div>' + anexoPerguntas(m, c);
+  html += anexoNotas(m.notas);
+  if(m.tabelaSaidas) html += '<div class="secttitle">3. TABELA DE DIMENSIONAMENTO DAS SAÍDAS DE EMERGÊNCIA</div>' + anexoTabelaSaidas();
+  if(m.secaoResp) html += '<div class="secttitle">'+m.secaoResp+'</div>' + anexoResponsaveis(s, m);
+  html += '<div class="secttitle">'+m.secaoTermo+'</div>';
+  html += '<div class="termo">' + m.termo.map(function(p){ return '<p>'+p+'</p>'; }).join('') +
+          '<div class="sign"><div class="line">Local e data</div></div><div class="sign"><div class="line">'+(m.assinatura || 'Assinatura')+'</div></div></div>';
+  html += '</div>';
+
+  var nPend = 0, nMan = 0;
+  html.replace(/class="qcell pend"/g, function(){ nPend++; return ''; });
+  Object.keys(anexoAnswers).forEach(function(k){ if(html.indexOf('data-akey="'+k+'"')>=0) nMan++; });
+  var legenda = '<div class="anexo-legenda">'+
+    '<b>Modelo oficial completo</b>, com os dados do evento e as respostas do questionário já marcadas. Clique em uma célula para corrigir; marcações feitas à mão aparecem em <b style="color:#1f4fa3;">azul</b> (na impressão saem em preto).<br>'+
+    '<span class="amostra"></span>'+nPend+' pergunta(s) em amarelo são de dimensionamento ou declaração do Responsável Técnico — ficam em branco para ele preencher.'+
+    (nMan ? '<br><button type="button" id="btnAnexoReset">Desfazer as '+nMan+' marcação(ões) feita(s) à mão</button>' : '')+
+    '</div>';
+  wrap.innerHTML = legenda + html;
+  wrap.querySelectorAll('.chk').forEach(function(td){
+    td.addEventListener('click', function(){
+      var k = td.getAttribute('data-akey'), v = td.getAttribute('data-aval');
+      var auto = anexoAutoAtual[k] || '';
+      var novo = (anexoEfetivo(k)===v) ? '' : v;
+      if(novo===auto) delete anexoAnswers[k]; else anexoAnswers[k] = novo;
+      renderAnexo(collectState());
+    });
+  });
+  var btnReset = document.getElementById('btnAnexoReset');
+  if(btnReset) btnReset.addEventListener('click', function(){
+    if(!confirm('Voltar todas as marcações deste anexo para o que o questionário indica?')) return;
+    Object.keys(anexoAnswers).forEach(function(k){ if(html.indexOf('data-akey="'+k+'"')>=0) delete anexoAnswers[k]; });
+    renderAnexo(collectState());
+  });
+}
+
+document.getElementById('btnImprimirAnexo').addEventListener('click', function(){
+  document.body.classList.add('printAnexo');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tabAnexo').style.display='block';
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('printAnexo'); }, 500);
+});
+
+document.getElementById('btnBaixarDocx').addEventListener('click', function(){
+  var s = collectState();
+  var cls = classificar(s);
+  if(!cls.porte || cls.porte==='isento'){ alert('Sem anexo aplicável para este evento.'); return; }
+  var content = document.getElementById('anexoPrintArea');
+  if(!content){ alert('Gere o anexo primeiro.'); return; }
+  var htmlDoc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+    '<head><meta charset="utf-8"><title>Anexo</title>'+
+    '<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;} table{border-collapse:collapse;width:100%;} td,th{border:1px solid #999;padding:4px 6px;font-size:10pt;} th{background:#eee;} h2{text-align:center;} .subt{text-align:center;font-weight:bold;} .secttitle{font-weight:bold;margin-top:10px;} .grouphead td{background:#ddd;font-weight:bold;} .cab,.chk,.nnum{text-align:center;width:34px;} .notas td{font-size:9pt;} .saidas th{font-size:8pt;} .obs{height:40pt;font-weight:bold;} .assin{text-align:center;} .termo{border:1px solid #999;padding:6px;}</style>'+
+    '</head><body>' + content.innerHTML.replace(/class="chk"[^>]*>(.)?</g, function(m){ return m; }) + '</body></html>';
+  var blob = new Blob(['\ufeff', htmlDoc], {type:'application/msword'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  var nome = (s.evento.nome||'evento').replace(/[^a-z0-9]+/gi,'_');
+  a.download = 'Anexo_' + cls.porte + '_' + nome + '.doc';
+  a.click();
+});
+
+/* ===================== IMPORTAR RESPOSTAS DO FORMULÁRIO GOOGLE (CSV) ===================== */
+/* Cada linha da planilha de respostas vira um evento salvo. O vínculo é feito pelo TÍTULO da
+   pergunta (coluna da planilha) — se o título for alterado no Formulário, ajustar em FORM_MAP. */
+var FORM_MAP = [
+  {"t": "Nome do evento", "k": "evento.nome", "tipo": "texto", "rot": "Nome do evento"},
+  {"t": "Tipo de evento", "k": "evento.tipo", "tipo": "tipoEvento", "rot": "Tipo de evento", "op": [["Show musical", "Show musical"], ["Festa junina", "Festa junina"], ["Feira", "Feira"], ["Evento esportivo", "Evento esportivo"], ["Evento religioso", "Evento religioso"], ["Evento social/corporativo", "Evento social/corporativo"], ["Outro", "Outro"]]},
+  {"t": "Descreva o evento em poucas palavras", "k": "evento.obs", "tipo": "texto", "rot": "Descreva o evento em poucas palavras"},
+  {"t": "Data de início", "k": "evento.dataIni", "tipo": "data", "rot": "Data de início"},
+  {"t": "Horário de início", "k": "evento.horaIni", "tipo": "hora", "rot": "Horário de início"},
+  {"t": "Data de encerramento", "k": "evento.dataFim", "tipo": "data", "rot": "Data de encerramento"},
+  {"t": "Horário de encerramento", "k": "evento.horaFim", "tipo": "hora", "rot": "Horário de encerramento"},
+  {"t": "Haverá cobrança de ingresso?", "k": "evento.ingresso", "tipo": "sn", "rot": "cobrança de ingresso"},
+  {"t": "Quem pode participar do evento?", "k": "evento.quem", "tipo": "quem", "rot": "participação"},
+  {"t": "Endereço (rua, estrada ou praça)", "k": "local.end", "tipo": "texto", "rot": "Endereço (rua, estrada ou praça)"},
+  {"t": "Número", "k": "local.num", "tipo": "texto", "rot": "Número"},
+  {"t": "Bairro ou localidade", "k": "local.bairro", "tipo": "texto", "rot": "Bairro ou localidade"},
+  {"t": "Cidade", "k": "local.cidade", "tipo": "texto", "rot": "Cidade"},
+  {"t": "CEP", "k": "local.cep", "tipo": "texto", "rot": "CEP"},
+  {"t": "Complemento / ponto de referência", "k": "local.compl", "tipo": "texto", "rot": "Complemento / ponto de referência"},
+  {"t": "RE (Registro da Edificação) do imóvel", "k": "local.re", "tipo": "texto", "rot": "RE (Registro da Edificação) do imóvel"},
+  {"t": "Protocolo de Funcionamento do imóvel", "k": "local.protocolo", "tipo": "texto", "rot": "Protocolo de Funcionamento do imóvel"},
+  {"t": "Validade do atestado de funcionamento do imóvel", "k": "local.validade", "tipo": "data", "rot": "Validade do atestado de funcionamento do imóvel"},
+  {"t": "O evento usará somente as áreas já regularizadas do imóvel?", "k": "local.soAreasReg", "tipo": "mapa", "rot": "O evento usará somente as áreas já regularizadas do imóvel", "op": [["Sim", "sim"], ["Não", "nao"], ["Não sei", null]]},
+  {"t": "O evento vai alterar os sistemas de segurança contra incêndio já existentes no imóvel?", "k": "local.altSMSCI", "tipo": "mapa", "rot": "O evento vai alterar os sistemas de segurança contra incêndio já existentes no imóvel", "op": [["Sim", "sim"], ["Não", "nao"], ["Não sei", null]]},
+  {"t": "Responsável pelo evento - nome completo ou razão social", "k": "resp.nome", "tipo": "texto", "rot": "Responsável pelo evento - nome completo ou razão social"},
+  {"t": "Responsável pelo evento - CPF ou CNPJ", "k": "resp.cpf", "tipo": "texto", "rot": "Responsável pelo evento - CPF ou CNPJ"},
+  {"t": "Responsável pelo evento - telefone / WhatsApp", "k": "resp.tel", "tipo": "texto", "rot": "Responsável pelo evento - telefone / WhatsApp"},
+  {"t": "Responsável pelo evento - e-mail", "k": "resp.email", "tipo": "email", "rot": "Responsável pelo evento - e-mail"},
+  {"t": "Responsável técnico - nome", "k": "rt.nome", "tipo": "texto", "rot": "Responsável técnico - nome"},
+  {"t": "Responsável técnico - CPF", "k": "rt.cpf", "tipo": "texto", "rot": "Responsável técnico - CPF"},
+  {"t": "Responsável técnico - telefone", "k": "rt.tel", "tipo": "texto", "rot": "Responsável técnico - telefone"},
+  {"t": "Responsável técnico - nº de registro no conselho de classe", "k": "rt.registro", "tipo": "texto", "rot": "Responsável técnico - nº de registro no conselho de classe"},
+  {"t": "Responsável técnico - e-mail", "k": "rt.email", "tipo": "email", "rot": "Responsável técnico - e-mail"},
+  {"t": "Como será o evento? (marque apenas uma opção)", "k": "car.tipoLocal", "tipo": "mapa", "rot": "Como será o evento", "op": [["Ao ar livre, SEM delimitação de área (sem cerca, grade ou controle de entrada)", "ar_livre_sem"], ["Ao ar livre, COM delimitação de área (cercado por grades, tapumes, muros etc.)", "ar_livre_com"], ["Em local ou estrutura COBERTO e ABERTO nas laterais (ex.: tenda sem paredes, galpão aberto)", "coberto_aberto"], ["Em local COBERTO e FECHADO nas laterais (ex.: salão, ginásio, tenda com paredes)", "coberto_fechado"]]},
+  {"t": "Público total previsto (pessoas)", "k": "car.publico", "tipo": "int", "rot": "Público total previsto (pessoas)"},
+  {"t": "Público flutuante, se diferente (pessoas)", "k": "car.publicoFlut", "tipo": "int", "rot": "Público flutuante, se diferente (pessoas)"},
+  {"t": "Como o público do evento será definido?", "k": "car.formaDef", "tipo": "mapa", "rot": "Como o público do evento será definido", "op": [["Cálculo de lotação do local, feito por responsável técnico (IN 9)", "lotacao"], ["Quantidade de ingressos", "ingressos"], ["Limitação de público sem controle por ingresso", "limitacao"], ["Não sei", null]]},
+  {"t": "Área total utilizada no evento (m²)", "k": "car.areaTotal", "tipo": "num", "rot": "Área total utilizada no evento (m²)"},
+  {"t": "Área das instalações permanentes (m²)", "k": "car.areaPerm", "tipo": "num", "rot": "Área das instalações permanentes (m²)"},
+  {"t": "Área das estruturas provisórias (m²)", "k": "car.areaProv", "tipo": "num", "rot": "Área das estruturas provisórias (m²)"},
+  {"t": "Haverá tendas ou bloco de tendas?", "k": "est.tendaTem", "tipo": "sn", "rot": "Haverá tendas ou bloco de tendas"},
+  {"t": "Se sim: quantas tendas ou blocos de tendas separados?", "k": "est.tendaQtd", "tipo": "int", "rot": "quantas tendas ou blocos de tendas separados"},
+  {"t": "Se sim: área de cada tenda ou bloco de tendas (m²)", "k": "est.tendaArea", "tipo": "num", "rot": "área de cada tenda ou bloco de tendas (m²)"},
+  {"t": "Se sim: afastamento entre as tendas ou blocos (metros)", "k": "est.tendaAfast", "tipo": "num", "rot": "afastamento entre as tendas ou blocos (metros)"},
+  {"t": "Se sim: as tendas ficam em local descoberto, abertas em pelo menos metade das laterais e a no máximo 15 metros de caminhada até uma área externa aberta?", "k": "est.lonaDispensa", "tipo": "mapa", "rot": "as tendas ficam em local descoberto, abertas em pelo menos metade das laterais e a no máximo 15 metros de caminhada até uma área externa aberta", "op": [["Sim", "sim"], ["Não", "nao"], ["Não sei", null]]},
+  {"t": "Haverá palco, tablado, camarote ou estrutura parecida?", "k": "est.palcoTem", "tipo": "sn", "rot": "Haverá palco, tablado, camarote ou estrutura parecida"},
+  {"t": "Se sim: área do palco / tablado / camarote (m²)", "k": "est.palcoArea", "tipo": "num", "rot": "área do palco / tablado / camarote (m²)"},
+  {"t": "Se sim: altura do piso em relação ao solo (cm)", "k": "est.palcoAltura", "tipo": "num", "rot": "altura do piso em relação ao solo (cm)"},
+  {"t": "Haverá arquibancada provisória?", "k": "est.arqui", "tipo": "sn", "rot": "Haverá arquibancada provisória"},
+  {"t": "Haverá grandes brinquedos mecânicos (\"atrações\" de parque de diversões)?", "k": "est.brinq", "tipo": "sn", "rot": "Haverá grandes brinquedos mecânicos (\"atrações\" de parque de diversões)"},
+  {"t": "Se sim: quantidade e tipos de brinquedos mecânicos", "k": "est.brinqTipos", "tipo": "texto", "rot": "quantidade e tipos de brinquedos mecânicos"},
+  {"t": "Haverá pontes, passarelas ou estruturas similares?", "k": "est.pontes", "tipo": "sn", "rot": "Haverá pontes, passarelas ou estruturas similares"},
+  {"t": "Haverá estruturas metálicas?", "k": "est.metal", "tipo": "sn", "rot": "Haverá estruturas metálicas"},
+  {"t": "Serão usados materiais de acabamento, revestimento ou decoração que NÃO fazem parte do local?", "k": "est.cmarTem", "tipo": "sn", "rot": "Serão usados materiais de acabamento, revestimento ou decoração que NÃO fazem parte do local"},
+  {"t": "Se sim: algum desses materiais tem tratamento termoacústico?", "k": "est.termo", "tipo": "mapa", "rot": "algum desses materiais tem tratamento termoacústico", "op": [["Sim", "sim"], ["Não", "nao"], ["Não sei", null]]},
+  {"t": "Haverá uso de GLP (gás de cozinha)?", "k": "glp.tem", "tipo": "sn", "rot": "Haverá uso de GLP (gás de cozinha)"},
+  {"t": "Se sim: quantidade de gás em central ou abrigo (kg)", "k": "glp.kgCentral", "tipo": "num", "rot": "quantidade de gás em central ou abrigo (kg)"},
+  {"t": "Se sim: quantos botijões P-13 individuais serão usados?", "k": "glp.unidP13", "tipo": "p13", "rot": "quantos botijões P-13 individuais serão usados"},
+  {"t": "Haverá iluminação especial ou cênica, além da que o local já possui?", "k": "ele.ilum", "tipo": "sn", "rot": "Haverá iluminação especial ou cênica, além da que o local já possui"},
+  {"t": "Haverá sonorização?", "k": "ele.som", "tipo": "sn", "rot": "Haverá sonorização"},
+  {"t": "Haverá gerador de energia (grupo motogerador)?", "k": "ele.gerador", "tipo": "sn", "rot": "Haverá gerador de energia (grupo motogerador)"},
+  {"t": "Haverá festa junina com fogueira?", "k": "ex.junina", "tipo": "sn", "rot": "Haverá festa junina com fogueira"},
+  {"t": "Haverá esportes de aventura?", "k": "ex.aventura", "tipo": "sn", "rot": "Haverá esportes de aventura"},
+  {"t": "Haverá competição ou exibição de carros, motos, aeronaves, rodeio, balonismo ou similar?", "k": "ex.auto", "tipo": "sn", "rot": "Haverá competição ou exibição de carros, motos, aeronaves, rodeio, balonismo ou similar"},
+  {"t": "Se sim: além das pistas, arenas e áreas de manobra, haverá áreas ou estruturas para o público?", "k": "ex.autoArea", "tipo": "mapa", "rot": "além das pistas, arenas e áreas de manobra, haverá áreas ou estruturas para o público", "op": [["Sim", "sim"], ["Não", "nao"], ["Não sei", null]]},
+  {"t": "É um evento itinerante (o mesmo evento em vários municípios)?", "k": "ex.itin", "tipo": "sn", "rot": "É um evento itinerante (o mesmo evento em vários municípios)"},
+  {"t": "Haverá food trucks?", "k": "ex.food", "tipo": "sn", "rot": "Haverá food trucks"},
+  {"t": "Se sim: quantidade de food trucks", "k": "ex.foodQtd", "tipo": "int", "rot": "quantidade de food trucks"},
+  {"t": "Se sim: haverá mais de 1 food truck concentrado em local coberto ou com delimitação de área?", "k": "ex.foodConc", "tipo": "sn", "rot": "haverá mais de 1 food truck concentrado em local coberto ou com delimitação de área"},
+  {"t": "Haverá espetáculo pirotécnico (queima de fogos de artifício)?", "k": "ex.pirTem", "tipo": "sn", "rot": "Haverá espetáculo pirotécnico (queima de fogos de artifício)"},
+  {"t": "Se sim: ambiente da queima dos fogos", "k": "ex.pirAmbiente", "tipo": "mapa", "rot": "ambiente da queima dos fogos", "op": [["Aberto / descoberto", "aberto"], ["Fechado / coberto", "fechado"]]},
+  {"t": "Se sim: classe dos fogos (marque todas que se aplicam)", "k": "ex.pirClasses", "tipo": "classes", "rot": "classe dos fogos", "op": [["Classe A", "A"], ["Classe B", "B"], ["Classe C", "C"], ["Classe D", "D"], ["Indoor", "Indoor"], ["Não sei", null]]},
+  {"t": "Se sim: número de conjuntos de fogos (classe B, C ou D)", "k": "ex.pirConjuntos", "tipo": "int", "rot": "número de conjuntos de fogos (classe B, C ou D)"},
+  {"t": "Se sim: número de tubos por conjunto", "k": "ex.pirTubos", "tipo": "int", "rot": "número de tubos por conjunto"},
+  {"t": "Se sim: calibre dos tubos (mm)", "k": "ex.pirCalibre", "tipo": "num", "rot": "calibre dos tubos (mm)"},
+  {"t": "Se sim: haverá público na área de queima / apresentação dos fogos?", "k": "ex.pirPublico", "tipo": "sn", "rot": "haverá público na área de queima / apresentação dos fogos"},
+  {"t": "Observações", "k": "obsGerais", "tipo": "longo", "rot": "Observações"},
+  {"t": "Declaração", "k": "declaracao", "tipo": "declaracao", "rot": "Declaração"}
+];
+var FORM_REG_KEY = 'evtemp_form_importados_v1';
+
+function fNorm(t){
+  return String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function fP2(n){ n=String(n); return n.length<2 ? '0'+n : n; }
+
+function fParseCSV(text){
+  text = String(text||'').replace(/^\uFEFF/,'');
+  // descobre o separador olhando a primeira linha (fora de aspas)
+  var cont = {',':0, ';':0, '\t':0}, q=false, i, c;
+  for(i=0;i<text.length;i++){
+    c = text[i];
+    if(c==='"') q=!q;
+    else if(!q && c==='\n') break;
+    else if(!q && cont.hasOwnProperty(c)) cont[c]++;
+  }
+  var delim = ',';
+  if(cont[';']>cont[delim]) delim=';';
+  if(cont['\t']>cont[delim]) delim='\t';
+  var rows=[], row=[], cur=''; q=false;
+  for(i=0;i<text.length;i++){
+    c = text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else q=false; }
+      else cur+=c;
+    } else if(c==='"'){ q=true; }
+    else if(c===delim){ row.push(cur); cur=''; }
+    else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+    else if(c==='\r'){ /* ignora */ }
+    else cur+=c;
+  }
+  if(cur!=='' || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(x){ return String(x).trim()!==''; }); });
+}
+
+/* número digitado por leigo -> texto numérico aceito pelos campos do app ("1.355,25 m²" -> "1355.25") */
+function fNumPuro(t){
+  t = String(t).replace(/[.,]+$/,'');
+  var temV = t.indexOf(',')>=0, temP = t.indexOf('.')>=0;
+  if(temV && temP){
+    if(t.lastIndexOf(',')>t.lastIndexOf('.')) t = t.replace(/\./g,'').replace(',','.');
+    else t = t.replace(/,/g,'');
+  } else if(temV){
+    if((t.match(/,/g)||[]).length>1) t = t.replace(/,/g,''); else t = t.replace(',','.');
+  } else if(temP){
+    if(/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g,'');
+  }
+  var n = parseFloat(t);
+  return isNaN(n) ? null : n;
+}
+function fNum(v){
+  // devolve {valor:'123.4'|'' , limpo:true|false}  (limpo=false -> resposta precisou de interpretação)
+  var raw = String(v==null?'':v).trim();
+  if(raw==='') return {valor:'', limpo:true};
+  var mx = raw.match(/(\d[\d.,]*)\s*(?:m|metros?)?\s*[xX×]\s*(\d[\d.,]*)/);
+  if(mx){
+    var a = fNumPuro(mx[1]), b = fNumPuro(mx[2]);
+    if(a!==null && b!==null) return {valor:String(Math.round(a*b*100)/100), limpo:false};
+  }
+  var m = raw.match(/\d[\d.,]*/);
+  if(!m) return {valor:'', limpo:false};
+  var n = fNumPuro(m[0]);
+  if(n===null) return {valor:'', limpo:false};
+  var limpo = /^\d+([.,]\d+)?\s*(m|m2|m²|metros?|kg|quilos?|cm|mm|pessoas|un|unidades?)?\.?$/i.test(raw);
+  return {valor:String(n), limpo:limpo};
+}
+function fData(v){
+  v = String(v==null?'':v).trim(); var m;
+  if((m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1]+'-'+fP2(m[2])+'-'+fP2(m[3]);
+  if((m = v.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/))){
+    var d=+m[1], mo=+m[2], y=+m[3];
+    if(y<100) y+=2000;
+    if(mo>12 && d<=12){ var t=d; d=mo; mo=t; }
+    return y+'-'+fP2(mo)+'-'+fP2(d);
+  }
+  return '';
+}
+function fHora(v){
+  v = String(v==null?'':v).trim();
+  var m = v.match(/(\d{1,2})\s*[:hH]\s*(\d{2})?/);
+  if(!m) return '';
+  var h = +m[1], mi = +(m[2]||0);
+  if(/pm/i.test(v) && h<12) h+=12;
+  if(/am/i.test(v) && h===12) h=0;
+  if(h>23 || mi>59) return '';
+  return fP2(h)+':'+fP2(mi);
+}
+
+function fEstadoVazio(){
+  return {
+    evento:{ nome:'', tipo:'', obs:'', ingresso:null, quem:null, dataIni:'', horaIni:'', dataFim:'', horaFim:'' },
+    local:{ end:'', num:'', bairro:'', cidade:'', cep:'', compl:'', re:'', protocolo:'', validade:'', soAreasReg:null, altSMSCI:null, grupoF:null },
+    resp:{ nome:'', cpf:'', tel:'', email:'' },
+    rt:{ nome:'', cpf:'', tel:'', registro:'', email:'' },
+    car:{ tipoLocal:null, publico:'', publicoFlut:'', formaDef:null, areaTotal:'', areaPerm:'', areaProv:'' },
+    est:{ tendaTem:null, tendaQtd:'', tendaArea:'', tendaAfast:'', lonaDispensa:null, palcoTem:null, palcoArea:'', palcoAltura:'',
+          arqui:null, brinq:null, brinqTipos:'', pontes:null, metal:null, cmarTem:null, termo:null },
+    glp:{ tem:null, kgCentral:'', kgP13:'', unidP13:'' },
+    ele:{ ilum:null, som:null, gerador:null },
+    ex:{ junina:null, aventura:null, auto:null, autoArea:null, itin:null, food:null, foodQtd:'', foodConc:null,
+         pirTem:null, pirAmbiente:null, pirClasses:[], pirConjuntos:'', pirTubos:'', pirCalibre:'', pirPublico:null },
+    obsGerais:''
+  };
+}
+function fSet(obj, caminho, valor){
+  var p = caminho.split('.');
+  if(p.length===1) obj[p[0]] = valor; else obj[p[0]][p[1]] = valor;
+}
+
+/* monta o índice título-normalizado -> definição */
+var FORM_IDX = (function(){
+  var idx = {};
+  FORM_MAP.forEach(function(d){
+    d.opN = {};
+    (d.op||[]).forEach(function(o){ d.opN[fNorm(o[0])] = o[1]; });
+    idx[fNorm(d.t)] = d;
+  });
+  return idx;
+})();
+
+function fLinhaParaEstado(cab, linha, idx){
+  idx = idx || FORM_IDX;
+  var s = fEstadoVazio();
+  var carimbo = '', extras = [], naoSoube = [], conferir = [], obsSolic = '';
+  for(var j=0;j<cab.length;j++){
+    var h = fNorm(cab[j]);
+    var v = String(linha[j]==null?'':linha[j]).trim();
+    if(h.indexOf('carimbo')===0 || h==='timestamp'){ carimbo = v; continue; }
+    var d = idx[h];
+    if(!d || v==='') continue;
+    var vn = fNorm(v), r;
+    switch(d.tipo){
+      case 'texto': case 'email':
+        fSet(s, d.k, v.replace(/\s*[\r\n]+\s*/g,' ')); break;
+      case 'longo':
+        obsSolic = v; break;
+      case 'data':
+        r = fData(v); fSet(s, d.k, r);
+        if(!r) conferir.push(d.rot+': "'+v+'" (data não reconhecida)');
+        break;
+      case 'hora':
+        r = fHora(v); fSet(s, d.k, r);
+        if(!r) conferir.push(d.rot+': "'+v+'" (horário não reconhecido)');
+        break;
+      case 'int': case 'num': case 'p13':
+        r = fNum(v);
+        var valor = r.valor, limpo = r.limpo;
+        if(d.tipo!=='num' && valor!=='') valor = String(Math.round(parseFloat(valor)));
+        if(d.k==='est.palcoAltura' && valor!==''){
+          // campo crítico: o app espera centímetros
+          var nAlt = parseFloat(valor), emMetros = /(^|[^c\w])m(etros?)?\b/i.test(v.replace(/\d/g,' '));
+          if(emMetros || (nAlt>0 && nAlt<=5)){ valor = String(Math.round(nAlt*100)); limpo = false; }
+        }
+        fSet(s, d.k, valor);
+        if(d.tipo==='p13' && valor!=='') s.glp.kgP13 = String(parseFloat(valor)*13);
+        if(!limpo) conferir.push(d.rot+': informado "'+v+'", lido como '+(valor===''?'(vazio)':valor));
+        break;
+      case 'sn':
+        if(vn==='sim') fSet(s, d.k, 'sim');
+        else if(vn==='nao') fSet(s, d.k, 'nao');
+        else conferir.push(d.rot+': "'+v+'"');
+        break;
+      case 'mapa':
+        if(d.opN.hasOwnProperty(vn)){
+          if(d.opN[vn]===null) naoSoube.push(d.rot); else fSet(s, d.k, d.opN[vn]);
+        } else conferir.push(d.rot+': "'+v+'"');
+        break;
+      case 'tipoEvento':
+        if(d.opN.hasOwnProperty(vn)) fSet(s, d.k, d.opN[vn]);
+        else { fSet(s, d.k, 'Outro'); extras.push('tipo de evento: '+v); }
+        break;
+      case 'classes':
+        var cls = [];
+        v.split(/[;,]/).forEach(function(parte){
+          var pn = fNorm(parte);
+          if(pn==='') return;
+          if(d.opN.hasOwnProperty(pn)){
+            if(d.opN[pn]===null) naoSoube.push(d.rot); else if(cls.indexOf(d.opN[pn])<0) cls.push(d.opN[pn]);
+          } else conferir.push(d.rot+': "'+parte.trim()+'"');
+        });
+        fSet(s, d.k, cls);
+        break;
+      case 'quem':
+        if(/resid/.test(vn)) fSet(s, d.k, 'residencia');
+        else if(/empresa/.test(vn)) fSet(s, d.k, 'empresa');
+        else if(/aberto|publico em geral/.test(vn)) fSet(s, d.k, 'aberto');
+        else { fSet(s, d.k, 'outro'); extras.push(d.rot+': '+v); }
+        break;
+      case 'extra':
+        extras.push(d.rot+': '+v); break;
+      case 'declaracao': default:
+        break;
+    }
+  }
+  var obs = [];
+  if(obsSolic) obs.push(obsSolic);
+  if(extras.length) obs.push('Informado no formulário — ' + extras.join('; ') + '.');
+  if(naoSoube.length) obs.push('O solicitante não soube informar: ' + naoSoube.join('; ') + '.');
+  if(conferir.length) obs.push('[CONFERIR e apagar esta linha após revisar] ' + conferir.join(' | '));
+  obs.push(idx===FORM_IDX ? ('(Importado do Formulário Google' + (carimbo?(' — resposta de '+carimbo):'') + ')') : '(Importado da mensagem de WhatsApp da Triagem do GBM)');
+  s.obsGerais = obs.join('\n');
+  return {estado:s, carimbo:carimbo};
+}
+
+function fImportarCSV(text){
+  var rows = fParseCSV(text);
+  if(rows.length<2) return {erro:'O arquivo não tem respostas (só o cabeçalho, ou está vazio).'};
+  var cab = rows[0], reconhecidas = 0, desconhecidas = [];
+  cab.forEach(function(h){
+    var hn = fNorm(h);
+    if(hn==='' || hn.indexOf('carimbo')===0 || hn==='timestamp') return;
+    if(FORM_IDX[hn]) reconhecidas++; else desconhecidas.push(String(h).trim());
+  });
+  if(reconhecidas<5) return {erro:'Este arquivo não parece ser a planilha de respostas do Formulário de Evento Temporário.\n\nNa planilha de respostas use: Arquivo > Fazer download > Valores separados por vírgula (.csv).'};
+
+  var reg = {};
+  try{ reg = JSON.parse(localStorage.getItem(FORM_REG_KEY)) || {}; }catch(e){ reg = {}; }
+  var itens = [];
+  for(var i=1;i<rows.length;i++){
+    var r = fLinhaParaEstado(cab, rows[i]);
+    var nome = r.estado.evento.nome || ('Evento sem nome — resposta ' + (r.carimbo||i));
+    r.estado.evento.nome = nome;
+    itens.push({estado:r.estado, carimbo:r.carimbo, id:(r.carimbo||('linha'+i))+'|'+nome});
+  }
+  var novos = itens.filter(function(it){ return !reg[it.id]; });
+  var jaImportados = itens.length - novos.length;
+  if(novos.length===0){
+    if(!confirm('Todas as '+itens.length+' respostas deste arquivo já foram importadas antes.\n\nImportar de novo mesmo assim? (os eventos que já estão salvos NÃO serão apagados nem alterados)')) return {cancelado:true};
+    novos = itens; jaImportados = 0;
+  }
+  var all = loadAll(), ultimaChave = '', nomes = [];
+  novos.forEach(function(it){
+    var s = it.estado;
+    var key = s.evento.nome + ' :: ' + (s.evento.dataIni||'');
+    if(all[key]){
+      // já existe evento salvo com o mesmo nome e data: nunca sobrescreve — importa com o nome
+      // marcado (a chave de salvamento do app é nome + data de início)
+      var nomeBase = s.evento.nome + ' (formulário ' + (it.carimbo||'reenvio') + ')', n = 2;
+      s.evento.nome = nomeBase; key = s.evento.nome + ' :: ' + (s.evento.dataIni||'');
+      while(all[key]){ s.evento.nome = nomeBase + ' #' + n; key = s.evento.nome + ' :: ' + (s.evento.dataIni||''); n++; }
+    }
+    all[key] = s; reg[it.id] = 1; ultimaChave = key; nomes.push(s.evento.nome);
+  });
+  saveAll(all);
+  localStorage.setItem(FORM_REG_KEY, JSON.stringify(reg));
+  refreshSavedList();
+  document.getElementById('selSalvos').value = ultimaChave;
+  return {novos:novos.length, jaImportados:jaImportados, nomes:nomes, desconhecidas:desconhecidas};
+}
+
+document.getElementById('btnImportForm').addEventListener('click', function(){
+  document.getElementById('fileImportForm').click();
+});
+document.getElementById('fileImportForm').addEventListener('change', function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(evt){
+    var res;
+    try{ res = fImportarCSV(evt.target.result); }
+    catch(err){ alert('Não foi possível ler o arquivo. Confira se é o .csv baixado da planilha de respostas.'); return; }
+    if(res.cancelado) return;
+    if(res.erro){ alert(res.erro); return; }
+    var msg = res.novos + ' evento(s) importado(s) do formulário:\n  • ' + res.nomes.join('\n  • ');
+    if(res.jaImportados) msg += '\n\n' + res.jaImportados + ' resposta(s) já tinham sido importadas antes e foram ignoradas.';
+    if(res.desconhecidas.length) msg += '\n\nATENÇÃO: ' + res.desconhecidas.length + ' coluna(s) da planilha não foram reconhecidas (o título da pergunta foi alterado?):\n  • ' + res.desconhecidas.join('\n  • ');
+    msg += '\n\nPara ver: escolha o evento em "Eventos salvos" e clique em Abrir.';
+    alert(msg);
+  };
+  reader.readAsText(file, 'UTF-8');
+  e.target.value='';
+});
+
+
+/* ===================== COLAR MENSAGEM DO WHATSAPP (TRIAGEM DO GBM) =====================
+   A Triagem (página pública do GBM) monta a mensagem com linhas "• Rótulo: valor".
+   O vínculo é feito pelo rótulo; se um rótulo mudar na Triagem, ajustar em WA_MAP. */
+var SNN_OP = [["Sim","sim"],["Não","nao"],["Não sei",null]];
+var WA_MAP = [
+  {t:"Nome do evento",k:"evento.nome",tipo:"texto",rot:"Nome do evento"},
+  {t:"Tipo de evento",k:"evento.tipo",tipo:"tipoEvento",rot:"Tipo de evento",op:[["Show musical","Show musical"],["Festa junina","Festa junina"],["Feira","Feira"],["Evento esportivo","Evento esportivo"],["Evento religioso","Evento religioso"],["Evento social/corporativo","Evento social/corporativo"],["Outro","Outro"]]},
+  {t:"Descreva o evento em poucas palavras",k:"evento.obs",tipo:"texto",rot:"Descrição"},
+  {t:"Data de início",k:"evento.dataIni",tipo:"data",rot:"Data de início"},
+  {t:"Horário de início",k:"evento.horaIni",tipo:"hora",rot:"Horário de início"},
+  {t:"Data de encerramento",k:"evento.dataFim",tipo:"data",rot:"Data de encerramento"},
+  {t:"Horário de encerramento",k:"evento.horaFim",tipo:"hora",rot:"Horário de encerramento"},
+  {t:"Cobrança de ingresso",k:"evento.ingresso",tipo:"sn",rot:"cobrança de ingresso"},
+  {t:"Quem pode participar do evento",k:"evento.quem",tipo:"quem",rot:"participação"},
+  {t:"Participantes (outro)",k:"extra",tipo:"extra",rot:"participantes"},
+  {t:"Endereço (rua, estrada ou praça)",k:"local.end",tipo:"texto",rot:"Endereço"},
+  {t:"Número",k:"local.num",tipo:"texto",rot:"Número"},
+  {t:"Bairro ou localidade",k:"local.bairro",tipo:"texto",rot:"Bairro"},
+  {t:"Cidade",k:"local.cidade",tipo:"texto",rot:"Cidade"},
+  {t:"CEP",k:"local.cep",tipo:"texto",rot:"CEP"},
+  {t:"Complemento / ponto de referência",k:"local.compl",tipo:"texto",rot:"Complemento"},
+  {t:"Em imóvel já construído",k:"extra",tipo:"extra",rot:"em imóvel já construído"},
+  {t:"RE do imóvel",k:"local.re",tipo:"texto",rot:"RE"},
+  {t:"Protocolo de Funcionamento do imóvel",k:"local.protocolo",tipo:"texto",rot:"Protocolo de Funcionamento"},
+  {t:"Validade do atestado de funcionamento",k:"local.validade",tipo:"data",rot:"Validade do atestado"},
+  {t:"Só áreas regularizadas",k:"local.soAreasReg",tipo:"mapa",rot:"só áreas regularizadas",op:SNN_OP},
+  {t:"Altera sistemas de segurança",k:"local.altSMSCI",tipo:"mapa",rot:"altera sistemas de segurança",op:SNN_OP},
+  {t:"Responsável",k:"resp.nome",tipo:"texto",rot:"Responsável"},
+  {t:"CPF/CNPJ do responsável",k:"resp.cpf",tipo:"texto",rot:"CPF/CNPJ do responsável"},
+  {t:"Telefone do responsável",k:"resp.tel",tipo:"texto",rot:"Telefone do responsável"},
+  {t:"E-mail do responsável",k:"resp.email",tipo:"email",rot:"E-mail do responsável"},
+  {t:"Já tem RT",k:"extra",tipo:"extra",rot:"já tem RT"},
+  {t:"Nome do RT",k:"rt.nome",tipo:"texto",rot:"Nome do RT"},
+  {t:"CPF do RT",k:"rt.cpf",tipo:"texto",rot:"CPF do RT"},
+  {t:"Telefone do RT",k:"rt.tel",tipo:"texto",rot:"Telefone do RT"},
+  {t:"Registro do RT",k:"rt.registro",tipo:"texto",rot:"Registro do RT"},
+  {t:"E-mail do RT",k:"rt.email",tipo:"email",rot:"E-mail do RT"},
+  {t:"Tipo de local",k:"car.tipoLocal",tipo:"mapa",rot:"Tipo de local",op:[
+    ["Ao ar livre, SEM delimitação de área (sem cerca, grade ou controle de entrada)","ar_livre_sem"],
+    ["Ao ar livre, COM delimitação de área (grades, tapumes, muros etc.)","ar_livre_com"],
+    ["Coberto e ABERTO nas laterais (tenda sem paredes, galpão aberto)","coberto_aberto"],
+    ["Coberto e FECHADO nas laterais (salão, ginásio, tenda com paredes)","coberto_fechado"]]},
+  {t:"Público total",k:"car.publico",tipo:"int",rot:"Público total"},
+  {t:"Público flutuante",k:"car.publicoFlut",tipo:"int",rot:"Público flutuante"},
+  {t:"Definição do público",k:"car.formaDef",tipo:"mapa",rot:"Definição do público",op:[["Cálculo de lotação feito por responsável técnico (IN 9)","lotacao"],["Quantidade de ingressos","ingressos"],["Limitação de público sem controle por ingresso","limitacao"],["Não sei",null]]},
+  {t:"Área total (m²)",k:"car.areaTotal",tipo:"num",rot:"Área total (m²)"},
+  {t:"Área permanente (m²)",k:"car.areaPerm",tipo:"num",rot:"Área permanente (m²)"},
+  {t:"Área provisória (m²)",k:"car.areaProv",tipo:"num",rot:"Área provisória (m²)"},
+  {t:"Tendas",k:"est.tendaTem",tipo:"sn",rot:"Tendas"},
+  {t:"Qtd. de tendas/blocos",k:"est.tendaQtd",tipo:"int",rot:"Qtd. de tendas/blocos"},
+  {t:"Maior tenda/bloco (m²)",k:"est.tendaArea",tipo:"num",rot:"Maior tenda/bloco (m²)"},
+  {t:"Afastamento entre tendas (m)",k:"est.tendaAfast",tipo:"num",rot:"Afastamento entre tendas (m)"},
+  {t:"Tendas abertas/até 15 m da saída",k:"est.lonaDispensa",tipo:"mapa",rot:"tendas abertas/até 15 m da saída",op:SNN_OP},
+  {t:"Palco/tablado/camarote",k:"est.palcoTem",tipo:"sn",rot:"Palco/tablado/camarote"},
+  {t:"Área do palco (m²)",k:"est.palcoArea",tipo:"num",rot:"Área do palco (m²)"},
+  {t:"Altura do palco (cm)",k:"est.palcoAltura",tipo:"num",rot:"Altura do palco (cm)"},
+  {t:"Arquibancada provisória",k:"est.arqui",tipo:"sn",rot:"Arquibancada provisória"},
+  {t:"Brinquedos mecânicos",k:"est.brinq",tipo:"sn",rot:"Brinquedos mecânicos"},
+  {t:"Brinquedos (qtd. e tipos)",k:"est.brinqTipos",tipo:"texto",rot:"Brinquedos"},
+  {t:"Pontes/passarelas",k:"est.pontes",tipo:"sn",rot:"Pontes/passarelas"},
+  {t:"Estruturas metálicas",k:"est.metal",tipo:"sn",rot:"Estruturas metálicas"},
+  {t:"Acabamento/decoração extra",k:"est.cmarTem",tipo:"sn",rot:"Acabamento/decoração extra"},
+  {t:"Tratamento termoacústico",k:"est.termo",tipo:"mapa",rot:"tratamento termoacústico",op:SNN_OP},
+  {t:"GLP",k:"glp.tem",tipo:"sn",rot:"GLP"},
+  {t:"GLP em central (kg)",k:"glp.kgCentral",tipo:"num",rot:"GLP em central (kg)"},
+  {t:"Botijões P-13",k:"glp.unidP13",tipo:"p13",rot:"Botijões P-13"},
+  {t:"Iluminação especial",k:"ele.ilum",tipo:"sn",rot:"Iluminação especial"},
+  {t:"Sonorização",k:"ele.som",tipo:"sn",rot:"Sonorização"},
+  {t:"Gerador",k:"ele.gerador",tipo:"sn",rot:"Gerador"},
+  {t:"Fogueira",k:"ex.junina",tipo:"sn",rot:"Fogueira"},
+  {t:"Esportes de aventura",k:"ex.aventura",tipo:"sn",rot:"Esportes de aventura"},
+  {t:"Competição/exibição",k:"ex.auto",tipo:"sn",rot:"Competição/exibição"},
+  {t:"Estruturas para público na competição",k:"ex.autoArea",tipo:"mapa",rot:"estruturas para público na competição",op:SNN_OP},
+  {t:"Itinerante",k:"ex.itin",tipo:"sn",rot:"Itinerante"},
+  {t:"Food trucks",k:"ex.food",tipo:"sn",rot:"Food trucks"},
+  {t:"Qtd. de food trucks",k:"ex.foodQtd",tipo:"int",rot:"Qtd. de food trucks"},
+  {t:"Food trucks concentrados",k:"ex.foodConc",tipo:"sn",rot:"Food trucks concentrados"},
+  {t:"Fogos de artifício",k:"ex.pirTem",tipo:"sn",rot:"Fogos de artifício"},
+  {t:"Ambiente dos fogos",k:"ex.pirAmbiente",tipo:"mapa",rot:"ambiente dos fogos",op:[["Aberto / descoberto","aberto"],["Fechado / coberto","fechado"]]},
+  {t:"Classe dos fogos",k:"ex.pirClasses",tipo:"classes",rot:"classe dos fogos",op:[["Classe A","A"],["Classe B","B"],["Classe C","C"],["Classe D","D"],["Indoor","Indoor"],["Não sei",null]]},
+  {t:"Conjuntos de fogos",k:"ex.pirConjuntos",tipo:"int",rot:"Conjuntos de fogos"},
+  {t:"Tubos por conjunto",k:"ex.pirTubos",tipo:"int",rot:"Tubos por conjunto"},
+  {t:"Calibre (mm)",k:"ex.pirCalibre",tipo:"num",rot:"Calibre (mm)"},
+  {t:"Público na área de queima",k:"ex.pirPublico",tipo:"sn",rot:"Público na área de queima"},
+  {t:"Observações",k:"obsGerais",tipo:"longo",rot:"Observações"},
+  {t:"Declaração",k:"declaracao",tipo:"declaracao",rot:"Declaração"}
+];
+var WA_IDX = (function(){
+  var idx = {};
+  WA_MAP.forEach(function(d){ d.opN = {}; (d.op||[]).forEach(function(o){ d.opN[fNorm(o[0])] = o[1]; }); idx[fNorm(d.t)] = d; });
+  return idx;
+})();
+
+function fImportarWhatsApp(texto){
+  texto = String(texto||'').replace(/\r/g,'');
+  if(!/evento tempor/i.test(fNorm(texto).replace(/ +/g,' ')) && !/EVENTO TEMPOR/i.test(texto))
+    return {erro:'Esta mensagem não parece ser o questionário de Evento Temporário da Triagem do GBM.'};
+  // junta continuação de linhas (observações em várias linhas) à linha anterior
+  var cab = [], lin = [], ultimo = -1;
+  texto.split('\n').forEach(function(l){
+    var m = l.match(/^\s*[•\-\*]\s*([^:]+?)\s*:\s*(.*)$/);
+    if(m && WA_IDX[fNorm(m[1])]){ cab.push(m[1]); lin.push(m[2].trim()); ultimo = cab.length-1; return; }
+    if(/^\s*$/.test(l) || /^\s*\*.*\*\s*$/.test(l) || /^\s*_.*_\s*$/.test(l) || /^Solicitante:/i.test(l)){ ultimo = -1; return; }
+    if(ultimo>=0) lin[ultimo] += ' ' + l.trim();
+  });
+  var reconhecidas = cab.length;
+  if(reconhecidas<5) return {erro:'Não encontrei as respostas na mensagem. Copie a mensagem inteira, do "*ASSUNTO: EVENTO TEMPORÁRIO*" até o fim.'};
+  var r = fLinhaParaEstado(cab, lin, WA_IDX), s = r.estado;
+  if(!s.evento.nome) s.evento.nome = 'Evento sem nome — WhatsApp ' + new Date().toLocaleString('pt-BR');
+  var all = loadAll(), key = s.evento.nome + ' :: ' + (s.evento.dataIni||'');
+  if(all[key]){
+    var nomeBase = s.evento.nome + ' (WhatsApp ' + new Date().toLocaleDateString('pt-BR') + ')', n = 2;
+    s.evento.nome = nomeBase; key = s.evento.nome + ' :: ' + (s.evento.dataIni||'');
+    while(all[key]){ s.evento.nome = nomeBase + ' #' + n; key = s.evento.nome + ' :: ' + (s.evento.dataIni||''); n++; }
+  }
+  s.anexo = {};
+  all[key] = s; saveAll(all); refreshSavedList();
+  document.getElementById('selSalvos').value = key;
+  return {chave:key, nome:s.evento.nome, estado:s, respostas:reconhecidas};
+}
+
+document.getElementById('btnColarWA').addEventListener('click', function(){
+  document.getElementById('waTexto').value = '';
+  document.getElementById('waModal').style.display = 'flex';
+  document.getElementById('waTexto').focus();
+});
+document.getElementById('waCancelar').addEventListener('click', function(){ document.getElementById('waModal').style.display = 'none'; });
+document.getElementById('waImportar').addEventListener('click', function(){
+  var res = fImportarWhatsApp(document.getElementById('waTexto').value);
+  if(res.erro){ alert(res.erro); return; }
+  document.getElementById('waModal').style.display = 'none';
+  applyState(res.estado);
+  alert('Evento importado e salvo: ' + res.nome + '\n\nConfira a seção 10 (Observações): o que precisa de conferência aparece lá.');
+});
+
+/* ===================== init ===================== */
+toggleDetails();
+recalc();
+refreshSavedList();
+</script>
+</body>
+</html>
