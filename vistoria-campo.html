@@ -6057,19 +6057,44 @@ function gdriveCarregarGIS(){
     document.head.appendChild(sc);
   });
 }
+// ── BARREIRA DE CONTA ──
+// Cada aparelho fica vinculado a UMA conta Google: a primeira que fizer login aqui.
+// Se alguém entrar com outra conta, o app não envia nada sem confirmação expressa,
+// para que arquivos de pessoas diferentes nunca se misturem no mesmo Drive.
+// chave local: 'ssci_drive_conta' (escrita direto nas funções, para valer mesmo se outra parte do script falhar antes)
+function gdriveContaVinculada(){ try{ return (localStorage.getItem('ssci_drive_conta')||'').toLowerCase(); }catch(e){ return ''; } }
+function gdriveConferirConta(tok){
+  return fetch('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)', {headers:{Authorization:'Bearer '+tok}})
+    .then(function(r){ if(!r.ok) throw new Error('não consegui confirmar a conta do Drive'); return r.json(); })
+    .then(function(j){
+      var email = ((j.user && j.user.emailAddress)||'').toLowerCase();
+      if(!email) throw new Error('não consegui confirmar a conta do Drive');
+      var vinc = gdriveContaVinculada();
+      if(!vinc){ try{ localStorage.setItem('ssci_drive_conta', email); }catch(e){} return tok; }
+      if(vinc === email) return tok;
+      var troca = window.confirm('Este aparelho está vinculado à conta do Drive:\n' + vinc + '\n\nVocê entrou com outra conta:\n' + email +
+        '\n\nOK = passar a usar ' + email + ' neste aparelho daqui em diante.\nCancelar = não enviar nada.');
+      if(troca){
+        try{ localStorage.setItem('ssci_drive_conta', email); localStorage.removeItem('vistoria_gdrive_pasta'); localStorage.removeItem('p360_gdrive_pasta'); }catch(e){}
+        return tok;
+      }
+      try{ google.accounts.oauth2.revoke(tok, function(){}); }catch(e){}
+      throw new Error('a conta ' + email + ' não é a vinculada a este aparelho (' + vinc + '); nada foi enviado');
+    });
+}
 function gdriveToken(){
   if(gdriveTok.t && Date.now() < gdriveTok.ate) return Promise.resolve(gdriveTok.t);
   return gdriveCarregarGIS().then(function(){
     return new Promise(function(ok, falha){
       var cli = google.accounts.oauth2.initTokenClient({
-        client_id: GDRIVE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.file', login_hint: '10215ssci@gmail.com',
+        client_id: GDRIVE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.file', login_hint: gdriveContaVinculada() || undefined,
         callback: function(r){
-          if(r && r.access_token){ gdriveTok = {t:r.access_token, ate:Date.now()+(Number(r.expires_in||3600)-120)*1000}; ok(gdriveTok.t); }
+          if(r && r.access_token){ var exp = Number(r.expires_in||3600); gdriveConferirConta(r.access_token).then(function(t){ gdriveTok = {t:t, ate:Date.now()+(exp-120)*1000}; ok(t); }, falha); }
           else falha(new Error((r && (r.error_description||r.error)) || 'login não concluído'));
         },
         error_callback: function(e){ falha(new Error((e && (e.message||e.type)) || 'login cancelado')); }
       });
-      cli.requestAccessToken({prompt: ''});
+      cli.requestAccessToken({prompt: gdriveContaVinculada() ? '' : 'select_account'});
     });
   });
 }

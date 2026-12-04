@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Classificação de Risco e Rito — CBMSC</title>
+<style>
+:root{
+  --vermelho:#a3161f; --vermelho-esc:#7a0f16; --cinza:#f3f4f6; --cinza-esc:#374151;
+  --risco1:#16a34a; --risco2:#65a30d; --risco3:#d97706; --risco4:#ea580c; --risco5:#b91c1c;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--cinza);color:#1f2937;}
+header{background:linear-gradient(135deg,var(--vermelho),var(--vermelho-esc));color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+header img{width:36px;height:36px;}
+header h1{font-size:17px;margin:0;line-height:1.2;}
+header p{margin:2px 0 0;font-size:11px;opacity:.85;}
+nav{display:flex;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto;position:sticky;top:64px;z-index:40;}
+nav button{flex:1;min-width:110px;padding:12px 8px;background:none;border:none;font-size:13px;font-weight:600;color:#6b7280;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav button.on{color:var(--vermelho);border-bottom-color:var(--vermelho);}
+main{max-width:980px;margin:0 auto;padding:16px;}
+.view{display:none;}
+.view.on{display:block;}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+.card h2{font-size:15px;margin:0 0 12px;color:var(--vermelho-esc);border-bottom:2px solid var(--cinza);padding-bottom:8px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:600px){.grid{grid-template-columns:1fr;}}
+label{display:block;font-size:12px;font-weight:600;color:var(--cinza-esc);margin-bottom:4px;}
+input[type=text],input[type=number],select,textarea{width:100%;padding:9px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;margin-bottom:10px;background:#fff;}
+textarea{font-family:inherit;line-height:1.5;resize:vertical;}
+.chk{display:flex;align-items:flex-start;gap:8px;padding:7px 0;font-size:13px;border-bottom:1px solid #f3f4f6;}
+.chk input{margin-top:3px;}
+.chk small{display:block;color:#6b7280;font-size:11px;}
+.sec-title{font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.03em;margin:14px 0 6px;}
+button.btn{background:var(--vermelho);color:#fff;border:none;padding:11px 18px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;}
+button.btn.secundario{background:#fff;color:var(--vermelho);border:2px solid var(--vermelho);}
+button.btn.pequeno{padding:6px 12px;font-size:12px;}
+button.btn:disabled{opacity:.5;cursor:default;}
+.resultado{border-radius:12px;padding:18px;color:#fff;margin-bottom:14px;}
+.resultado h2{margin:0 0 4px;font-size:22px;}
+.resultado .rito{font-size:14px;opacity:.95;margin-bottom:8px;}
+.badge{display:inline-block;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;margin-right:6px;}
+.fundamentos{background:#fff;border-radius:10px;padding:14px;margin-top:6px;}
+.fundamentos li{font-size:13px;margin-bottom:8px;line-height:1.4;}
+.fundamentos b{color:var(--vermelho-esc);}
+.alerta{background:#fef3c7;border-left:4px solid #d97706;padding:10px 12px;border-radius:6px;font-size:13px;margin-top:8px;}
+.hist-item{padding:12px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;cursor:pointer;}
+.hist-item:hover{background:#f9fafb;}
+.hist-item .top{display:flex;justify-content:space-between;align-items:center;}
+.hist-item .risco-chip{color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.small{font-size:11px;color:#6b7280;}
+.vazio{text-align:center;padding:40px 20px;color:#9ca3af;}
+.q-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f3f4f6;}
+.q-row:last-child{border-bottom:none;}
+.q-text{font-size:13px;color:#1f2937;flex:1;}
+.q-text small{display:block;color:#9ca3af;font-size:11px;margin-top:2px;}
+.q-help{font-size:12px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:6px 8px;margin-top:4px;}
+.tgl-group{display:flex;border:1px solid #d1d5db;border-radius:8px;overflow:hidden;flex-shrink:0;}
+.tgl-btn{border:none;background:#fff;padding:7px 14px;font-size:12px;font-weight:700;color:#6b7280;cursor:pointer;}
+.tgl-btn+.tgl-btn{border-left:1px solid #d1d5db;}
+.tgl-btn.on{background:var(--vermelho);color:#fff;}
+.tgl-btn.on[data-val="0"]{background:#6b7280;}
+footer{text-align:center;font-size:11px;color:#9ca3af;padding:20px;}
+</style>
+</head>
+<body>
+<header>
+  <img id="icone-header" alt="ícone">
+  <div>
+    <h1>Classificação de Risco e Rito</h1>
+    <p>IN 1 - Parte 1 CBMSC · vigente desde 24/04/2024</p>
+  </div>
+</header>
+
+<nav>
+  <button class="on" data-view="classificar">📋 Classificar</button>
+  <button data-view="mista">🏢 Ocupação Mista</button>
+  <button data-view="historico">🗂️ Histórico</button>
+  <button data-view="config">⚙️ Configurações</button>
+  <button data-view="sobre">ℹ️ Sobre</button>
+</nav>
+
+<main>
+
+<!-- ===================== VIEW CLASSIFICAR ===================== -->
+<div class="view on" id="view-classificar">
+
+  <div class="card">
+    <h2>1. Dados de contato do solicitante</h2>
+    <div class="grid">
+      <div><label>Nome do solicitante</label><input type="text" id="s-nome" placeholder="Nome completo ou razão social"></div>
+      <div><label>CPF/CNPJ</label><input type="text" id="s-doc" placeholder="000.000.000-00"></div>
+      <div><label>Telefone</label><input type="text" id="s-tel" placeholder="(48) 90000-0000"></div>
+      <div><label>E-mail</label><input type="text" id="s-email" placeholder="nome@exemplo.com"></div>
+    </div>
+    <div class="sec-title">Responsável técnico (se houver)</div>
+    <div class="grid">
+      <div><label>Nome do RT</label><input type="text" id="rt-nome" placeholder="Nome completo"></div>
+      <div><label>Registro (CREA/CAU/CRT)</label><input type="text" id="rt-registro" placeholder="Nº de registro"></div>
+      <div><label>Telefone do RT</label><input type="text" id="rt-tel" placeholder="(48) 90000-0000"></div>
+      <div><label>E-mail do RT</label><input type="text" id="rt-email" placeholder="nome@exemplo.com"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Identificação do imóvel (opcional)</h2>
+    <div class="grid">
+      <div><label>Nome do imóvel / RE</label><input type="text" id="f-nome" placeholder="Ex: Mercado Central / RE8013000123A"></div>
+      <div><label>Endereço</label><input type="text" id="f-endereco" placeholder="Rua, número, bairro"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. Situações especiais do Risco I</h2>
+    <p class="small">Responda Sim ou Não. Se qualquer resposta for Sim, e não houver gatilho de Risco V, a edificação é classificada como Risco I, isenta de atestados (Art. 10).</p>
+    <div id="grupo-risco1"></div>
+  </div>
+
+  <div class="card">
+    <h2>4. Dados da edificação</h2>
+    <div class="grid">
+      <div><label>Qual o grupo/divisão de ocupação (NSCI)?</label>
+        <select id="f-ocupacao" onchange="aoTrocarOcupacao()"></select>
+        <p class="small" style="margin-top:-6px">Se não souber qual código escolher, peça ajuda ao responsável técnico — essa classificação é definida pelo CBMSC.</p>
+      </div>
+      <div id="bloco-a1tipo" style="display:none">
+        <label>Tipo de construção (divisão A-1)</label>
+        <select id="f-a1tipo">
+          <option value="Isolada">Isolada (casa solta, com afastamento)</option>
+          <option value="Geminada/conjugada">Geminada/conjugada (parede compartilhada)</option>
+          <option value="Unifamiliar mista H<6m">Unifamiliar mista, com altura menor que 6 m</option>
+        </select>
+      </div>
+      <div id="bloco-c2carga" style="display:none">
+        <label>A carga de incêndio do comércio (C-2) é média ou alta?</label>
+        <select id="f-c2carga">
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+        </select>
+        <p class="small" style="margin-top:-6px">Ex.: roupas, calçados e papelaria costumam ser carga média; tintas, vernizes e artigos de cera costumam ser carga alta. Se não souber, peça ao responsável técnico.</p>
+      </div>
+      <div><label>Quanto de área total construída (m²)?</label><input type="number" id="f-area" min="0" step="0.01"></div>
+      <div><label>Quantos pavimentos?</label><input type="number" id="f-pavimentos" min="0" step="1"></div>
+      <div><label>Qual a altura — piso do pavimento mais elevado (m)?</label><input type="number" id="f-altura" min="0" step="0.01"></div>
+    </div>
+    <div id="grupo-mista"></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Lotação e GLP</h2>
+    <div class="grid">
+      <div><label>Quanto de lotação total (pessoas)?</label><input type="number" id="f-lotacao" min="0" step="1"></div>
+      <div><label>Quanto de GLP (kg)?</label><input type="number" id="f-glp" min="0" step="0.1"></div>
+    </div>
+    <div id="grupo-f6f11"></div>
+  </div>
+
+  <div class="card">
+    <h2>6. Líquidos inflamáveis / combustíveis</h2>
+    <div class="grid">
+      <div><label>Quanto em área interna (litros)?</label><input type="number" id="f-liq-int" min="0" step="0.1"></div>
+      <div><label>Quanto em área externa (m³)?</label><input type="number" id="f-liq-ext" min="0" step="0.01"></div>
+    </div>
+    <p class="small">Referência: Nota 3 do Art. 5º e Nota geral "a" do Anexo A.</p>
+  </div>
+
+  <div class="card">
+    <h2>7. Materiais e riscos especiais (gatilhos de Risco V)</h2>
+    <p class="small">Responda Sim ou Não.</p>
+    <div id="grupo-risco5"></div>
+    <div style="margin-top:10px"><label>Quanto de carga de incêndio (MJ/m²), se conhecida?</label><input type="number" id="f-carga" min="0" step="1" placeholder="Limite: 2.280 MJ/m² (120 kg/m²)"></div>
+  </div>
+
+  <div class="card">
+    <h2>8. Situação do imóvel</h2>
+    <div class="grid">
+      <div><label>Situação temporal (Lei 16.157/13)</label>
+        <select id="f-situacao">
+          <option value="novo">Novo</option>
+          <option value="recente">Recente</option>
+          <option value="existente">Existente</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" onclick="classificar()">⚙️ Classificar</button>
+    <button class="btn secundario" onclick="limparForm()">🗑️ Limpar formulário</button>
+  </div>
+
+  <div id="area-resultado"></div>
+
+</div>
+
+<!-- ===================== VIEW OCUPAÇÃO MISTA ===================== -->
+<div class="view" id="view-mista">
+
+  <div class="card">
+    <h2>Ocupação mista — sistemas exigidos (Art. 11, IN 1 - Parte 2)</h2>
+    <p class="small">Use esta aba quando o imóvel tem mais de uma ocupação não isolada entre si (ex.: posto + hotel + restaurante + lojas no mesmo prédio). Para blocos isolados entre si (IN 14), calcule cada bloco separadamente na aba "Classificar".</p>
+
+    <label>As diferentes ocupações são isoladas entre si (parede corta-fogo ou afastamento, conforme IN 14)?</label>
+    <select id="mx-isolado" onchange="mxAtualizarUI()">
+      <option value="nao">Não — é preciso somar os sistemas exigidos (Art. 11)</option>
+      <option value="sim">Sim — são isoladas (calcule cada bloco separadamente na aba Classificar)</option>
+    </select>
+
+    <div id="mx-bloco-compart">
+      <label>As áreas são compartimentadas entre si (parede/porta corta-fogo entre as ocupações, sem isolamento total)?</label>
+      <select id="mx-compartimentado">
+        <option value="nao">Não — não há compartimentação entre as ocupações</option>
+        <option value="sim">Sim — as ocupações são compartimentadas entre si</option>
+      </select>
+      <p class="small" style="margin-top:-6px">Se compartimentado: a altura usada para cada ocupação é a do último pavimento dela. Se não: usa-se a altura total do prédio para todas.</p>
+    </div>
+  </div>
+
+  <div class="card" id="mx-aviso-isolado" style="display:none">
+    <div class="alerta">Como as ocupações são isoladas entre si, cada bloco deve ser calculado separadamente na aba <b>Classificar</b>, usando a área e altura próprias de cada bloco. Esta aba de soma automática não se aplica nesse caso.</div>
+  </div>
+
+  <div id="mx-conteudo">
+    <div class="card">
+      <h2>Ocupações do imóvel</h2>
+      <div id="mx-lista"></div>
+      <button class="btn secundario pequeno" onclick="mxAdicionarOcupacao()">+ Adicionar ocupação</button>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn" onclick="mxCalcular()">Calcular sistemas exigidos</button>
+    </div>
+
+    <div id="mx-resultado"></div>
+  </div>
+
+</div>
+
+<!-- ===================== VIEW HISTORICO ===================== -->
+<div class="view" id="view-historico">
+  <div class="card">
+    <h2>Classificações salvas</h2>
+    <div class="toolbar">
+      <button class="btn secundario pequeno" onclick="exportarJSON()">⬇️ Exportar JSON</button>
+      <label class="btn secundario pequeno" style="display:inline-block;cursor:pointer;">⬆️ Importar JSON
+        <input type="file" accept="application/json" onchange="importarJSON(event)" style="display:none">
+      </label>
+    </div>
+    <div id="lista-historico"></div>
+  </div>
+</div>
+
+<!-- ===================== VIEW CONFIGURAÇÕES ===================== -->
+<div class="view" id="view-config">
+  <div class="card">
+    <h2>Dados do quartel para dúvidas do solicitante</h2>
+    <p class="small">Esses dados aparecem no final do texto de orientação. Atualize aqui se você mudar de quartel/OBM.</p>
+    <div class="grid">
+      <div><label>Nome do quartel / OBM</label><input type="text" id="c-quartel" placeholder="Ex: 17º BBM"></div>
+      <div><label>Setor (SSCI)</label><input type="text" id="c-setor" placeholder="Ex: SSCI"></div>
+      <div><label>Endereço</label><input type="text" id="c-endereco" placeholder="Rua, número, cidade"></div>
+      <div><label>Telefone</label><input type="text" id="c-tel" placeholder="(48) 0000-0000"></div>
+      <div><label>E-mail</label><input type="text" id="c-email" placeholder="ssci@cbm.sc.gov.br"></div>
+      <div><label>Horário de atendimento</label><input type="text" id="c-horario" placeholder="Ex: segunda a sexta, 8h às 17h"></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" onclick="salvarConfig()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VIEW SOBRE ===================== -->
+<div class="view" id="view-sobre">
+  <div class="card">
+    <h2>Sobre este aplicativo</h2>
+    <p style="font-size:13px;line-height:1.6">
+      Classifica edificações em Risco I a V e indica o rito de tramitação (isento, processo simplificado ou processo
+      ordinário), com base na <b>IN 1 - Parte 1 do CBMSC</b> (Procedimentos Administrativos, vigente a partir de 24/04/2024),
+      especialmente Art. 5º e Anexo A (Quadros 1, 2 e 3).
+    </p>
+    <p style="font-size:13px;line-height:1.6">
+      <b>Quais sistemas exigidos o app já indica:</b> desde a incorporação da <b>IN 1 - Parte 2</b> (Sistemas e Medidas de SCI),
+      o app lista os sistemas preventivos exigidos — com a IN de cada sistema, se é vital, e as notas de substituição/compensação
+      aplicáveis — para os grupos A, B, C, D, E, F (todas as divisões), G, H, I e J-1/J-2 (Anexo B, Tabelas 2 a 20).
+    </p>
+    <p style="font-size:13px;line-height:1.6">
+      <b>Limitações atuais:</b> os grupos K (energia), L-2/L-3 (indústria/depósito de explosivos), a maior parte do grupo M
+      (riscos especiais) e depósitos J-3/J-4 de grande porte (Tabelas 21 a 30 do Anexo B) ainda não foram incorporados —
+      não foi possível obter o texto completo dessas tabelas nesta versão; o app avisa quando isso ocorre e indica onde
+      conferir manualmente. O app também não trata em detalhe ocupações mistas com múltiplos usos simultâneos — nesses
+      casos, confira manualmente o Art. 12 e o Art. 50, §§1º a 3º da IN 1 - Parte 1, e o Art. 11 da IN 1 - Parte 2. As
+      descrições de cada grupo/divisão de ocupação usam a tabela oficial da IN 1 - Parte 2, Anexo A; em caso de dúvida
+      sobre o enquadramento exato, confirme com o responsável técnico.
+    </p>
+    <p style="font-size:13px;line-height:1.6">
+      Funciona 100% offline. Os dados ficam salvos apenas neste dispositivo (localStorage) — use "Exportar JSON" para
+      backup.
+    </p>
+  </div>
+</div>
+
+</main>
+<footer>Ferramenta de apoio — não substitui a análise técnica do RT nem a decisão do CBMSC.</footer>
+
+<script>
+/* ===================== DADOS (IN 1 - Parte 1 e Parte 2, CBMSC) ===================== */
+/* ============================================================
+   ANEXO A - IN 1 - PARTE 2 - TABELA 1 - CLASSIFICAÇÃO DAS OCUPAÇÕES
+   Lista completa de divisões, com grupo/ocupação/descrição/destinação oficiais
+   ============================================================ */
+const DIVISOES = [
+ {div:'A-1', grupo:'A', ocup:'Residencial', desc:'Multifamiliar horizontal e unifamiliar', dest:'Condomínios horizontais, casas geminadas/conjugadas e residências unifamiliares mistas'},
+ {div:'A-2', grupo:'A', ocup:'Residencial', desc:'Multifamiliar vertical', dest:'Edifícios de apartamentos em geral'},
+ {div:'A-3', grupo:'A', ocup:'Residencial', desc:'Coletiva', dest:'Pensionatos, internatos, alojamentos, mosteiros, conventos. Capacidade máxima de 16 leitos'},
+ {div:'B-1', grupo:'B', ocup:'Serviço de Hospedagem', desc:'Hotel e assemelhado', dest:'Hotéis, motéis, pensões, hospedarias, pousadas, albergues, casas de cômodos, divisão A-3 com mais de 16 leitos'},
+ {div:'B-2', grupo:'B', ocup:'Serviço de Hospedagem', desc:'Hotel residencial', dest:'Hotéis e assemelhados com cozinha própria nos apartamentos (apart-hotéis, flats, hotéis residenciais)'},
+ {div:'C-1', grupo:'C', ocup:'Comercial', desc:'Comércio com baixa carga de incêndio', dest:'Açougue, artigos de metal ou vidro, bijuterias, louças, artigos hospitalares, eletrodomésticos, verdureiras, floricultura, automóveis, bebidas fermentadas e outros'},
+ {div:'C-2', grupo:'C', ocup:'Comercial', desc:'Comércio com média, alta ou altíssima carga de incêndio', dest:'Lojas de departamentos, magazines, armarinhos, galerias comerciais, supermercados, mercados, bebidas destiladas, brinquedos, calçados, drogarias, couro, artigos esportivos, livrarias, têxteis, móveis e outros'},
+ {div:'C-3', grupo:'C', ocup:'Comercial', desc:'Shopping centers', dest:'Centro de compras em geral (shopping centers)'},
+ {div:'D-1', grupo:'D', ocup:'Serviço profissional', desc:'Local para prestação de serviço profissional ou condução de negócios', dest:'Escritórios administrativos/técnicos, instituições financeiras (fora D-2), repartições públicas, cabeleireiros, correios, processamento de dados'},
+ {div:'D-2', grupo:'D', ocup:'Serviço profissional', desc:'Agência bancária', dest:'Agências bancárias e assemelhados'},
+ {div:'D-3', grupo:'D', ocup:'Serviço profissional', desc:'Serviço de reparação (exceto G-4)', dest:'Lavanderias, assistência técnica, chaveiros, pintura de letreiros, oficinas elétricas/hidráulicas/mecânicas'},
+ {div:'D-4', grupo:'D', ocup:'Serviço profissional', desc:'Laboratório', dest:'Laboratórios de análises clínicas sem internação, laboratórios químicos/fotográficos e assemelhados'},
+ {div:'E-1', grupo:'E', ocup:'Educacional e cultura física', desc:'Escola em geral', dest:'Escolas de 1º, 2º e 3º graus, cursos supletivos e pré-universitário'},
+ {div:'E-2', grupo:'E', ocup:'Educacional e cultura física', desc:'Escola especial', dest:'Escolas de artes/artesanato/línguas/cultura, escolas religiosas'},
+ {div:'E-3', grupo:'E', ocup:'Educacional e cultura física', desc:'Espaço para cultura física', dest:'Ensino/prática de artes marciais, natação, ginástica, esportes coletivos (fora F-3), sauna, fisioterapia — sem arquibancadas'},
+ {div:'E-4', grupo:'E', ocup:'Educacional e cultura física', desc:'Centro de treinamento profissional', dest:'Escolas profissionais em geral'},
+ {div:'E-5', grupo:'E', ocup:'Educacional e cultura física', desc:'Pré-escola', dest:'Creches, escolas maternais, jardins de infância'},
+ {div:'E-6', grupo:'E', ocup:'Educacional e cultura física', desc:'Escola para portadores de deficiências', dest:'Escolas para excepcionais, deficientes visuais e auditivos'},
+ {div:'F-1', grupo:'F', ocup:'Local de Reunião de Público', desc:'Local onde há objeto de valor inestimável', dest:'Museus, centro de documentos históricos, galerias de arte, bibliotecas'},
+ {div:'F-2', grupo:'F', ocup:'Local de Reunião de Público', desc:'Local religioso e velório', dest:'Igrejas, capelas, sinagogas, mesquitas, templos, cemitérios, crematórios, necrotérios, salas de funerais'},
+ {div:'F-3', grupo:'F', ocup:'Local de Reunião de Público', desc:'Centro esportivo e de exibição', dest:'Arenas, estádios, ginásios, piscinas, rodeios, autódromos, sambódromos — todos com arquibancadas'},
+ {div:'F-4', grupo:'F', ocup:'Local de Reunião de Público', desc:'Estação e terminal de passageiros', dest:'Estações rodoferroviárias e marítimas, portos, metrô, aeroportos, heliponto'},
+ {div:'F-5', grupo:'F', ocup:'Local de Reunião de Público', desc:'Arte cênica e auditório', dest:'Teatros, cinemas, óperas, auditórios de rádio/TV, auditórios em geral'},
+ {div:'F-6', grupo:'F', ocup:'Local de Reunião de Público', desc:'Clubes sociais e diversão', dest:'Salões de festa (buffet), centro de eventos, restaurantes dançantes, clubes sociais, bingo, bilhares, tiro ao alvo, boliche'},
+ {div:'F-7', grupo:'F', ocup:'Local de Reunião de Público', desc:'Construção provisória', dest:'Circos, palcos, estruturas temporárias diversas — sistemas definidos em IN específica (IN 24)'},
+ {div:'F-8', grupo:'F', ocup:'Local de Reunião de Público', desc:'Local para refeição', dest:'Restaurantes, lanchonetes, bares, cafés, refeitórios, cantinas'},
+ {div:'F-9', grupo:'F', ocup:'Local de Reunião de Público', desc:'Recreação pública', dest:'Jardim zoológico, parques recreativos e temáticos, parques aquáticos'},
+ {div:'F-10', grupo:'F', ocup:'Local de Reunião de Público', desc:'Exposição de objetos ou animais', dest:'Salões e salas para exposição de objetos ou animais. Edificações permanentes'},
+ {div:'F-11', grupo:'F', ocup:'Local de Reunião de Público', desc:'Boate', dest:'Casas noturnas, danceterias, discotecas e assemelhados'},
+ {div:'G-1', grupo:'G', ocup:'Serviço automotivo e assemelhados', desc:'Garagem sem acesso de público e sem abastecimento', dest:'Garagens automáticas, garagens com manobristas, estacionamentos'},
+ {div:'G-2', grupo:'G', ocup:'Serviço automotivo e assemelhados', desc:'Garagem com acesso de público e sem abastecimento', dest:'Garagens coletivas sem automação (exceto veículos de carga e coletivos)'},
+ {div:'G-3', grupo:'G', ocup:'Serviço automotivo e assemelhados', desc:'Local dotado de abastecimento de combustível', dest:'Postos de abastecimento (tanque subterrâneo) e serviço, garagens (exceto carga/coletivos)'},
+ {div:'G-4', grupo:'G', ocup:'Serviço automotivo e assemelhados', desc:'Serviço de conservação, manutenção e reparos', dest:'Oficinas de conserto de veículos, borracharia, oficinas de veículos de carga/coletivos, retificadoras'},
+ {div:'G-5', grupo:'G', ocup:'Serviço automotivo e assemelhados', desc:'Hangares', dest:'Abrigos para aeronaves com ou sem abastecimento'},
+ {div:'H-1', grupo:'H', ocup:'Serviço de saúde e institucional', desc:'Hospital veterinário e assemelhados', dest:'Hospitais, clínicas e consultórios veterinários (inclui alojamento)'},
+ {div:'H-2', grupo:'H', ocup:'Serviço de saúde e institucional', desc:'Local onde pessoas requerem cuidados especiais por limitações físicas ou mentais', dest:'Asilos, orfanatos, abrigos geriátricos, hospitais psiquiátricos, reformatórios, tratamento de dependentes — todos sem celas'},
+ {div:'H-3', grupo:'H', ocup:'Serviço de saúde e institucional', desc:'Hospitalar', dest:'Hospitais, casa de saúde, prontos-socorros, clínicas com internação, postos de saúde com internação'},
+ {div:'H-4', grupo:'H', ocup:'Serviço de saúde e institucional', desc:'Edificação Pública', dest:'Edificações dos poderes executivo/legislativo/judiciário, cartórios, quartéis, delegacias, consulados'},
+ {div:'H-5', grupo:'H', ocup:'Serviço de saúde e institucional', desc:'Local onde a liberdade das pessoas sofre restrições', dest:'Hospitais psiquiátricos, manicômios, reformatórios, prisões em geral — todos com celas'},
+ {div:'H-6', grupo:'H', ocup:'Serviço de saúde e institucional', desc:'Clínica e consultório médico e odontológico', dest:'Clínicas médicas, consultórios, hemodiálise, ambulatórios, postos de saúde — sem internação'},
+ {div:'I-1', grupo:'I', ocup:'Indústria', desc:'Locais onde a carga de incêndio é de até 300 MJ/m²', dest:'Indústrias de aço, artigos de metal, gesso, cimento, cerâmica, olarias, ferramentas, joias, sabão, laticínios e outros'},
+ {div:'I-2', grupo:'I', ocup:'Indústria', desc:'Locais com média carga de incêndio', dest:'Indústrias de automóveis, bebidas destiladas, instrumentos musicais, móveis, alimentos, couro, plásticos, baterias, calçados'},
+ {div:'I-3', grupo:'I', ocup:'Indústria', desc:'Locais com alta ou altíssima carga de incêndio', dest:'Indústrias de inflamáveis, combustíveis, materiais oxidantes, ceras, tintas, borracha, artigos em madeira, gráficas, solventes'},
+ {div:'J-1', grupo:'J', ocup:'Depósito', desc:'Depósitos de material incombustível', dest:'Edificações sem processo industrial que armazenam tijolos, pedras, areias, cimentos, metais sem embalagem'},
+ {div:'J-2', grupo:'J', ocup:'Depósito', desc:'Depósito com baixa carga de incêndio', dest:'Depósitos com carga de incêndio até 300 MJ/m² — galpões, centros de distribuição, atacadista'},
+ {div:'J-3', grupo:'J', ocup:'Depósito', desc:'Depósito com média carga de incêndio', dest:'Depósitos com carga de incêndio entre 300 e 1.200 MJ/m²'},
+ {div:'J-4', grupo:'J', ocup:'Depósito', desc:'Depósito com alta ou altíssima carga de incêndio', dest:'Depósitos com carga de incêndio acima de 1.200 MJ/m²'},
+ {div:'K-1', grupo:'K', ocup:'Energia', desc:'Central de transmissão e distribuição de energia', dest:'Subestações elétricas'},
+ {div:'K-2', grupo:'K', ocup:'Energia', desc:'Usinas', dest:'Hidroelétrica, termoelétrica, usina fotovoltaica, usina eólica'},
+ {div:'L-1', grupo:'L', ocup:'Explosivo', desc:'Comércio', dest:'Comércio em geral de fogos de artifício e assemelhados — sistemas em IN específica'},
+ {div:'L-2', grupo:'L', ocup:'Explosivo', desc:'Indústria', dest:'Indústria de material explosivo — sistemas em IN específica'},
+ {div:'L-3', grupo:'L', ocup:'Explosivo', desc:'Depósito', dest:'Depósito de material explosivo — sistemas em IN específica'},
+ {div:'M-1', grupo:'M', ocup:'Especial', desc:'Túnel', dest:'Túnel rodoferroviário e marítimo, galerias de pedestres'},
+ {div:'M-2', grupo:'M', ocup:'Especial', desc:'Líquido ou gás inflamáveis ou combustíveis', dest:'Produção, manipulação, armazenamento e distribuição de líquidos/gases inflamáveis, exceto revenda de GLP'},
+ {div:'M-3', grupo:'M', ocup:'Especial', desc:'Central de TV, rádio, computação', dest:'Centros de comunicação, centrais de transmissão, centros de computação, estações de rádio/TV'},
+ {div:'M-4', grupo:'M', ocup:'Especial', desc:'Canteiro de Obras', dest:'Locais em construção ou demolição'},
+ {div:'M-5', grupo:'M', ocup:'Especial', desc:'Silos, moegas, correias transportadoras e secadores', dest:'Silos, moegas, correias transportadoras e secadores de grãos ou folhas'},
+ {div:'M-6', grupo:'M', ocup:'Especial', desc:'Floresta nativa ou de cultivo', dest:'Floresta, reserva ecológica, parque florestal'},
+ {div:'M-7', grupo:'M', ocup:'Especial', desc:'Pátio de contêineres', dest:'Área aberta destinada a armazenamento de contêineres'},
+ {div:'M-8', grupo:'M', ocup:'Especial', desc:'Posto de revenda de GLP risco I', dest:'PRGLP classes I, II, III e IV — sistemas em IN específica'},
+ {div:'M-9', grupo:'M', ocup:'Especial', desc:'Posto de revenda de GLP risco II', dest:'PRGLP classes V, VI, VII e Especial — sistemas em IN específica'},
+ {div:'M-10', grupo:'M', ocup:'Especial', desc:'Minas subterrâneas', dest:'Mina para exploração de jazidas ou minérios — sistemas em IN específica'},
+ {div:'M-11', grupo:'M', ocup:'Especial', desc:'Estufas e galpões', dest:'Estufas para secagem, galpões para estocagem de forrageiras ou fardos'},
+];
+
+
+
+/* ============================================================
+   ANEXO B - IN 1 - PARTE 2 - TABELA 2
+   IMÓVEIS COM ÁREA ≤ 750 m² E ALTURA ≤ 12 m
+   ============================================================ */
+const TABELA2 = {
+  titulo: 'Tabela 2 - Imóveis com área ≤ 750 m² e altura ≤ 12 m',
+  grupos: ['A2A3DEG','B','C','Fgeral','F9','F11','H1H4H6','H2H3H5','IJM3','L1'],
+  gruposLabel: {
+    A2A3DEG:'A-2, A-3, D, E e G', B:'B', C:'C', Fgeral:'F-1,F-2,F-3,F-4,F-5,F-6,F-8,F-10',
+    F9:'F-9', F11:'F-11', H1H4H6:'H-1,H-4,H-6', H2H3H5:'H-2,H-3,H-5', IJM3:'I,J e M-3', L1:'L-1'
+  },
+  linhas: [
+    {sistema:'Brigada de Incêndio', in:'IN 28', cols:{A2A3DEG:'x¹',B:'x',C:'x',Fgeral:'x¹',F9:'x¹',F11:'x¹',H1H4H6:'x',H2H3H5:'x',IJM3:'x¹',L1:'x'}},
+    {sistema:'Controle de fumaça', in:'IN 10', cols:{A2A3DEG:'-',B:'-',C:'-',Fgeral:'-',F9:'-',F11:'x⁴',H1H4H6:'-',H2H3H5:'-',IJM3:'-',L1:'-'}},
+    {sistema:'Controle de Materiais de Acabamento', in:'IN 18', cols:{A2A3DEG:'-',B:'-',C:'-',Fgeral:'x³',F9:'-',F11:'x³(V)',H1H4H6:'-',H2H3H5:'-',IJM3:'-',L1:'x'}},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', cols:{A2A3DEG:'-',B:'x⁵',C:'-',Fgeral:'-',F9:'-',F11:'-',H1H4H6:'-',H2H3H5:'-',IJM3:'-',L1:'-'}},
+    {sistema:'Extintores', in:'IN 6', cols:{A2A3DEG:'x(V)',B:'x(V)',C:'x(V)',Fgeral:'x(V)',F9:'x(V)',F11:'x(V)',H1H4H6:'x(V)',H2H3H5:'x(V)',IJM3:'x(V)',L1:'x(V)'}},
+    {sistema:'Gás combustível', in:'IN 8', cols:{A2A3DEG:'x',B:'x',C:'x',Fgeral:'x',F9:'x',F11:'x',H1H4H6:'x',H2H3H5:'x',IJM3:'x',L1:'x'}},
+    {sistema:'Hidráulico preventivo', in:'IN 7', cols:{A2A3DEG:'x⁶',B:'x⁶',C:'x⁶',Fgeral:'x⁶',F9:'x⁶',F11:'x⁶',H1H4H6:'x⁶',H2H3H5:'x⁶',IJM3:'x⁶',L1:'x⁶'}},
+    {sistema:'Iluminação de Emergência', in:'IN 11', cols:{A2A3DEG:'x(V)',B:'x(V)',C:'x',Fgeral:'x⁷',F9:'x⁷',F11:'x⁷',H1H4H6:'x',H2H3H5:'x(V)',IJM3:'x',L1:'-'}},
+    {sistema:'Instalações elétricas de baixa voltagem', in:'IN 19', cols:{A2A3DEG:'x²',B:'x²(V)',C:'x²',Fgeral:'x¹⁰(V)',F9:'x³(V)',F11:'x³(V)',H1H4H6:'x²(V)',H2H3H5:'x²',IJM3:'x²',L1:'x(V)'}},
+    {sistema:'Plano de emergência', in:'IN 31', cols:{A2A3DEG:'-',B:'-',C:'-',Fgeral:'-',F9:'-',F11:'x',H1H4H6:'-',H2H3H5:'x',IJM3:'-',L1:'-'}},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', cols:{A2A3DEG:'-',B:'-',C:'-',Fgeral:'x⁸',F9:'-',F11:'x',H1H4H6:'-',H2H3H5:'-',IJM3:'-',L1:'-'}},
+    {sistema:'Saídas de Emergência', in:'IN 9', cols:{A2A3DEG:'x',B:'x',C:'x',Fgeral:'x(V)⁹',F9:'x',F11:'x(V)',H1H4H6:'x',H2H3H5:'x',IJM3:'x',L1:'x'}},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', cols:{A2A3DEG:'x(V)',B:'x(V)',C:'x',Fgeral:'x⁷',F9:'x⁷(V)',F11:'x⁷(V)',H1H4H6:'x(V)',H2H3H5:'x(V)',IJM3:'x',L1:'x'}},
+  ],
+  notas: {
+    1:'A-1, A-2 e J-1 são isentos de brigadistas (para A-1 e A-2 recomenda-se a realização de capacitação EaD do CBMSC).',
+    2:'Exigido para imóveis com área igual ou superior a 200 m².',
+    3:'Exigido para imóveis com lotação igual ou superior a 100 pessoas.',
+    4:'Exigido para imóveis com lotação igual ou superior a 500 pessoas se a edificação for considerada sem janelas. Pode ser substituído por chuveiros automáticos de resposta rápida com reserva de incêndio para 30 minutos.',
+    5:'Exigido para os quartos (admitem-se detectores autônomos sem necessidade do sistema de alarme).',
+    6:'SHP é exigido para edificações com 4 pavimentos ou mais. Aceita-se reservatório com volume a partir de 2.000 litros.',
+    7:'Exige-se para imóveis com lotação igual ou maior que 50 pessoas ou edificações com mais de um pavimento.',
+    8:'Exigido somente para F-6.',
+    9:'Vital para F-5, F-6, F-8 e F-11.',
+    10:'Exigido para imóveis com lotação igual ou superior a 250 pessoas.',
+  }
+};
+
+/* ============================================================
+   TABELA 3 - GRUPO A
+   ============================================================ */
+const TABELA3_A1 = {
+  titulo: 'Tabela 3 - Divisão A-1 (independente de área ou altura)',
+  cols: ['Geminada/conjugada','Isolada','Unifamiliar mista H<6m'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação (qualquer área)', in:'IN 35', vals:['x','x','x']},
+    {sistema:'Isolamento entre edificações (qualquer área)', in:'IN 14', vals:['x¹¹','-','-']},
+    {sistema:'Gás combustível', in:'IN 8', vals:['x¹²','x¹²','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vals:['x','-','x¹⁴']},
+    {sistema:'Hidrantes Urbanos', in:'IN 25', vals:['x¹⁸','x¹⁸','x¹⁸']},
+  ],
+  notas: {
+    11:'Isolamento é exigido apenas entre as unidades geminadas/conjugadas. Para as não geminadas/conjugadas é dispensado independente do afastamento entre as unidades.',
+    12:'Sempre que houver abrigo compartilhado ou central de GLP.',
+    14:'Igual ao da ocupação predominante.',
+    18:'Exigido para condomínios residenciais horizontais (A-1) com previsão de mais de 350 lotes.',
+  }
+};
+const TABELA3 = {
+  titulo: 'Tabela 3 - Divisões A-2 e A-3 com área ≥ 750 m² ou altura ≥ 12 m',
+  divisoes: ['A-2','A-3'],
+  cols: ['Térrea','H≤6','6<H≤15','15<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','x²']},
+    {sistema:'Compartimentação horizontal ou de área', in:'IN 14', vital:false, vals:['-','-','-','-','x³']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴','x⁹⁻¹⁰']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','x¹⁷']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['-','-','x¹⁵⁻¹⁶','x¹⁶','x¹⁶']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['-','-','-','-','x⁵']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','x⁶']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['-','-','-','x⁷','x⁸']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x']},
+  ],
+  notas: {
+    1:'A-2 está isento de brigadistas (recomenda-se a realização de capacitação EaD do CBMSC).',
+    2:'Chuveiros automáticos são exigidos para imóveis que possuam altura igual ou superior a 100 m.',
+    3:'Exigida compartimentação entre as unidades autônomas para edificação com altura superior a 75 m. Pode ser substituído por chuveiros automáticos até 150 m de altura.',
+    4:'Exigido somente nos átrios, quando houver. A compartimentação em átrios pode ser substituída por controle de fumaça somente nos átrios.',
+    5:'Exigido detecção automática de incêndio a partir de 40 m de altura. Para A-2: se 40 m ≤ h < 100 m: exigido na circulação de uso comum dos pavimentos e um ponto no interior dos apartamentos (próximo da entrada); se h ≥ 100 m: exigido na circulação comum e no interior dos apartamentos (cozinhas e cômodos onde as pessoas podem estar adormecidas). Para A-3 exigido em depósitos com carga de incêndio > 1.200 MJ/m²; nos quartos; nas cozinhas com fritadeiras ou equipamentos à combustão de lenha/carvão.',
+    6:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    7:'Dispensado para A-2. Exigido para A-3.',
+    8:'Exigido para A-3 se imóvel com altura igual ou superior a 30 m. Exigido para A-2 se imóvel com altura igual ou superior a 60 m.',
+    9:'Pode ser substituído por detecção automática de incêndio para edificações com até 40 m de altura. Havendo átrios, a compartimentação em átrios pode ser substituída por controle de fumaça somente nos átrios.',
+    10:'Para os imóveis A-2 com detecção automática de incêndio, a exigência se dá a partir de 60 m de altura. A compartimentação pode ser substituída por chuveiros automáticos para edificações com até 100 m de altura. Havendo átrios, a compartimentação no átrio pode ser substituída por controle de fumaça somente nos átrios.',
+    15:'Somente para edificações com altura superior a 12 metros.',
+    16:'Ocupação A-2 exige-se somente para áreas comuns.',
+    17:'Exigido para átrios com altura superior a 6 m e corredores comunicantes utilizados como rota de fuga, nas ocupações A-2 com altura superior a 90 m e nas ocupações A-3 com altura superior a 60 m. Garagens e estacionamentos devem dispor de sistema de ventilação e exaustão conforme Código de Obras do Município; caso não haja previsão, observar o artigo 24 da IN 10.',
+  }
+};
+
+/* TABELA 4 - GRUPO B (B-1, B-2) */
+const TABELA4 = {
+  titulo: 'Tabela 4 - Grupo B (B-1, B-2) com área ≥ 750 m² ou altura ≥ 12 m',
+  divisoes: ['B-1','B-2'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['-','x²','x³','x³','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴','x⁴']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','x⁵']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁶','x⁶','x⁶','x⁶','x⁶']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','x⁷']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:true, vals:['x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['-','-','-','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa, observar IN 28.',
+    2:'Somente compartimentação entre as unidades autônomas.',
+    3:'Pode ser substituída por chuveiros automáticos.',
+    4:'Pode ser substituído por controle de fumaça e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos em imóveis com altura até 90 m.',
+    5:'Para imóveis com altura superior a 30 m, exigido apenas nos átrios com altura superior a 6 m e corredores comunicantes utilizados como rota de fuga. Em imóveis com altura igual ou superior a 90 m, exigido também nos corredores de circulação até a escada de segurança, área de refúgio ou área externa e em sala ou compartimentos maiores que 300 m².',
+    6:'Exigido em todos os ambientes (exceto banheiros e locais com carga de incêndio desprezível).',
+    7:'Exigido para imóveis com altura igual ou superior a 60 m.',
+  }
+};
+
+/* TABELA 5 - GRUPO C (C-1, C-2, C-3) */
+const TABELA5 = {
+  titulo: 'Tabela 5 - Grupo C (C-1, C-2, C-3) com área ≥ 750 m² ou altura ≥ 12 m',
+  divisoes: ['C-1','C-2','C-3'],
+  cols: ['Térreo','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['x²','x²','x²','x²','x²','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x³','x³','x⁴','x⁴','x⁴','x⁴']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁵','x⁶','x¹²']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','x⁷','x⁷','x⁷']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁸','x⁸','x⁸','x⁸','x⁸','x⁹']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x¹⁰']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['x¹¹','x¹¹','x¹¹','x','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa. Para C-3 exige-se também brigadista particular quando área a partir de 10.000 m² (ver IN 28).',
+    2:'Dispensado para C-1. Exigido para (C-2 com área > 3.000 m² e carga de incêndio alta ou altíssima) e (C-3 com área > 5.000 m²).',
+    3:'Exigido apenas para C-2 e C-3. Pode ser substituído por chuveiros automáticos.',
+    4:'Pode ser substituído por detecção automática e chuveiros automáticos.',
+    5:'Exigido para C-2 e C-3. Para C-2 com carga de incêndio média pode ser substituída por detecção automática. Para C-2 (alta/altíssima) e C-3 pode ser substituída por detecção automática e chuveiros automáticos. A compartimentação de átrios pode ser substituída por controle de fumaça nos átrios, quando houver.',
+    6:'Pode ser substituída por chuveiros automáticos exceto para a compartimentação de fachadas, shafts e dutos.',
+    7:'Exigido para ocupações C-1, C-2 e C-3 com altura igual ou superior a 90 m. Exigido para C-3 com altura superior a 12 m, nos átrios com altura superior a 12 m e corredores comunicantes utilizados como rota de fuga. Dispensados os pontos de chuveiros automáticos nesses locais se a carga de incêndio for inferior a 300 MJ/m².',
+    8:'Se edificação com área até 5.000 m²: nos locais destinados a depósito com mais de 500 m² e carga de incêndio superior a 300 MJ/m². Se área superior a 5.000 m²: em todos os ambientes (exceto banheiros e locais com carga de incêndio desprezível).',
+    9:'Se edificação com área até 5.000 m²: nos locais destinados a depósito com carga de incêndio superior a 300 MJ/m² e em todos os locais com carga de incêndio superior a 1.200 MJ/m². Se área superior a 5.000 m²: em todos os ambientes (exceto banheiros e locais com carga de incêndio desprezível).',
+    10:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    11:'Dispensado para C-1 e C-2. Exigido para C-3.',
+    12:'Pode ser substituído por detecção automática, chuveiros automáticos e controle de fumaça até 90 m de altura, exceto para compartimentação de fachadas, shafts e dutos.',
+  }
+};
+
+/* TABELA 6 - GRUPO D (D-1 a D-4) */
+const TABELA6 = {
+  titulo: 'Tabela 6 - Grupo D (D-1, D-2, D-3, D-4) com área ≥ 750 m² ou altura ≥ 12 m',
+  divisoes: ['D-1','D-2','D-3','D-4'],
+  cols: ['Térreo','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x²']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x³','x³','x³','x⁴','x⁴','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁵','x⁶','x⁹']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','-','x⁷']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['-','-','-','-','x¹⁰','x¹⁰']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁸']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['-','-','-','-','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Chuveiros automáticos são exigidos para imóveis que possuam altura igual ou superior a 45 m.',
+    3:'Pode ser substituído por chuveiros automáticos.',
+    4:'Pode ser substituído por detecção automática e chuveiros automáticos.',
+    5:'Pode ser substituída por detecção automática.',
+    6:'Pode ser substituída por detecção automática e chuveiros automáticos.',
+    7:'Exigido para imóveis com altura igual ou superior a 90 m.',
+    8:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    9:'Pode ser substituída por detecção automática, controle de fumaça e chuveiro automático até 90 m de altura, exceto para compartimentação de fachada, shafts e dutos.',
+    10:'Nos locais destinados a depósito com carga de incêndio superior a 300 MJ/m² e em todos os locais com carga de incêndio superior a 1.200 MJ/m².',
+  }
+};
+
+/* TABELA 7 - GRUPO E (E-1 a E-6) */
+const TABELA7 = {
+  titulo: 'Tabela 7 - Grupo E (E-1 a E-6) com área ≥ 750 m² ou altura ≥ 12 m',
+  divisoes: ['E-1','E-2','E-3','E-4','E-5','E-6'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x¹','x¹','x¹','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x²','x²','x²','x²','x²','x²']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x³']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['-','-','-','-','x⁴','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁵','x⁵','x¹²']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','-','x⁶']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁷⁻⁸','x⁷⁻⁸','x⁷','x⁷','x⁷','x']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁹⁻¹³']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x¹⁰','x¹⁰','x¹⁰','x¹⁰','x¹⁰','x¹⁰']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de Emergência', in:'IN 31', vital:false, vals:['x¹¹','x¹¹','x¹¹','x','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Para as ocupações E-1, E-2, E-3 e E-4 exige-se se imóvel tem área igual ou superior a 1.500 m².',
+    2:'Exige-se brigadistas orgânicos de acordo com população fixa do imóvel (IN 28).',
+    3:'Chuveiros automáticos são exigidos para imóveis que possuam altura igual ou superior a 75 m.',
+    4:'Pode ser substituído por detecção automática e chuveiro automático.',
+    5:'No mínimo a compartimentação de fachadas, shaft e dutos.',
+    6:'Exigido para imóveis com altura igual ou superior a 90 m.',
+    7:'Para as divisões E-5 e E-6 acima de 750 m² de área, para as demais acima de 5.000 m² de área. Exceto para E-5 e E-6, considera-se para efeitos de dispensa a compartimentação entre blocos, não sendo necessário o isolamento entre os blocos. Sempre que exigidos, os detectores devem ser instalados em depósitos com carga de incêndio superior a 300 MJ/m² e em todos os locais com carga de incêndio superior a 1.200 MJ/m².',
+    8:'Isento para edificações térreas ou com no máximo 2 pavimentos que possuam a maior parte das salas de aula com saída direto para área externa aberta.',
+    9:'Exigido para imóveis que possuam altura igual ou superior a 90 m.',
+    10:'Nas ocupações E-1, quando apontadas ocorrências de vandalismo, admite-se a alocação dos extintores no interior das salas de aula ou em locais protegidos distribuídos pela edificação.',
+    11:'Exigido somente para E-5 e E-6.',
+    12:'Pode ser substituído por controle de fumaça, chuveiros automáticos, e detecção automática até 90 m de altura, exceto para a compartimentação de fachadas, shafts e dutos de instalações.',
+    13:'Dispensado para E-3 subsidiários a ocupações dos grupos A e B.',
+  }
+};
+
+/* TABELA 8 - F-1, F-2 */
+const TABELA8 = {
+  titulo: 'Tabela 8 - Divisões F-1 e F-2 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['F-1','F-2'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x²','x²','x²','x²','x²','x²']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x³']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴⁻⁵','x⁶','x¹⁴']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','x⁷','x⁷','x⁷']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x⁸','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁹','x⁹','x¹⁰','x¹⁰','x¹⁰','x¹⁰']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x¹¹']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de Emergência', in:'IN 31', vital:false, vals:['x¹³','x¹³','x¹³','x¹³','x¹³','x¹³']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x¹²','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Não se considera para cômputo de altura: torres, campanários e assemelhados, que não se constituam em locais de habitação fixa.',
+    2:'Exige-se brigadistas orgânicos de acordo com população fixa. Para F-1, além de brigadista orgânico, exige-se brigadista particular.',
+    3:'Dispensado para F-2. Chuveiros automáticos exigidos para F-1 cuja edificação possua altura igual ou superior a 30 m.',
+    4:'Para F-1 pode ser substituída por chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    5:'Para F-2 a compartimentação vertical será considerada apenas para fachadas, shafts e dutos.',
+    6:'Pode ser substituída por detecção automática e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    7:'Exigido para ocupação F-1 com altura igual ou superior a 90 m e para F-2 com altura superior a 12 m.',
+    8:'Exigido para imóvel com lotação igual ou superior a 100 pessoas.',
+    9:'Apenas para divisão F-1. Exigido em todos os ambientes (exceto banheiros e locais com carga de incêndio desprezível).',
+    10:'Para F-1 exigido em todos os ambientes (exceto banheiros e locais com carga de incêndio desprezível). Para F-2 exigido em todos os locais com carga de incêndio superior a 300 MJ/m²; locais com forro falso com revestimento combustível; depósitos, escritórios, cozinhas, pisos técnicos, casa de máquinas; ambientes com equipamentos elétricos para sonorização e iluminação.',
+    11:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    12:'Isento para imóveis com lotação inferior a 200 pessoas e funcionamento até as 18:00h.',
+    13:'Somente para locais com público igual ou superior a 1.000 pessoas.',
+    14:'Pode ser substituída por detecção automática, chuveiros automáticos e controle de fumaça para edificações com até 90 m de altura, exceto para compartimentação de fachada, shafts e dutos.',
+  }
+};
+
+/* TABELA 9 - F-3, F-9 */
+const TABELA9 = {
+  titulo: 'Tabela 9 - Divisões F-3 e F-9 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['F-3','F-9'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x²']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x³','x⁴','x']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁵','x⁵','x⁵','x⁵','x⁵','x⁵']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁶']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de Emergência', in:'IN 31', vital:false, vals:['x⁷','x⁷','x⁷','x⁷','x⁷','x⁷']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Apenas áreas internas com carga de incêndio; não exigido em arquibancadas, piscinas, banheiros e vestiários, por exemplo.',
+    3:'Compartimentação vertical será considerada apenas para fachadas, shafts e dutos.',
+    4:'Pode ser substituída por detecção automática, controle de fumaça e chuveiro automático, exceto para compartimentação de fachada, shafts e dutos.',
+    5:'Exigido em todos os locais com carga de incêndio superior a 300 MJ/m²; locais com forro falso com revestimento combustível; depósitos, escritórios, cozinhas, pisos técnicos, casa de máquinas; ambientes com equipamentos elétricos para sonorização e iluminação.',
+    6:'Exigido para imóveis que possuam altura igual ou superior a 40 m.',
+    7:'Somente para locais com público igual ou superior a 1.000 pessoas.',
+  },
+  notasGerais: {a:'Comércios e outras atividades desenvolvidas, distintas das divisões F-3 e F-9, têm as medidas de proteção conforme suas respectivas ocupações.'}
+};
+
+/* TABELA 10 - F-5, F-6, F-8, F-10 */
+const TABELA10 = {
+  titulo: 'Tabela 10 - Divisões F-5, F-6, F-8 e F-10 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['F-5','F-6','F-8','F-10'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x¹¹']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x²','x²','x²','x²','x²','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x³','x³','x']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','x⁴','x⁴','x⁴','x⁴']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x⁵','x⁵','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁶','x⁶','x⁶','x⁶','x⁶','x⁶']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁷⁻¹²']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x⁸','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x⁵','x⁵','x','x','x','x']},
+    {sistema:'Plano de Emergência', in:'IN 31', vital:false, vals:['x¹⁰','x¹⁰','x¹⁰','x¹⁰','x¹⁰','x¹⁰']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:true, vitalNota:'Vital apenas para F-5, F-6 e F-8', vals:['x⁹','x⁹','x⁹','x⁹','x⁹','x⁹']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com a população fixa. Para F-6, além de brigadista orgânico, exige-se brigadista particular (ver IN 28).',
+    2:'Exigido para F-5, F-6 e F-10 independente de altura e F-8 com altura superior a 12 m. Pode ser substituído por detecção automática e chuveiros automáticos.',
+    3:'Pode ser substituída por controle de fumaça e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    4:'Exigido para F-5, F-6 e F-10 com lotação igual ou superior a 2.000 pessoas. Para F-8 é exigido em imóveis que possuam altura igual ou superior a 60 m.',
+    5:'Exigido para imóveis com lotação igual ou superior a 100 pessoas.',
+    6:'Exigido em todos os locais com carga de incêndio superior a 300 MJ/m²; locais com forro falso com revestimento combustível; depósitos, escritórios, cozinhas, pisos técnicos, casa de máquinas; ambientes com equipamentos elétricos para sonorização e iluminação.',
+    7:'Exigido para imóveis que possuam altura igual ou superior a 40 m.',
+    8:'Dispensado para imóveis com lotação inferior a 200 pessoas e com funcionamento até as 18:00h.',
+    9:'Vital apenas para F-5, F-6 e F-8.',
+    10:'Somente para locais com público igual ou superior a 1.000 pessoas.',
+    11:'Dispensado para salões de festas subsidiários à ocupação A-2, se para a edificação não for exigido sistema de chuveiros automáticos.',
+    12:'Dispensado para salões de festas subsidiários a qualquer ocupação desde que possua lotação máxima de até 100 pessoas.',
+  }
+};
+
+/* TABELA 11 - F-4 */
+const TABELA11 = {
+  titulo: 'Tabela 11 - Divisão F-4 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['F-4'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['x²','x²','x²','x²','x²','x²']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x³','x⁴','x']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','x⁵','x⁵','x⁵','x⁵','x⁵']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁶','x⁶','x⁶','x⁶','x⁶','x⁶']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁷']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de Emergência', in:'IN 31', vital:false, vals:['x⁸','x⁸','x⁸','x⁸','x⁸','x⁸']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Chuveiros automáticos são exigidos para o imóvel com área construída igual ou maior que 10.000 m².',
+    3:'Compartimentação vertical será considerada apenas para fachadas, shafts e dutos.',
+    4:'Pode ser substituída por detecção automática, controle de fumaça e chuveiro automático, exceto para compartimentação de fachada, shafts e dutos.',
+    5:'Somente para locais com lotação igual ou superior a 2.000 pessoas.',
+    6:'Exigido em todos os locais com carga de incêndio superior a 300 MJ/m²; locais com forro falso com revestimento combustível; depósitos, escritórios, cozinhas, pisos técnicos, casa de máquinas; ambientes com equipamentos elétricos para sonorização e iluminação.',
+    7:'Exigido para imóveis que possuam altura igual ou superior a 40 m.',
+    8:'Somente para locais com público igual ou superior a 1.000 pessoas.',
+  },
+  notasGerais: {a:'Comércios e outras atividades desenvolvidas, distintas da divisão F-4, têm as medidas de proteção conforme suas respectivas ocupações.'}
+};
+
+/* TABELA 12 - F-11 */
+const TABELA12 = {
+  titulo: 'Tabela 12 - Divisão F-11 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['F-11'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['x²','x²','x²','x','x','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x³','x³','x³','x⁴','x','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴','x⁴','x']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['x⁵','x⁵','x⁵','x⁵','x⁵','x⁵⁻⁶']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁷','x⁷','x⁷','x⁸','x⁸','x⁸']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁹']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de Emergência', in:'IN 31', vital:false, vals:['x¹⁰','x¹⁰','x¹⁰','x¹⁰','x¹⁰','x¹⁰']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa e lotação. Para F-11, além de brigadista orgânico, exige-se brigadista particular (ver IN 28).',
+    2:'Chuveiros automáticos são exigidos para imóvel com lotação igual ou superior a 3.000 pessoas.',
+    3:'Pode ser substituída por detecção de incêndio e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    4:'Pode ser substituída por controle de fumaça, detecção de incêndio e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    5:'Para lotação acima de 500 pessoas, pode ser substituído por chuveiros automáticos de resposta rápida.',
+    6:'A partir de 60 m de altura.',
+    7:'Exigido em todos os locais com carga de incêndio superior a 300 MJ/m²; locais com forro falso com revestimento combustível; depósitos, escritórios, cozinhas, pisos técnicos, casa de máquinas; ambientes com equipamentos elétricos para sonorização e iluminação.',
+    8:'Exigido em todos os locais com carga de incêndio superior a 100 MJ/m²; locais com forro falso com revestimento combustível; depósitos, escritórios, cozinhas, pisos técnicos, casa de máquinas; ambientes com equipamentos elétricos para sonorização e iluminação.',
+    9:'Exigido para imóveis que possuam altura igual ou superior a 40 m.',
+    10:'Somente para locais com público igual ou superior a 500 pessoas.',
+  }
+};
+
+/* TABELA 13 - G-1, G-2, G-5 */
+const TABELA13 = {
+  titulo: 'Tabela 13 - Divisões G-1, G-2 e G-5 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['G-1','G-2','G-5'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','x','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x²','x²','x²']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','-','x³']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['-','-','-','-','x⁴','x⁴']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁵']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['-','-','-','-','-','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Exigido para compartimentação de fachadas, shafts e dutos.',
+    3:'Para ocupações G-1 e G-2 a partir de 90 m.',
+    4:'Para edificações a partir de 5.000 m² de área, exigidos em áreas destinadas a estacionamento de veículos (exceto quando forem lateralmente abertas — observar IN 14); depósitos com carga de incêndio superior a 1.200 MJ/m².',
+    5:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+  },
+  notasGerais: {a:'Devem ser previstos corredores para circulação com largura mínima de 1,65 m.'}
+};
+
+/* TABELA 14 - G-3, G-4 */
+const TABELA14 = {
+  titulo: 'Tabela 14 - Divisões G-3 e G-4 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['G-3','G-4'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','x','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x²⁻³','x²⁻³','x²⁻³','x²⁻³','x²⁻³','x²']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴','x⁴','x']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁵','x⁵','x⁵','x⁵','x⁵','x⁵']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁶']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['-','-','-','-','-','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Exigido apenas para divisão G-4.',
+    3:'Pode ser substituído por chuveiros automáticos.',
+    4:'Exigido para compartimentação de fachadas, shafts e dutos.',
+    5:'Exigido em depósitos e também em todos os locais com carga de incêndio superior a 1.200 MJ/m².',
+    6:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+  }
+};
+
+/* TABELA 15 - H-1, H-2, H-6 */
+const TABELA15 = {
+  titulo: 'Tabela 15 - Divisões H-1, H-2 e H-6 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['H-1','H-2','H-6'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x²','x²','x²','x³','x³','x³']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴⁻⁵','x⁴⁻⁵','x⁶']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','-','x⁷']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁸','x⁸','x⁸','x⁹','x⁹','x⁹']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x¹⁰']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['x¹¹','x¹¹','x¹¹','x¹¹','x¹¹','x¹¹']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Dispensado para H-1 e H-2. Para H-6 pode ser substituído por detecção automática de incêndio.',
+    3:'Dispensado para H-1. Para H-2 aplica-se somente a compartimentação para unidades autônomas. Para H-6 pode ser substituído por detecção e chuveiros automáticos até 30 m.',
+    4:'Pode ser substituída por detecção e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    5:'A compartimentação em átrios pode ser substituída por controle de fumaça nos átrios para divisão H-6, quando houver.',
+    6:'Pode ser substituída por controle de fumaça, detecção e chuveiros automáticos para até 90 m de altura, exceto para compartimentação de fachada, shafts e dutos.',
+    7:'Isento para H-1. Exigido para H-2 com altura superior a 30 m e para H-6 com altura igual ou superior a 90 m.',
+    8:'Isento para H-1. Para H-2 exigido em locais com carga de incêndio superior a 1.200 MJ/m² e nos quartos. Para H-6 exigido apenas em locais com carga de incêndio superior a 1.200 MJ/m².',
+    9:'Isento para H-1. Para H-2 e H-6 exigido em locais com carga de incêndio superior a 1.200 MJ/m², quartos, depósitos e lavanderias.',
+    10:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    11:'Dispensado para H-1. Exigido para H-2 e H-6.',
+  },
+  notasGerais: {a:'Observar IN 9 em relação à exigência de área de refúgio.'}
+};
+
+/* TABELA 16 - H-3 */
+const TABELA16 = {
+  titulo: 'Tabela 16 - Divisão H-3 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['H-3'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x²','x³','x³','x³','x³','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','x⁴','x⁵','x⁵','x⁵']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','-','x']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁶','x⁶','x⁶','x⁷','x⁷','x⁷']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','x⁸','x','x','x']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Para edificações com até 2 pavimentos devem ser atendidas somente as regras específicas de compartimentação entre unidades autônomas.',
+    3:'Pode ser substituída por chuveiros automáticos.',
+    4:'Exigido somente selagens de shafts e dutos.',
+    5:'Pode ser substituída por detecção automática e chuveiros automáticos e controle de fumaça para edificações com até 90 m de altura, exceto para compartimentação de fachada, shafts e dutos.',
+    6:'Exigido em todos os locais com carga de incêndio superior a 300 MJ/m²; quartos com leito; depósitos, cozinhas, lavanderias, casa de máquinas.',
+    7:'Exigido em todos os ambientes (exceto banheiros e ambiente com carga de incêndio desprezível).',
+    8:'Exigido para imóveis que possuam altura igual ou superior a 21 m.',
+  },
+  notasGerais: {a:'Observar IN 9 em relação à exigência de área de refúgio.'}
+};
+
+/* TABELA 17 - H-4, H-5 */
+const TABELA17 = {
+  titulo: 'Tabela 17 - Divisões H-4 e H-5 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['H-4','H-5'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','-','x²']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x³','x³','x⁸']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['-','-','-','-','-','x⁴']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁵','x⁵','x⁵','x⁵','x⁵','x⁵']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁶']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['x⁷','x⁷','x⁷','x⁷','x⁷','x⁷']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Chuveiros automáticos são exigidos para imóveis H-4 que possuam altura igual ou superior a 100 m.',
+    3:'Pode ser substituída por detecção e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    4:'Exigido para H-5 com altura superior a 30 m e para H-4 com altura igual ou superior a 90 m.',
+    5:'Para H-4 é exigido em depósitos com carga de incêndio superior a 300 MJ/m². Para H-5 é exigido nos quartos e em todos os locais com carga de incêndio superior a 1.200 MJ/m²; especialmente para hospitais psiquiátricos e assemelhados, também prever em depósitos, escritórios, cozinhas, lavanderias, pisos técnicos, casa de máquinas etc.',
+    6:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    7:'Dispensado para H-4. Exigido somente para H-5.',
+    8:'Pode ser substituída por detecção automática e chuveiros automáticos e controle de fumaça para edificações com até 90 m de altura, exceto para compartimentação de fachada, shafts e dutos.',
+  }
+};
+
+/* TABELA 18 - I-1, I-2 */
+const TABELA18 = {
+  titulo: 'Tabela 18 - Divisões I-1 e I-2 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['I-1','I-2'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','x²','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['-','x⁷','x³','x³','x³','x³']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x','x','x']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['-','-','-','x⁶','x⁶','x⁶']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁴']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x⁵','x⁵','x⁵','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['x⁶','x⁶','x⁶','x','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Dispensado para I-1. Chuveiros automáticos exigidos somente para I-2.',
+    3:'Pode ser substituída por chuveiros automáticos.',
+    4:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    5:'Para ocupação I-1 aceita-se reservatório com volume a partir de 2.000 litros.',
+    6:'Isento para I-1. Para I-2 exigido para imóveis com área igual ou superior a 5.000 m² em todos os locais com carga de incêndio superior a 300 MJ/m².',
+    7:'Exigido somente para I-2. Pode ser substituída por chuveiros automáticos.',
+  },
+  notasGerais: {a:'Sempre que houver depósito de materiais combustíveis em áreas descobertas, deve ser previsto para atendimento a essa área: SHP e brigada de incêndio para área maior que 1.500 m²; extintores (podendo ficar agrupados em abrigo nas extremidades com caminhamento máximo de 50 m); o depósito deve ser disposto em lotes máximos de 20x20 m, separados por corredores com no mínimo 1,5 m de largura.'}
+};
+
+/* TABELA 19 - I-3 */
+const TABELA19 = {
+  titulo: 'Tabela 19 - Divisão I-3 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['I-3'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['x²','x²','x²','x','x','x']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x³','x³','x³','x³','x','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴','x⁴','x']},
+    {sistema:'Controle de fumaça', in:'IN 10', vital:false, vals:['x⁷','x⁷','x⁷','x⁷','x⁷','x⁷']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁵','x⁵','x⁵','x⁵','x⁵','x⁵']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁶']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'Exige-se brigadistas orgânicos de acordo com a população fixa. Para I-3, além de brigadista orgânico, exige-se brigadista particular (ver IN 28).',
+    2:'Chuveiros automáticos exigidos para imóvel com área maior que 10.000 m².',
+    3:'Pode ser substituída por chuveiros automáticos.',
+    4:'Pode ser substituída por controle de fumaça, detecção e chuveiros automáticos, exceto para compartimentação de fachada, shafts e dutos.',
+    5:'Exigido em todos os ambientes (exceto banheiros e ambiente com carga de incêndio desprezível). Se altura até 12 m, exige-se se área a partir de 5.000 m². Se altura maior que 12 m, exige-se independente da área total.',
+    6:'Exigido para imóveis que possuam altura igual ou superior a 60 m.',
+    7:'Exigido para imóveis com área superior a 20.000 m².',
+  },
+  notasGerais: {a:'Sempre que houver depósito de materiais combustíveis em áreas descobertas, deve ser previsto para atendimento a essa área: SHP e brigada de incêndio para área maior que 1.500 m² (SHP pode ser dispensado para materiais com menor taxa de liberação de calor, como madeira bruta); extintores (podendo ficar agrupados em abrigo nas extremidades com caminhamento máximo de 50 m); o depósito deve ser disposto em lotes máximos de 20x20 m, separados por corredores com no mínimo 1,5 m de largura.'}
+};
+
+/* TABELA 20 - J-1, J-2 */
+const TABELA20 = {
+  titulo: 'Tabela 20 - Divisões J-1 e J-2 com área ≥ 750 m² ou altura ≥ 12,00 m',
+  divisoes: ['J-1','J-2'],
+  cols: ['Térrea','H≤6','6<H≤12','12<H≤23','23<H≤30','>30'],
+  linhas: [
+    {sistema:'Acesso de viaturas na edificação', in:'IN 35', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Alarme de incêndio', in:'IN 12', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Brigada de incêndio', in:'IN 28', vital:false, vals:['x¹','x¹','x¹','x¹','x¹','x¹']},
+    {sistema:'Chuveiros automáticos', in:'IN 15', vital:false, vals:['-','-','-','-','x²','x²']},
+    {sistema:'Compartimentação horizontal ou de áreas', in:'IN 14', vital:false, vals:['x³','x³','x³','x³','x³','x']},
+    {sistema:'Compartimentação vertical', in:'IN 14', vital:false, vals:['-','-','-','x⁴⁻⁵','x⁴⁻⁵','x']},
+    {sistema:'Controle de materiais de acabamento', in:'IN 18', vital:false, vals:['x⁸','x','x','x','x','x']},
+    {sistema:'Detecção automática de incêndio', in:'IN 12', vital:false, vals:['x⁹','x⁹','x⁹','x⁹','x⁹','x⁹']},
+    {sistema:'Elevador de emergência', in:'IN 9', vital:false, vals:['-','-','-','-','-','x⁶']},
+    {sistema:'Extintores', in:'IN 6', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Gás combustível', in:'IN 8', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Hidráulico preventivo', in:'IN 7', vital:false, vals:['x²','x²','x²','x','x','x']},
+    {sistema:'Iluminação de emergência', in:'IN 11', vital:true, vals:['x','x','x','x','x','x']},
+    {sistema:'Instalação elétrica de baixa tensão', in:'IN 19', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Plano de emergência', in:'IN 31', vital:false, vals:['-','-','-','x⁷','x⁷','x⁷']},
+    {sistema:'Proteção estrutural (TRRF)', in:'IN 14', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Saídas de emergência', in:'IN 9', vital:false, vals:['x','x','x','x','x','x']},
+    {sistema:'Sinalização para abandono de local', in:'IN 13', vital:true, vals:['x','x','x','x','x','x']},
+  ],
+  notas: {
+    1:'J-1 está isento de brigada de incêndio; para J-2 exige-se brigadistas orgânicos de acordo com população fixa (ver IN 28).',
+    2:'Dispensado para J-1. Exigido nas seguintes condições: J-2 com até 30 m de altura quando área de depósito for igual ou maior que 750 m²; J-2 com altura superior a 30 m quando área de depósito for igual ou maior que 500 m².',
+    3:'Exigido apenas para J-2, pode ser substituída por chuveiros automáticos.',
+  },
+  notasIncompletas: [4,5,6,7,8,9],
+  incompleta: true,
+};
+
+/* ============================================================
+   MAPEAMENTO: divisão -> tabela do Anexo B (para área≥750 ou altura≥12)
+   ============================================================ */
+const DIV_PARA_TABELA = {
+  'A-1': 'T3A1', 'A-2':'T3', 'A-3':'T3',
+  'B-1':'T4', 'B-2':'T4',
+  'C-1':'T5', 'C-2':'T5', 'C-3':'T5',
+  'D-1':'T6', 'D-2':'T6', 'D-3':'T6', 'D-4':'T6',
+  'E-1':'T7','E-2':'T7','E-3':'T7','E-4':'T7','E-5':'T7','E-6':'T7',
+  'F-1':'T8','F-2':'T8',
+  'F-3':'T9','F-9':'T9',
+  'F-5':'T10','F-6':'T10','F-8':'T10','F-10':'T10',
+  'F-4':'T11',
+  'F-11':'T12',
+  'G-1':'T13','G-2':'T13','G-5':'T13',
+  'G-3':'T14','G-4':'T14',
+  'H-1':'T15','H-2':'T15','H-6':'T15',
+  'H-3':'T16',
+  'H-4':'T17','H-5':'T17',
+  'I-1':'T18','I-2':'T18',
+  'I-3':'T19',
+  'J-1':'T20','J-2':'T20',
+  // F-7, J-3, J-4, K-1, K-2, L-1, L-2, L-3, M-1..M-11 (exceto observações pontuais)
+  // não têm tabela disponível nesta versão do app.
+};
+
+const TABELA2_GRUPO = {
+  'A-2':'A2A3DEG','A-3':'A2A3DEG','D-1':'A2A3DEG','D-2':'A2A3DEG','D-3':'A2A3DEG','D-4':'A2A3DEG',
+  'E-1':'A2A3DEG','E-2':'A2A3DEG','E-3':'A2A3DEG','E-4':'A2A3DEG','E-5':'A2A3DEG','E-6':'A2A3DEG',
+  'G-1':'A2A3DEG','G-2':'A2A3DEG','G-3':'A2A3DEG','G-4':'A2A3DEG','G-5':'A2A3DEG',
+  'B-1':'B','B-2':'B',
+  'C-1':'C','C-2':'C','C-3':'C',
+  'F-1':'Fgeral','F-2':'Fgeral','F-3':'Fgeral','F-4':'Fgeral','F-5':'Fgeral','F-6':'Fgeral','F-8':'Fgeral','F-10':'Fgeral',
+  'F-9':'F9',
+  'F-11':'F11',
+  'H-1':'H1H4H6','H-4':'H1H4H6','H-6':'H1H4H6',
+  'H-2':'H2H3H5','H-3':'H2H3H5','H-5':'H2H3H5',
+  'I-1':'IJM3','I-2':'IJM3','I-3':'IJM3','J-1':'IJM3','J-2':'IJM3','J-3':'IJM3','J-4':'IJM3','M-3':'IJM3',
+  'L-1':'L1',
+};
+
+const TABELAS_BASE = {
+  T3A1: TABELA3_A1, T3: TABELA3, T4: TABELA4, T5: TABELA5, T6: TABELA6, T7: TABELA7,
+  T8: TABELA8, T9: TABELA9, T10: TABELA10, T11: TABELA11, T12: TABELA12, T13: TABELA13,
+  T14: TABELA14, T15: TABELA15, T16: TABELA16, T17: TABELA17, T18: TABELA18, T19: TABELA19, T20: TABELA20,
+};
+
+
+
+/* ============================================================
+   RISCO_MAP - IN 1 - PARTE 1, ANEXO A (Quadros 1, 2 e 3)
+   Mapeamento por divisão individual para fins de classificação de risco
+   (distinto do DIV_PARA_TABELA acima, que é para sistemas exigidos - IN 1 Parte 2)
+   ============================================================ */
+const RISCO_QUADRO2 = {
+  // {hMax, aMax} em ordem crescente de altura
+  'A-1': [{hMax:21,aMax:5000}],
+  'A-2': [{hMax:21,aMax:5000}],
+  'A-3': [{hMax:21,aMax:2500}],
+  'B-1': [{hMax:6,aMax:5000},{hMax:12,aMax:4000}],
+  'B-2': [{hMax:6,aMax:5000},{hMax:12,aMax:4000}],
+  'C-1': [{hMax:21,aMax:5000}],
+  'C-2_media': [{hMax:12,aMax:5000}],
+  'C-2_alta': [{hMax:12,aMax:3000}],
+  'C-3': [{hMax:6,aMax:5000},{hMax:12,aMax:3000}],
+  'D-1': [{hMax:6,aMax:5000},{hMax:12,aMax:3000},{hMax:21,aMax:2000}],
+  'D-2': [{hMax:6,aMax:5000},{hMax:12,aMax:3000},{hMax:21,aMax:2000}],
+  'D-3': [{hMax:6,aMax:5000},{hMax:12,aMax:3000},{hMax:21,aMax:2000}],
+  'D-4': [{hMax:6,aMax:5000},{hMax:12,aMax:3000},{hMax:21,aMax:2000}],
+  'E-1': [{hMax:21,aMax:5000}], 'E-2': [{hMax:21,aMax:5000}], 'E-3': [{hMax:21,aMax:5000}], 'E-4': [{hMax:21,aMax:5000}],
+  'E-5': [{hMax:12,aMax:750}], 'E-6': [{hMax:12,aMax:750}],
+  'G-1': [{hMax:21,aMax:5000}], 'G-2': [{hMax:21,aMax:5000}], 'G-5': [{hMax:21,aMax:5000}],
+  'G-3': [{hMax:0,aMax:750}],
+  'G-4': [{hMax:6,aMax:5000},{hMax:12,aMax:3000}],
+  'H-1': [{hMax:21,aMax:5000}], 'H-4': [{hMax:21,aMax:5000}],
+  'H-2': [{hMax:12,aMax:5000}],
+  'H-3': [{hMax:6,aMax:750}], 'H-5': [{hMax:6,aMax:750}],
+  'H-6': [{hMax:6,aMax:5000},{hMax:12,aMax:2500}],
+  'I-1': [{hMax:21,aMax:5000}], 'J-1': [{hMax:21,aMax:5000}],
+  'I-2': [{hMax:12,aMax:5000}],
+  'I-3': [{hMax:6,aMax:4000},{hMax:12,aMax:3000}], 'J-2': [{hMax:6,aMax:4000},{hMax:12,aMax:3000}],
+  'J-3': [{hMax:6,aMax:3000}],
+  'J-4': [{hMax:6,aMax:2500}],
+  'M-3': [{hMax:0,aMax:5000},{hMax:6,aMax:3000},{hMax:12,aMax:2000}],
+  'M-4': [{hMax:21,aMax:5000}],
+  'M-11': [{hMax:6,aMax:5000}],
+};
+// Divisões classificadas por Quadro 3 (lotação, sem relação área/altura): grupo F inteiro + M-8
+const RISCO_QUADRO3_LOTACAO = ['F-1','F-2','F-3','F-4','F-5','F-6','F-7','F-8','F-9','F-10','F-11'];
+const RISCO_QUADRO3_SEMPRE = ['M-8']; // PRGLP classes I-IV, enquadra em Risco III independente de área/altura/lotação
+
+
+/* ===================== HELPERS ===================== */
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+const chk = id => $(id).checked;
+
+function popularOcupacoes(){
+  const sel = $('f-ocupacao');
+  const porGrupo = {};
+  DIVISOES.forEach(d=>{ (porGrupo[d.grupo] = porGrupo[d.grupo] || []).push(d); });
+  let html = '<option value="">— selecione —</option>';
+  Object.keys(porGrupo).sort().forEach(g=>{
+    html += `<optgroup label="Grupo ${g} — ${porGrupo[g][0].ocup}">`;
+    porGrupo[g].forEach(d=>{
+      html += `<option value="${d.div}">${d.div} · ${d.desc}</option>`;
+    });
+    html += '</optgroup>';
+  });
+  sel.innerHTML = html;
+}
+popularOcupacoes();
+
+function aoTrocarOcupacao(){
+  const v = $('f-ocupacao').value;
+  $('bloco-c2carga').style.display = (v === 'C-2') ? 'block' : 'none';
+  $('bloco-a1tipo').style.display = (v === 'A-1') ? 'block' : 'none';
+}
+
+/* ===================== CONFIGURAÇÕES DO QUARTEL ===================== */
+const LS_CONFIG = 'config_quartel_cbmsc_v1';
+function getConfig(){ try{ return JSON.parse(localStorage.getItem(LS_CONFIG)) || {}; }catch(e){ return {}; } }
+function carregarConfig(){
+  const c = getConfig();
+  $('c-quartel').value = c.quartel || '';
+  $('c-setor').value = c.setor || '';
+  $('c-endereco').value = c.endereco || '';
+  $('c-tel').value = c.tel || '';
+  $('c-email').value = c.email || '';
+  $('c-horario').value = c.horario || '';
+}
+function salvarConfig(){
+  const c = {
+    quartel: $('c-quartel').value.trim(),
+    setor: $('c-setor').value.trim(),
+    endereco: $('c-endereco').value.trim(),
+    tel: $('c-tel').value.trim(),
+    email: $('c-email').value.trim(),
+    horario: $('c-horario').value.trim(),
+  };
+  localStorage.setItem(LS_CONFIG, JSON.stringify(c));
+  alert('Dados do quartel salvos.');
+}
+carregarConfig();
+
+/* ===================== PERGUNTAS SIM/NÃO (toggle) ===================== */
+const PERGUNTAS_RISCO1 = [
+ {id:'ri-a', q:'A atividade é exercida sem estabelecimento ou domicílio fiscal?', n:'Art. 5º, §2º, I, "a"'},
+ {id:'ri-b', q:'É atividade ambulante/itinerante em área não edificada (foodtruck, barraca, trio elétrico)?', n:'Art. 5º, §2º, I, "b"'},
+ {id:'ri-c', q:'É área não edificada com ponto fixo, com tenda/toldo de até 50 m²?', n:'Art. 5º, §2º, I, "c"'},
+ {id:'ri-d', q:'É torre de transmissão/antena, sem uso como local habitável?', n:'Art. 5º, §2º, I, "d"'},
+ {id:'ri-e', q:'É atividade em residência unifamiliar, com até 200 m² e no máximo 1 empregado?', n:'Art. 5º, §2º, I, "e" — ressalvado Risco V'},
+ {id:'ri-f', q:'É edificação agropastoril de agricultura familiar?', n:'Art. 5º, §2º, I, "f"'},
+ {id:'ri-g', q:'É condomínio residencial horizontal com até 6 unidades geminadas/conjugadas ou afastadas?', n:'Art. 5º, §2º, I, "g"'},
+ {id:'ri-h', q:'É empresa em escritório virtual ou coworking (espaço compartilhado)?', n:'Art. 5º, §2º, I, "h" — Art. 5º, §4º'},
+];
+const PERGUNTAS_RISCO5 = [
+ {id:'rv-radioativo', q:'Há substâncias radioativas?'},
+ {id:'rv-toxico', q:'Há substâncias ou gases tóxicos (classes ONU 2.3 ou 6.1)?', n:'Art. 5º, §6º'},
+ {id:'rv-explosivo', q:'Há substâncias explosivas, pólvora ou detonantes?'},
+ {id:'rv-pirotecnico', q:'Há artefatos pirotécnicos ou munições?'},
+ {id:'rv-excecao', q:'É posto de combustível com tanque subterrâneo, ou posto de revenda de GLP classes I a IV?', n:'exceção do Art. 5º, §2º, V, "a"'},
+];
+const PERGUNTA_MISTA = [{id:'f-mista', q:'Este imóvel tem mais de um tipo de uso?', help:'Exemplo: uma casa que também funciona como loja, ou um prédio com apartamentos e lojas juntos.', n:'Termo técnico: "ocupação mista" — Art. 4º, IV; limite somado de 5.000 m² no Art. 50, §3º'}];
+const PERGUNTA_F6F11 = [{id:'f-f6f11', q:'A atividade é um clube social/salão de festas/lan house (F-6) ou uma boate/casa noturna/discoteca (F-11)?', help:'F-6: clubes sociais, salões de festa, lan house ou casas de jogos eletrônicos. F-11: boates, casas noturnas, discotecas e assemelhados. Fonte: IN 3 - Carga de Incêndio, Anexo B (CBMSC).', opcoes:[{v:'1',t:'Sim'},{v:'0',t:'Não'},{v:'naosei',t:'Não sei'}]}];
+
+function renderPerguntas(containerId, lista){
+  $(containerId).innerHTML = lista.map(p => {
+    const opcoes = p.opcoes || [{v:'1',t:'Sim'},{v:'0',t:'Não'}];
+    const btns = opcoes.map(o => `<button type="button" class="tgl-btn${o.v==='0'?' on':''}" data-val="${o.v}">${o.t}</button>`).join('');
+    return `
+    <div class="q-row">
+      <div class="q-text">${p.q}${p.help ? `<div class="q-help">${p.help}</div>` : ''}${p.n ? `<small>${p.n}</small>` : ''}</div>
+      <div class="tgl-group" data-for="${p.id}">${btns}</div>
+      <input type="checkbox" id="${p.id}" data-naosei="0" hidden>
+    </div>`;
+  }).join('');
+}
+renderPerguntas('grupo-risco1', PERGUNTAS_RISCO1);
+renderPerguntas('grupo-risco5', PERGUNTAS_RISCO5);
+renderPerguntas('grupo-mista', PERGUNTA_MISTA);
+renderPerguntas('grupo-f6f11', PERGUNTA_F6F11);
+
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('.tgl-btn');
+  if(!btn) return;
+  const group = btn.closest('.tgl-group');
+  const id = group.dataset.for;
+  const el = document.getElementById(id);
+  const val = btn.dataset.val;
+  el.checked = (val === '1');
+  el.dataset.naosei = (val === 'naosei') ? '1' : '0';
+  group.querySelectorAll('.tgl-btn').forEach(b=>b.classList.toggle('on', b===btn));
+});
+
+function syncToggles(){
+  document.querySelectorAll('.tgl-group').forEach(g=>{
+    const id = g.dataset.for;
+    const el = document.getElementById(id);
+    if(!el) return;
+    const alvo = el.dataset.naosei === '1' ? 'naosei' : (el.checked ? '1' : '0');
+    g.querySelectorAll('.tgl-btn').forEach(b=> b.classList.toggle('on', b.dataset.val === alvo));
+  });
+}
+
+/* ===================== MOTOR DE CLASSIFICAÇÃO ===================== */
+function classificarEngine(d){
+  const F = []; // fundamentos [{txt}]
+  const A = []; // alertas
+
+  // ---------- 1) Gatilhos de RISCO V ----------
+  const materialPerigoso = d.rvRadioativo || d.rvToxico || d.rvExplosivo || d.rvPirotecnico;
+  let riscoV = false;
+
+  if (materialPerigoso && !d.rvExcecao){
+    riscoV = true;
+    F.push('Presença de substância/atividade listada no <b>Art. 5º, §2º, V, "a"</b> (radioativas, inflamável classe I acima de 1.000 L em área interna, tóxicas, explosivas, artefatos pirotécnicos e munições), sem enquadramento na exceção de postos de combustível/GLP.');
+  }
+  if (d.liqInt !== null && d.liqInt > 1000){
+    riscoV = true;
+    F.push(`Líquido inflamável em área interna de ${d.liqInt} L, acima do limite de 1.000 L (<b>Nota 3 do Art. 5º</b>: acima de 1.000 L → Risco V).`);
+  }
+  if (d.liqExt !== null && d.liqExt > 40){
+    riscoV = true;
+    F.push(`Líquido inflamável/combustível em área externa de ${d.liqExt} m³, acima do limite de 40 m³ (<b>Nota 3 do Art. 5º</b>: acima de 40 m³ → Risco V).`);
+  }
+  if (d.carga !== null && d.carga > 2280){
+    riscoV = true;
+    F.push(`Carga de incêndio informada de ${d.carga} MJ/m², acima do limite de 2.280 MJ/m² / 120 kg/m² (<b>Art. 5º, §2º, V, "b"</b>).`);
+  }
+
+  if (riscoV){
+    return montarResultado('V', F, A, d);
+  }
+
+  // ---------- 2) RISCO I — situações especiais ----------
+  const riscoIhits = [];
+  if (d.ria) riscoIhits.push('alínea "a" — empresa sem estabelecimento ou domicílio fiscal');
+  if (d.rib) riscoIhits.push('alínea "b" — área não edificada e transitória (ambulante/foodtruck/barraca)');
+  if (d.ric) riscoIhits.push('alínea "c" — área não edificada com ponto fixo, tenda/toldo até 50 m²');
+  if (d.rid) riscoIhits.push('alínea "d" — torre de transmissão/antena sem característica de local habitável');
+  if (d.rie) riscoIhits.push('alínea "e" — atividade em residência unifamiliar até 200 m² e 1 empregado');
+  if (d.rif) riscoIhits.push('alínea "f" — edificação agropastoril de agricultura familiar');
+  if (d.rig) riscoIhits.push('alínea "g" — condomínio residencial horizontal até 6 unidades');
+  if (d.rih) riscoIhits.push('alínea "h" — empresa em escritório virtual ou coworking');
+
+  if (riscoIhits.length){
+    riscoIhits.forEach(h=>F.push(`Enquadramento no <b>Art. 5º, §2º, I</b>, ${h}.`));
+    return montarResultado('I', F, A, d);
+  }
+
+  // ---------- 3) Materiais proibidos em Risco II (mesmo sem gatilho V) ----------
+  const materialProibidoII = d.rvRadioativo || d.rvToxico || d.rvExplosivo || d.rvPirotecnico;
+
+  // ---------- 4) RISCO II — Quadro 1, Anexo A ----------
+  const limiteLotacaoII = d.f6f11NaoSei ? 200 : (d.f6f11 ? 100 : 200);
+  const cabeQuadro1 =
+    d.area !== null && d.area <= 750 &&
+    d.pavimentos !== null && d.pavimentos <= 3 &&
+    (d.glp === null || d.glp <= 190) &&
+    (d.lotacao === null || d.lotacao <= limiteLotacaoII) &&
+    (d.liqInt === null || d.liqInt <= 250) &&
+    (d.liqExt === null || d.liqExt <= 20) &&
+    !materialProibidoII &&
+    (d.carga === null || d.carga <= 2280);
+
+  if (cabeQuadro1){
+    const itens = [];
+    itens.push(`área de ${d.area} m² (limite 750 m²)`);
+    itens.push(`${d.pavimentos} pavimento(s) (limite 3)`);
+    if (d.glp!==null) itens.push(`GLP de ${d.glp} kg (limite 190 kg)`);
+    if (d.lotacao!==null){
+      if (d.f6f11NaoSei) itens.push(`lotação de ${d.lotacao} pessoas (limite 200 pessoas — não confirmado se é F-6/F-11, o que reduziria o limite para 100)`);
+      else itens.push(`lotação de ${d.lotacao} pessoas (limite ${d.f6f11 ? '100 pessoas, por ser F-6/F-11' : '200 pessoas'})`);
+    }
+    if (d.liqInt!==null) itens.push(`líquido inflamável em área interna de ${d.liqInt} L (limite 250 L)`);
+    if (d.liqExt!==null) itens.push(`líquido inflamável/combustível em área externa de ${d.liqExt} m³ (limite 20 m³)`);
+    itens.push('sem atividade vedada (pólvora, explosivos, fogos, artefatos pirotécnicos, munições, detonantes, radioativos ou tóxicos)');
+    F.push(`Enquadramento no <b>Quadro 1, Anexo A</b>: ${itens.join('; ')}.`);
+    if (d.f6f11NaoSei) A.push('Não foi possível confirmar se a ocupação é F-6/F-11 — foi considerado o limite mais amplo de 200 pessoas. Confirme com o responsável técnico, pois se for F-6/F-11 o limite cai para 100 pessoas (Quadro 1, Anexo A).');
+    return montarResultado('II', F, A, d);
+  }
+
+  // ---------- 5) RISCO III — Quadro 2/3, Anexo A ----------
+  const liqOkIII = (d.liqInt === null || d.liqInt <= 1000) && (d.liqExt === null || d.liqExt <= 40);
+  let cabeQuadro2 = false;
+
+  if (RISCO_QUADRO3_LOTACAO.includes(d.ocupacao)){
+    if (d.lotacao !== null && d.lotacao <= 200){
+      cabeQuadro2 = true;
+      F.push(`Ocupação ${d.ocupacao} (Grupo F), lotação de ${d.lotacao} pessoas ≤ 200 pessoas por área de reunião de público, conforme <b>Quadro 3, Anexo A da IN 1 - Parte 1</b> e Nota Geral "c".`);
+    }
+  } else if (RISCO_QUADRO3_SEMPRE.includes(d.ocupacao)){
+    cabeQuadro2 = true;
+    F.push(`Ocupação ${d.ocupacao} (revenda de GLP classes I a IV) enquadrada diretamente no <b>Quadro 3, Anexo A da IN 1 - Parte 1</b>, sem relação de área/altura.`);
+  } else {
+    const chaveRisco = (d.ocupacao === 'C-2') ? ('C-2_' + (d.c2carga || 'media')) : d.ocupacao;
+    if (chaveRisco && RISCO_QUADRO2[chaveRisco] && d.area !== null && d.altura !== null){
+      const faixas = RISCO_QUADRO2[chaveRisco];
+      for (const fx of faixas){
+        if (d.altura <= fx.hMax){
+          if (d.area <= fx.aMax){
+            cabeQuadro2 = true;
+            const cargaTxt = (d.ocupacao === 'C-2') ? ` (carga de incêndio ${d.c2carga === 'alta' ? 'alta' : 'média'})` : '';
+            F.push(`Ocupação ${d.ocupacao}${cargaTxt}, altura de ${d.altura} m ≤ ${fx.hMax} m e área de ${d.area} m² ≤ ${fx.aMax} m², conforme <b>Quadro 2, Anexo A da IN 1 - Parte 1</b>.`);
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  if (cabeQuadro2 && liqOkIII){
+    const itensLiq = [];
+    if (d.liqInt!==null) itensLiq.push(`líquido inflamável em área interna de ${d.liqInt} L (limite 1.000 L)`);
+    if (d.liqExt!==null) itensLiq.push(`líquido inflamável/combustível em área externa de ${d.liqExt} m³ (limite 40 m³)`);
+    if (itensLiq.length) F.push(`Dentro do limite de líquidos para Risco III, conforme Nota Geral "a" do Anexo A: ${itensLiq.join('; ')}.`);
+    if (d.mista) A.push('Ocupação mista informada: confira manualmente o somatório de áreas por ocupação e o limite total de 5.000 m² previstos no Art. 50, §§1º a 3º, e a possível necessidade de considerar altura individual por ocupação (Nota Geral "d" do Anexo A).');
+    return montarResultado('III', F, A, d);
+  }
+
+  // ---------- 6) RISCO IV — não se enquadra em I, II, III ou V ----------
+  F.push('A edificação não atende aos parâmetros de área/altura/lotação dos Quadros 1, 2 ou 3 do Anexo A, nem se enquadra nas hipóteses de Risco I ou nos gatilhos de Risco V — enquadramento residual em <b>Art. 5º, §2º, IV</b>.');
+  if (!d.ocupacao) A.push('Ocupação (grupo/divisão) não informada — sem esse dado não é possível confirmar o Risco III pelo Quadro 2. Preencha para uma classificação mais precisa.');
+  if (d.altura === null || d.area === null) A.push('Área ou altura não informadas — dados necessários para checar o Quadro 2 do Anexo A.');
+  return montarResultado('IV', F, A, d);
+}
+
+function montarResultado(risco, fundamentos, alertas, d){
+  const ritoInfo = {
+    'I':  {rito:'Isento de atestados', fluxo:'Não tramita PPCI/RPCI — deve cumprir as exigências normativas de SCI (Art. 5º, §2º, I e Art. 10).', artigos:['Art. 5º, §2º, I','Art. 10']},
+    'II': {rito:'Processo simplificado', fluxo: (d.area!==null && d.area<=200 && d.glp!==null && d.glp<=90)
+             ? 'RPCI emitido pelo CBMSC com cartilha de orientação (imóvel até 200 m² e até 90 kg de GLP) — instalação pelo responsável ou RT (Art. 19, §3º, I; Art. 53, §1º).'
+             : 'RPCI com dimensionamento pelo RT, inserido no e-SCI para emissão do CBMSC (Art. 19, §3º, II; Art. 53, §2º).',
+           artigos:['Art. 19, §3º','Art. 20','Art. 50 a 58']},
+    'III':{rito:'Processo simplificado', fluxo:'PPCI apresentado pelo RT, dispensado de análise prévia — fiscalização posterior (Art. 59 a 68).', artigos:['Art. 20','Art. 50','Art. 59 a 68']},
+    'IV': {rito:'Processo ordinário', fluxo:'PPCI com análise prévia obrigatória pelo CBMSC e vistoria de constatação prévia para habite-se (Art. 69 a 77).', artigos:['Art. 20','Art. 69 a 77']},
+    'V':  {rito:'Processo ordinário', fluxo:'PPCI com análise prévia obrigatória; se envolver substâncias tóxicas, pode ser exigido estudo de risco específico do RT (Art. 5º, §7º); atenção às atividades vedadas e limites de GLP/líquidos.', artigos:['Art. 20','Art. 69 a 77','Art. 5º, §7º']},
+  };
+  return {risco, fundamentos, alertas, ...ritoInfo[risco]};
+}
+
+function citacoesUnicas(r){
+  const set = new Set();
+  const ordem = [];
+  const add = txt => { if (!set.has(txt)) { set.add(txt); ordem.push(txt); } };
+  r.fundamentos.forEach(f => {
+    const m = f.match(/<b>(.*?)<\/b>/g) || [];
+    m.forEach(tag => add(tag.replace(/<\/?b>/g,'')));
+  });
+  r.artigos.forEach(a => add(a));
+  return ordem;
+}
+
+/* ===================== SISTEMAS PREVENTIVOS EXIGIDOS (IN 1 - Parte 2, Anexo B) ===================== */
+function colIndexParaAltura(altura, cols){
+  for (let i=0;i<cols.length;i++){
+    const label = cols[i];
+    let m;
+    if (/^Térre/.test(label)){ if (altura === 0) return i; continue; }
+    if ((m = label.match(/^H\s*≤\s*(\d+)$/))){ const max = Number(m[1]); if (altura>0 && altura<=max) return i; continue; }
+    if ((m = label.match(/^(\d+)\s*<\s*H\s*≤\s*(\d+)$/))){ const lo=Number(m[1]), hi=Number(m[2]); if (altura>lo && altura<=hi) return i; continue; }
+    if ((m = label.match(/^>\s*(\d+)$/))){ const lo=Number(m[1]); if (altura>lo) return i; continue; }
+  }
+  return -1;
+}
+
+function notaTexto(tabela, refs){
+  // refs é uma string tipo "9⁻10" ou "7" extraída dos sobrescritos unicode; convertemos p/ números
+  const supMap = {'¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁰':'0'};
+  const normal = refs.split('').map(c=> supMap[c] !== undefined ? supMap[c] : (c==='⁻'?'-':c)).join('');
+  const nums = normal.split('-').map(s=>s.trim()).filter(Boolean);
+  return nums.map(n=>{
+    const txt = tabela.notas && tabela.notas[n];
+    if (txt) return `Nota ${n}: ${txt}`;
+    return `Nota ${n}: texto não disponível nesta versão do app — consulte a IN 1 - Parte 2 diretamente.`;
+  });
+}
+
+function interpretarCelula(valor, tabela){
+  // valor tipos: '-', 'x', 'x(V)', 'x¹', 'x¹⁻²', 'x(V)¹' etc.
+  if (valor === '-' || valor === undefined) return null; // não exigido
+  const vitalMarcado = /\(V\)/.test(valor);
+  const semMarca = valor.replace('(V)','').replace('x','');
+  const notas = semMarca ? notaTexto(tabela, semMarca) : [];
+  return {vital: vitalMarcado, notas};
+}
+
+function calcularSistemasExigidos(d){
+  if (!d.ocupacao) return {indisponivel:true, motivo:'Ocupação (grupo/divisão) não informada.'};
+  if (d.area === null || d.altura === null) return {indisponivel:true, motivo:'Área e altura são necessárias para determinar os sistemas exigidos.'};
+
+  // Caso especial: A-1
+  if (d.ocupacao === 'A-1'){
+    const tabela = TABELA3_A1;
+    const colIdx = tabela.cols.indexOf(d.a1tipo || 'Isolada');
+    const itens = tabela.linhas.map(l=>{
+      const val = l.vals[colIdx];
+      const info = interpretarCelula(val, tabela);
+      return {sistema:l.sistema, in:l.in, exigido: info!==null, vital: info? info.vital: false, notas: info? info.notas: []};
+    });
+    return {tabela: tabela.titulo, coluna: d.a1tipo || 'Isolada', itens, fonte:'IN 1 - Parte 2, Anexo B, Tabela 3 (Divisão A-1)'};
+  }
+
+  const pequena = (d.area <= 750 && d.altura <= 12);
+
+  if (pequena){
+    const grupo = TABELA2_GRUPO[d.ocupacao];
+    if (!grupo) return {indisponivel:true, motivo:`Não há tabela disponível nesta versão do app para a divisão ${d.ocupacao} em imóveis pequenos. Consulte a IN 1 - Parte 2 (riscos especiais, grupos K/L/M) diretamente.`};
+    const tabela = TABELA2;
+    const itens = tabela.linhas.map(l=>{
+      const val = l.cols[grupo];
+      const info = interpretarCelula(val, tabela);
+      return {sistema:l.sistema, in:l.in, exigido: info!==null, vital: info? info.vital: false, notas: info? info.notas: []};
+    });
+    return {tabela: tabela.titulo, coluna: tabela.gruposLabel[grupo], itens, fonte:'IN 1 - Parte 2, Anexo B, Tabela 2'};
+  }
+
+  const tabId = DIV_PARA_TABELA[d.ocupacao];
+  if (!tabId) return {indisponivel:true, motivo:`Não há tabela disponível nesta versão do app para a divisão ${d.ocupacao} nesse porte de imóvel (grupos K, L, M ou depósitos J-3/J-4 de grande porte dependem de tabelas ainda não incorporadas — consulte a IN 1 - Parte 2, Anexo B diretamente, ou a IN específica quando indicado no Art. 13, §2º).`};
+  const tabela = TABELAS_BASE[tabId];
+  const colIdx = colIndexParaAltura(d.altura, tabela.cols);
+  if (colIdx === -1) return {indisponivel:true, motivo:`Altura de ${d.altura} m fora das faixas previstas na ${tabela.titulo}. Confira manualmente na IN 1 - Parte 2.`};
+  const itens = tabela.linhas.map(l=>{
+    const val = l.vals[colIdx];
+    let vital = !!l.vital, notas = [];
+    if (val === '-' || val === undefined){
+      return {sistema:l.sistema, in:l.in, exigido:false, vital:false, notas:[]};
+    }
+    const refs = val.replace('x','');
+    notas = refs ? notaTexto(tabela, refs) : [];
+    if (l.vitalNota) notas.unshift(l.vitalNota);
+    return {sistema:l.sistema, in:l.in, exigido:true, vital, notas};
+  });
+  return {tabela: tabela.titulo, coluna: tabela.cols[colIdx], itens, fonte:`IN 1 - Parte 2, Anexo B, ${tabela.titulo}`, incompleta: !!tabela.incompleta};
+}
+
+/* ===================== RENDER RESULTADO ===================== */
+const CORES = {I:'#16a34a', II:'#65a30d', III:'#d97706', IV:'#ea580c', V:'#b91c1c'};
+
+function coletarDados(){
+  return {
+    solicitanteNome: $('s-nome').value.trim(),
+    solicitanteDoc: $('s-doc').value.trim(),
+    solicitanteTel: $('s-tel').value.trim(),
+    solicitanteEmail: $('s-email').value.trim(),
+    rtNome: $('rt-nome').value.trim(),
+    rtRegistro: $('rt-registro').value.trim(),
+    rtTel: $('rt-tel').value.trim(),
+    rtEmail: $('rt-email').value.trim(),
+    nome: $('f-nome').value.trim(),
+    endereco: $('f-endereco').value.trim(),
+    ocupacao: $('f-ocupacao').value,
+    c2carga: $('f-c2carga').value,
+    a1tipo: $('f-a1tipo').value,
+    area: num('f-area'),
+    pavimentos: num('f-pavimentos'),
+    altura: num('f-altura'),
+    mista: chk('f-mista'),
+    lotacao: num('f-lotacao'),
+    glp: num('f-glp'),
+    f6f11: chk('f-f6f11'),
+    f6f11NaoSei: $('f-f6f11').dataset.naosei === '1',
+    liqInt: num('f-liq-int'),
+    liqExt: num('f-liq-ext'),
+    carga: num('f-carga'),
+    situacao: $('f-situacao').value,
+    rvRadioativo: chk('rv-radioativo'),
+    rvToxico: chk('rv-toxico'),
+    rvExplosivo: chk('rv-explosivo'),
+    rvPirotecnico: chk('rv-pirotecnico'),
+    rvExcecao: chk('rv-excecao'),
+    ria: chk('ri-a'), rib: chk('ri-b'), ric: chk('ri-c'), rid: chk('ri-d'),
+    rie: chk('ri-e'), rif: chk('ri-f'), rig: chk('ri-g'), rih: chk('ri-h'),
+  };
+}
+
+let ULTIMO = null;
+
+function classificar(){
+  const d = coletarDados();
+  const r = classificarEngine(d);
+  ULTIMO = {dados:d, resultado:r, quando:new Date().toISOString()};
+  renderResultado(ULTIMO);
+  document.getElementById('area-resultado').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderSistemasCard(sis){
+  if (sis.indisponivel){
+    return `<div class="card"><h2>Sistemas preventivos exigidos</h2><div class="alerta">⚠️ ${sis.motivo}</div></div>`;
+  }
+  const exigidos = sis.itens.filter(i=>i.exigido);
+  const linhas = exigidos.map(i=>`
+    <li><b>${i.sistema}</b> — ${i.in}${i.vital?' <span style="color:#b91c1c;font-weight:700">(vital)</span>':''}
+      ${i.notas.length ? `<br><span class="small">${i.notas.join('<br>')}</span>` : ''}
+    </li>`).join('');
+  return `<div class="card">
+    <h2>Sistemas preventivos exigidos</h2>
+    <p class="small">Fonte: ${sis.fonte} — ${sis.tabela} (coluna: ${sis.coluna}).</p>
+    ${sis.incompleta ? '<div class="alerta">⚠️ Esta tabela tem uma nota cujo texto completo não foi obtido nesta versão do app — os sistemas marcados abaixo estão corretos, mas confira a nota citada diretamente na IN 1 - Parte 2 antes de finalizar.</div>' : ''}
+    ${linhas ? `<ul class="fundamentos" style="list-style:disc;padding-left:20px">${linhas}</ul>` : '<p class="small">Nenhum sistema exigido encontrado para essa combinação — confira manualmente.</p>'}
+    <p class="small" style="margin-top:8px">O dimensionamento técnico de cada sistema (quantidade, localização etc.) segue a IN específica citada e é de responsabilidade do RT.</p>
+  </div>`;
+}
+
+function renderResultado(item){
+  const {dados:d, resultado:r} = item;
+  const cor = CORES[r.risco];
+  const divInfo = DIVISOES.find(x=>x.div===d.ocupacao);
+  const ocupLabel = divInfo ? `${divInfo.div} · ${divInfo.desc}` : (d.ocupacao || '—');
+  const sistemas = calcularSistemasExigidos(d);
+
+  const html = `
+    <div class="resultado" style="background:${cor}">
+      <span class="badge">RISCO ${r.risco}</span>
+      <h2>${r.rito}</h2>
+      <div class="rito">${r.fluxo}</div>
+      <div class="fundamentos">
+        <b style="color:#111">Fundamentação</b>
+        <ul>${r.fundamentos.map(f=>`<li>${f}</li>`).join('')}</ul>
+      </div>
+      ${r.alertas.length ? `<div class="alerta">${r.alertas.map(a=>'⚠️ '+a).join('<br><br>')}</div>` : ''}
+    </div>
+    ${renderSistemasCard(sistemas)}
+    <div class="card">
+      <h2>Texto de orientação ao solicitante</h2>
+      <textarea id="txt-orientacao" rows="12" readonly></textarea>
+      <div class="actions">
+        <button class="btn pequeno" onclick="copiar('txt-orientacao')">📋 Copiar</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Texto para o protocolo</h2>
+      <textarea id="txt-protocolo" rows="14" readonly></textarea>
+      <div class="actions">
+        <button class="btn pequeno" onclick="copiar('txt-protocolo')">📋 Copiar</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" onclick="salvarHistorico()">💾 Salvar no histórico</button>
+    </div>
+  `;
+  $('area-resultado').innerHTML = html;
+  $('txt-orientacao').value = gerarTextoOrientacao(d, r, ocupLabel, sistemas);
+  $('txt-protocolo').value = gerarTextoProtocolo(d, r, ocupLabel, sistemas);
+}
+
+function gerarTextoOrientacao(d, r, ocupLabel, sistemas){
+  const nome = d.nome || '[nome do imóvel]';
+  const saudacao = d.solicitanteNome ? `Prezado(a) ${d.solicitanteNome},` : 'Prezado(a) solicitante,';
+  let txt = `${saudacao}\n\n`;
+  txt += `A edificação "${nome}" foi enquadrada como RISCO ${r.risco}, conforme a Instrução Normativa 1 - Parte 1 do CBMSC.\n\n`;
+  txt += `Rito de tramitação: ${r.rito}.\n`;
+  txt += `Como proceder: ${r.fluxo}\n\n`;
+
+  if (r.risco === 'I'){
+    txt += `Isso significa que o imóvel está dispensado de atestados emitidos pelo CBMSC, mas segue obrigado a cumprir as exigências normativas de segurança contra incêndio e pânico aplicáveis.\n`;
+  } else if (r.risco === 'II'){
+    txt += `É necessário solicitar o Relatório Preventivo Contra Incêndio (RPCI) pelo sistema e-SCI (portal do CBMSC), apresentando os dados do imóvel (área, pavimentos, portas, uso de GLP, líquidos inflamáveis, etc.). Após a instalação dos sistemas exigidos, deve ser solicitada a vistoria para habite-se.\n`;
+  } else if (r.risco === 'III'){
+    txt += `É necessário apresentar o PPCI (Projeto de Prevenção e Segurança Contra Incêndio e Pânico) pelo sistema e-SCI, elaborado por Responsável Técnico habilitado. O projeto é dispensado de análise prévia, mas a responsabilidade pelo atendimento às normas é do profissional; o CBMSC fiscaliza posteriormente.\n`;
+  } else if (r.risco === 'IV' || r.risco === 'V'){
+    txt += `É necessário apresentar o PPCI pelo sistema e-SCI, elaborado por Responsável Técnico habilitado, o qual passará por análise prévia do CBMSC antes da concessão do atestado de construção. A vistoria de habite-se também depende de fiscalização prévia in loco.\n`;
+    if (r.risco === 'V') txt += `Por se tratar de Risco V, atenção redobrada às atividades vedadas, aos limites de armazenamento de líquidos/GLP e à eventual necessidade de estudo técnico de risco.\n`;
+  }
+
+  if (sistemas && !sistemas.indisponivel){
+    const exigidos = sistemas.itens.filter(i=>i.exigido);
+    if (exigidos.length){
+      txt += `\nCom base na ocupação, área e altura informadas, os sistemas de segurança contra incêndio abaixo devem ser previstos no imóvel (o dimensionamento exato de cada um é feito pelo responsável técnico):\n`;
+      exigidos.forEach(i=> txt += `- ${i.sistema}${i.vital ? ' (sistema vital — não pode ficar pendente para regularização)' : ''}\n`);
+    }
+  }
+
+  txt += `\nEm caso de dúvidas, procure:\n`;
+  const c = getConfig();
+  if (c.quartel || c.setor || c.endereco || c.tel || c.email){
+    if (c.quartel) txt += `${c.quartel}${c.setor ? ' — ' + c.setor : ''}\n`;
+    if (c.endereco) txt += `Endereço: ${c.endereco}\n`;
+    if (c.tel) txt += `Telefone: ${c.tel}\n`;
+    if (c.email) txt += `E-mail: ${c.email}\n`;
+    if (c.horario) txt += `Atendimento: ${c.horario}\n`;
+  } else {
+    txt += `o Serviço de Segurança Contra Incêndio (SSCI) do Batalhão com circunscrição sobre o imóvel, ou utilize a consulta técnica pelo sistema e-SCI.\n`;
+    txt += `(Dica: cadastre os dados do quartel em Configurações para que apareçam aqui automaticamente.)\n`;
+  }
+  return txt;
+}
+
+function gerarTextoProtocolo(d, r, ocupLabel, sistemas){
+  const linhas = [];
+  linhas.push('REGISTRO DE ENQUADRAMENTO — IN 1 - PARTE 1 CBMSC');
+  linhas.push('='.repeat(48));
+  linhas.push(`Imóvel: ${d.nome || '—'}`);
+  linhas.push(`Endereço: ${d.endereco || '—'}`);
+  linhas.push(`Data/hora do enquadramento: ${new Date().toLocaleString('pt-BR')}`);
+  linhas.push('');
+  linhas.push('DADOS DO SOLICITANTE');
+  linhas.push(`- Nome: ${d.solicitanteNome || '—'}`);
+  linhas.push(`- CPF/CNPJ: ${d.solicitanteDoc || '—'}`);
+  linhas.push(`- Telefone: ${d.solicitanteTel || '—'}`);
+  linhas.push(`- E-mail: ${d.solicitanteEmail || '—'}`);
+  if (d.rtNome || d.rtRegistro){
+    linhas.push('');
+    linhas.push('DADOS DO RESPONSÁVEL TÉCNICO');
+    linhas.push(`- Nome: ${d.rtNome || '—'}`);
+    linhas.push(`- Registro: ${d.rtRegistro || '—'}`);
+    linhas.push(`- Telefone: ${d.rtTel || '—'}`);
+    linhas.push(`- E-mail: ${d.rtEmail || '—'}`);
+  }
+  linhas.push('');
+  linhas.push('DADOS CONSIDERADOS');
+  linhas.push(`- Ocupação: ${ocupLabel}`);
+  linhas.push(`- Área total construída: ${d.area ?? '—'} m²`);
+  linhas.push(`- Nº de pavimentos: ${d.pavimentos ?? '—'}`);
+  linhas.push(`- Altura (piso mais elevado): ${d.altura ?? '—'} m`);
+  linhas.push(`- Ocupação mista: ${d.mista ? 'sim' : 'não'}`);
+  linhas.push(`- Lotação: ${d.lotacao ?? '—'} pessoas${d.f6f11 ? ' (F-6/F-11)' : ''}`);
+  linhas.push(`- GLP: ${d.glp ?? '—'} kg`);
+  linhas.push(`- Líquido inflamável, área interna: ${d.liqInt ?? '—'} L`);
+  linhas.push(`- Líquido inflamável/combustível, área externa: ${d.liqExt ?? '—'} m³`);
+  linhas.push(`- Carga de incêndio informada: ${d.carga ?? '—'} MJ/m²`);
+  linhas.push(`- Situação temporal: ${({novo:'Novo',recente:'Recente',existente:'Existente'})[d.situacao]}`);
+  const materiais = [];
+  if (d.rvRadioativo) materiais.push('radioativos');
+  if (d.rvToxico) materiais.push('tóxicos');
+  if (d.rvExplosivo) materiais.push('explosivos');
+  if (d.rvPirotecnico) materiais.push('pirotécnicos/munições');
+  linhas.push(`- Materiais de risco especial: ${materiais.length ? materiais.join(', ') : 'nenhum informado'}${d.rvExcecao ? ' (enquadrado na exceção de posto de combustível/GLP)' : ''}`);
+  linhas.push('');
+  linhas.push(`ENQUADRAMENTO: RISCO ${r.risco}`);
+  linhas.push(`RITO: ${r.rito}`);
+  linhas.push(`FLUXO: ${r.fluxo}`);
+  linhas.push('');
+  linhas.push('FUNDAMENTAÇÃO (IN 1 - Parte 1, CBMSC):');
+  r.fundamentos.forEach((f,i)=> linhas.push(`  ${i+1}. ${f.replace(/<\/?b>/g,'')}`));
+  if (r.alertas.length){
+    linhas.push('');
+    linhas.push('RESSALVAS PARA CONFERÊNCIA MANUAL:');
+    r.alertas.forEach((a,i)=> linhas.push(`  ${i+1}. ${a}`));
+  }
+  linhas.push('');
+  linhas.push(`Base normativa consultada (sem repetição): ${citacoesUnicas(r).join('; ')}.`);
+  linhas.push('');
+  if (sistemas){
+    if (sistemas.indisponivel){
+      linhas.push('SISTEMAS PREVENTIVOS EXIGIDOS (IN 1 - Parte 2, Anexo B):');
+      linhas.push(`  Não calculado automaticamente — ${sistemas.motivo}`);
+    } else {
+      linhas.push(`SISTEMAS PREVENTIVOS EXIGIDOS — Fonte: ${sistemas.fonte} (${sistemas.tabela}, coluna: ${sistemas.coluna})`);
+      const exigidos = sistemas.itens.filter(i=>i.exigido);
+      if (exigidos.length){
+        exigidos.forEach((i,idx)=>{
+          linhas.push(`  ${idx+1}. ${i.sistema} — ${i.in}${i.vital?' [VITAL]':''}`);
+          i.notas.forEach(n=> linhas.push(`     ${n}`));
+        });
+      } else {
+        linhas.push('  Nenhum sistema exigido encontrado — confira manualmente.');
+      }
+      if (sistemas.incompleta) linhas.push('  ⚠ Uma das notas desta tabela não foi obtida por completo nesta versão do app — confira o texto integral na IN 1 - Parte 2 antes de finalizar.');
+    }
+    linhas.push('');
+  }
+  linhas.push('Este enquadramento é gerado por ferramenta de apoio e não dispensa a conferência técnica do responsável pela análise/vistoria.');
+  return linhas.join('\n');
+}
+
+function copiar(id){
+  const el = $(id);
+  el.select();
+  document.execCommand('copy');
+}
+
+function limparForm(){
+  document.querySelectorAll('input[type=text],input[type=number]').forEach(i=>i.value='');
+  document.querySelectorAll('input[type=checkbox]').forEach(i=>{i.checked=false; i.dataset.naosei='0';});
+  $('f-ocupacao').value='';
+  $('bloco-c2carga').style.display='none';
+  $('f-situacao').value='novo';
+  $('area-resultado').innerHTML='';
+  syncToggles();
+  ULTIMO = null;
+}
+
+/* ===================== HISTÓRICO (localStorage) ===================== */
+const LS_KEY = 'classificacao_risco_cbmsc_v1';
+function getHistorico(){ try{ return JSON.parse(localStorage.getItem(LS_KEY))||[]; }catch(e){ return []; } }
+function setHistorico(arr){ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }
+
+function salvarHistorico(){
+  if (!ULTIMO) return;
+  const arr = getHistorico();
+  ULTIMO.id = 'cls_' + Date.now();
+  arr.unshift(ULTIMO);
+  setHistorico(arr);
+  alert('Salvo no histórico.');
+  renderHistorico();
+}
+
+function renderHistorico(){
+  const arr = getHistorico();
+  const box = $('lista-historico');
+  if (!arr.length){ box.innerHTML = '<div class="vazio">Nenhuma classificação salva ainda.</div>'; return; }
+  box.innerHTML = arr.map(item=>{
+    const d = item.dados, r = item.resultado;
+    const data = new Date(item.quando).toLocaleString('pt-BR');
+    return `<div class="hist-item" onclick="abrirHistorico('${item.id}')">
+      <div class="top">
+        <b>${d.nome || 'Sem nome'}</b>
+        <span class="risco-chip" style="background:${CORES[r.risco]}">RISCO ${r.risco}</span>
+      </div>
+      <div class="small">${d.solicitanteNome ? 'Solicitante: '+d.solicitanteNome+' · ' : ''}${d.endereco || ''} · ${data}</div>
+      <div class="actions">
+        <button class="btn secundario pequeno" onclick="event.stopPropagation();excluirHistorico('${item.id}')">🗑️ Excluir</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function abrirHistorico(id){
+  const item = getHistorico().find(i=>i.id===id);
+  if (!item) return;
+  ULTIMO = item;
+  mudarView('classificar');
+  // preencher formulário
+  const d = item.dados;
+  $('s-nome').value = d.solicitanteNome||''; $('s-doc').value = d.solicitanteDoc||'';
+  $('s-tel').value = d.solicitanteTel||''; $('s-email').value = d.solicitanteEmail||'';
+  $('rt-nome').value = d.rtNome||''; $('rt-registro').value = d.rtRegistro||'';
+  $('rt-tel').value = d.rtTel||''; $('rt-email').value = d.rtEmail||'';
+  $('f-nome').value = d.nome||''; $('f-endereco').value = d.endereco||'';
+  $('f-ocupacao').value = d.ocupacao||''; $('f-c2carga').value = d.c2carga||'media'; $('f-a1tipo').value = d.a1tipo||'Isolada'; aoTrocarOcupacao(); $('f-area').value = d.area??'';
+  $('f-pavimentos').value = d.pavimentos??''; $('f-altura').value = d.altura??'';
+  $('f-mista').checked = !!d.mista; $('f-lotacao').value = d.lotacao??'';
+  $('f-glp').value = d.glp??''; $('f-f6f11').checked = !!d.f6f11;
+  $('f-f6f11').dataset.naosei = d.f6f11NaoSei ? '1' : '0';
+  $('f-liq-int').value = d.liqInt??''; $('f-liq-ext').value = d.liqExt??'';
+  $('f-carga').value = d.carga??''; $('f-situacao').value = d.situacao||'novo';
+  $('rv-radioativo').checked=!!d.rvRadioativo; $('rv-toxico').checked=!!d.rvToxico;
+  $('rv-explosivo').checked=!!d.rvExplosivo; $('rv-pirotecnico').checked=!!d.rvPirotecnico;
+  $('rv-excecao').checked=!!d.rvExcecao;
+  $('ri-a').checked=!!d.ria; $('ri-b').checked=!!d.rib; $('ri-c').checked=!!d.ric; $('ri-d').checked=!!d.rid;
+  $('ri-e').checked=!!d.rie; $('ri-f').checked=!!d.rif; $('ri-g').checked=!!d.rig; $('ri-h').checked=!!d.rih;
+  syncToggles();
+  renderResultado(item);
+}
+
+function excluirHistorico(id){
+  if (!confirm('Excluir esta classificação do histórico?')) return;
+  setHistorico(getHistorico().filter(i=>i.id!==id));
+  renderHistorico();
+}
+
+function exportarJSON(){
+  const blob = new Blob([JSON.stringify(getHistorico(), null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'classificacao-risco-cbmsc-backup-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importarJSON(ev){
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try{
+      const novos = JSON.parse(e.target.result);
+      if (!Array.isArray(novos)) throw new Error('formato inválido');
+      const atuais = getHistorico();
+      const ids = new Set(atuais.map(i=>i.id));
+      novos.forEach(n=>{ if(!ids.has(n.id)) atuais.push(n); });
+      setHistorico(atuais);
+      renderHistorico();
+      alert('Importação concluída.');
+    }catch(err){ alert('Arquivo inválido.'); }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+/* ===================== OCUPAÇÃO MISTA (Art. 11, IN 1 - Parte 2) ===================== */
+let MX_ID = 0;
+const MX_RISCO_ESPECIFICO = ['G-3','M-2','M-8','M-9']; // comercialização/armazenamento de combustíveis e GLP — risco específico, Art. 15
+
+function mxOpcoesOcupacao(selecionado){
+  const porGrupo = {};
+  DIVISOES.forEach(d=>{ (porGrupo[d.grupo] = porGrupo[d.grupo] || []).push(d); });
+  let html = '<option value="">— selecione —</option>';
+  Object.keys(porGrupo).sort().forEach(g=>{
+    html += `<optgroup label="Grupo ${g} — ${porGrupo[g][0].ocup}">`;
+    porGrupo[g].forEach(d=>{
+      html += `<option value="${d.div}" ${d.div===selecionado?'selected':''}>${d.div} · ${d.desc}</option>`;
+    });
+    html += '</optgroup>';
+  });
+  return html;
+}
+
+function mxAdicionarOcupacao(){
+  const id = 'mx' + (++MX_ID);
+  const div = document.createElement('div');
+  div.id = 'row-' + id;
+  div.style.cssText = 'border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-bottom:10px';
+  div.innerHTML = `
+    <label>Ocupação</label>
+    <select id="${id}-ocup" onchange="mxAoTrocarOcupacao('${id}')">${mxOpcoesOcupacao()}</select>
+    <div id="${id}-c2carga" style="display:none">
+      <label>Carga de incêndio (C-2)</label>
+      <select id="${id}-c2v"><option value="media">Média</option><option value="alta">Alta</option></select>
+    </div>
+    <div id="${id}-a1tipo" style="display:none">
+      <label>Tipo de construção (A-1)</label>
+      <select id="${id}-a1v">
+        <option value="Isolada">Isolada</option>
+        <option value="Geminada/conjugada">Geminada/conjugada</option>
+        <option value="Unifamiliar mista H<6m">Unifamiliar mista, altura menor que 6 m</option>
+      </select>
+    </div>
+    <label>Área desta ocupação (m²)</label>
+    <input type="number" id="${id}-area" min="0" step="0.01">
+    <label>Altura do último pavimento desta ocupação (m)</label>
+    <input type="number" id="${id}-altura" min="0" step="0.01">
+    <button class="btn secundario pequeno" onclick="document.getElementById('row-${id}').remove()">🗑️ Remover esta ocupação</button>
+  `;
+  $('mx-lista').appendChild(div);
+}
+
+function mxAoTrocarOcupacao(id){
+  const v = $(id+'-ocup').value;
+  $(id+'-c2carga').style.display = (v==='C-2') ? 'block' : 'none';
+  $(id+'-a1tipo').style.display = (v==='A-1') ? 'block' : 'none';
+}
+
+function mxAtualizarUI(){
+  const isolado = $('mx-isolado').value === 'sim';
+  $('mx-bloco-compart').style.display = isolado ? 'none' : 'block';
+  $('mx-aviso-isolado').style.display = isolado ? 'block' : 'none';
+  $('mx-conteudo').style.display = isolado ? 'none' : 'block';
+}
+mxAtualizarUI();
+mxAdicionarOcupacao();
+mxAdicionarOcupacao();
+
+function mxCalcular(){
+  const linhas = [...document.querySelectorAll('#mx-lista > div')];
+  if (linhas.length < 2){ alert('Adicione ao menos duas ocupações para calcular a soma dos sistemas exigidos.'); return; }
+  const dados = [];
+  for (const linha of linhas){
+    const id = linha.id.replace('row-','');
+    const ocupacao = $(id+'-ocup').value;
+    const area = parseFloat($(id+'-area').value);
+    const altura = parseFloat($(id+'-altura').value);
+    if (!ocupacao || isNaN(area) || isNaN(altura)){
+      alert('Preencha ocupação, área e altura em todas as linhas antes de calcular.');
+      return;
+    }
+    dados.push({
+      ocupacao, area, altura,
+      c2carga: $(id+'-c2v') ? $(id+'-c2v').value : 'media',
+      a1tipo: $(id+'-a1v') ? $(id+'-a1v').value : 'Isolada',
+    });
+  }
+
+  const areaTotal = dados.reduce((s,d)=>s+d.area, 0);
+  const alturaTotalPredio = Math.max(...dados.map(d=>d.altura));
+  const compartimentado = $('mx-compartimentado').value === 'sim';
+
+  const resultadosPorOcupacao = dados.map(d=>{
+    const alturaUsada = compartimentado ? d.altura : alturaTotalPredio;
+    const sis = calcularSistemasExigidos({ocupacao:d.ocupacao, area:areaTotal, altura:alturaUsada, c2carga:d.c2carga, a1tipo:d.a1tipo});
+    return {ocupacao:d.ocupacao, alturaUsada, sis};
+  });
+
+  // Consolidado: união de todos os sistemas exigidos por pelo menos uma ocupação
+  const consolidado = {};
+  resultadosPorOcupacao.forEach(r=>{
+    if (r.sis.indisponivel) return;
+    r.sis.itens.filter(i=>i.exigido).forEach(i=>{
+      if (!consolidado[i.sistema]) consolidado[i.sistema] = {sistema:i.sistema, vital:false, ocupacoes:[]};
+      if (i.vital) consolidado[i.sistema].vital = true;
+      consolidado[i.sistema].ocupacoes.push(r.ocupacao);
+    });
+  });
+
+  const riscoEspecifico = dados.filter(d=>MX_RISCO_ESPECIFICO.includes(d.ocupacao)).map(d=>d.ocupacao);
+
+  let html = `<div class="card">
+    <h2>Resumo</h2>
+    <p class="small">Área total somada: <b>${areaTotal.toFixed(2)} m²</b> — Altura total do prédio: <b>${alturaTotalPredio} m</b> — Ocupações não compartimentadas entre si${compartimentado?', mas compartimentadas: usada a altura do último pavimento de cada ocupação':''}.</p>
+  </div>`;
+
+  if (riscoEspecifico.length){
+    html += `<div class="card"><div class="alerta">⚠️ A(s) ocupação(ões) ${riscoEspecifico.join(', ')} envolve(m) comercialização/armazenamento de combustíveis ou GLP — <b>risco específico</b> (Art. 15 da IN 1 - Parte 2). Além dos sistemas listados abaixo, exige-se atendimento à IN específica desse risco (ex.: IN de postos de combustível), o que normalmente também eleva a classificação de risco/rito do imóvel — confira manualmente na IN 1 - Parte 1.</div></div>`;
+  }
+
+  html += `<div class="card"><h2>Sistemas exigidos por ocupação</h2>`;
+  resultadosPorOcupacao.forEach(r=>{
+    html += `<div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #f3f4f6">
+      <b>${r.ocupacao}</b> — altura considerada: ${r.alturaUsada} m<br>`;
+    if (r.sis.indisponivel){
+      html += `<span class="small">⚠️ ${r.sis.motivo}</span>`;
+    } else {
+      const ex = r.sis.itens.filter(i=>i.exigido);
+      html += `<span class="small">Fonte: ${r.sis.fonte} — ${r.sis.tabela} (coluna: ${r.sis.coluna})</span>
+        <ul style="list-style:disc;padding-left:20px;margin-top:6px">
+        ${ex.map(i=>`<li style="font-size:13px">${i.sistema}${i.vital?' <b style="color:#b91c1c">(vital)</b>':''}${i.notas.length?`<br><span class="small">${i.notas.join('<br>')}</span>`:''}</li>`).join('')}
+        </ul>`;
+    }
+    html += `</div>`;
+  });
+  html += `</div>`;
+
+  const chaves = Object.keys(consolidado);
+  html += `<div class="card"><h2>Consolidado — sistemas exigidos no imóvel (união de todas as ocupações)</h2>
+    <p class="small">Cada sistema deve ser dimensionado por ocupação conforme a IN específica citada acima; este consolidado é só para visão geral do que precisa estar previsto no imóvel como um todo.</p>
+    <ul style="list-style:disc;padding-left:20px">
+    ${chaves.map(k=>`<li style="font-size:13px">${consolidado[k].sistema}${consolidado[k].vital?' <b style="color:#b91c1c">(vital)</b>':''} — exigido por: ${[...new Set(consolidado[k].ocupacoes)].join(', ')}</li>`).join('')}
+    </ul>
+  </div>`;
+
+  $('mx-resultado').innerHTML = html;
+}
+
+/* ===================== NAVEGAÇÃO ===================== */
+function mudarView(nome){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.view===nome));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  $('view-'+nome).classList.add('on');
+  if (nome==='historico') renderHistorico();
+}
+document.querySelectorAll('nav button').forEach(b=> b.addEventListener('click', ()=>mudarView(b.dataset.view)));
+
+/* ===================== ÍCONE (SVG) + PWA (método síncrono confirmado) ===================== */
+(function(){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="48" fill="#a3161f"/>
+    <path d="M50 15c-3 12-16 18-16 34a16 16 0 0032 0c0-9-5-13-8-20 1 8-3 11-6 11-4 0-6-3-6-7 0-8 6-12 4-18z" fill="#fff"/>
+    <text x="50" y="88" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">RISCO</text>
+  </svg>`;
+  const svgUrl = 'data:image/svg+xml;base64,' + btoa(svg);
+  document.getElementById('icone-header').src = svgUrl;
+
+  const linkIcon = document.createElement('link');
+  linkIcon.rel = 'icon'; linkIcon.href = svgUrl;
+  document.head.appendChild(linkIcon);
+  const linkApple = document.createElement('link');
+  linkApple.rel = 'apple-touch-icon'; linkApple.href = svgUrl;
+  document.head.appendChild(linkApple);
+
+  const manifest = {
+    name: 'Classificação de Risco e Rito — CBMSC',
+    short_name: 'Risco CBMSC',
+    start_url: '.',
+    display: 'standalone',
+    background_color: '#f3f4f6',
+    theme_color: '#a3161f',
+    icons: [
+      {src: svgUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable'},
+      {src: svgUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable'}
+    ]
+  };
+  const manifestBlob = new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'});
+  const manifestUrl = URL.createObjectURL(manifestBlob);
+  const linkManifest = document.createElement('link');
+  linkManifest.rel = 'manifest'; linkManifest.href = manifestUrl;
+  document.head.appendChild(linkManifest);
+})();
+
+renderHistorico();
+</script>
+</body>
+</html>
