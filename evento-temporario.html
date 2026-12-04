@@ -148,6 +148,20 @@ legend{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:7
   body:not(.printAnexo) #tabAnexo{display:none!important;}
   body:not(.printAnexo) #tabTexto{margin-top:18px;}
 }
+@media print{ #tabAtestado{display:none!important;} }
+.at-box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:13px;}
+.at-box h4{margin:0 0 8px;font-size:13px;color:var(--red-dark);}
+.at-arq{display:flex;align-items:center;gap:10px;}
+.at-arq .ico{flex:none;width:34px;height:42px;border-radius:4px;background:var(--red);color:#fff;font-weight:700;font-size:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;}
+.at-dest{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;}
+.at-dest.sel{border-color:var(--green);background:#eef8f1;}
+.at-dest input{margin-top:3px;}
+.at-dest .q{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:.3px;font-weight:700;}
+.at-dest .falta{color:var(--amber);font-size:11.5px;}
+.at-hist{font-size:11.5px;color:var(--gray);margin-top:6px;}
+.at-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.at-btns .copybtn{margin:0;}
+.copybtn.verde{background:var(--green);}
 footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
 
 .anexo-doc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:22px 26px;font-size:12px;line-height:1.5;}
@@ -534,6 +548,7 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
       <button class="active" data-tab="checklist">Checklist</button>
       <button data-tab="texto">Texto padrão</button>
       <button data-tab="anexo">Anexo oficial</button>
+      <button data-tab="atestado">Atestado</button>
     </div>
     <div class="outbody">
       <div id="tabChecklist"></div>
@@ -549,6 +564,7 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
           <button class="copybtn azul" data-pdf="texto" data-acao="baixar">Salvar PDF</button>
         </div>
       </div>
+      <div id="tabAtestado" style="display:none;"></div>
       <div id="tabAnexo" style="display:none;">
         <div id="anexoWrap"></div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -606,7 +622,8 @@ function collectState(){
     },
     obsGerais: val('obs_gerais'),
     anexo: JSON.parse(JSON.stringify(anexoAnswers)),
-    entregues: JSON.parse(JSON.stringify(entregues))
+    entregues: JSON.parse(JSON.stringify(entregues)),
+    atestado: atestadoAtual ? JSON.parse(JSON.stringify(atestadoAtual)) : null
   };
 }
 
@@ -638,7 +655,8 @@ function applyState(s){
   setVal('obs_gerais', s.obsGerais);
   anexoAnswers = (s.anexo && typeof s.anexo==='object') ? JSON.parse(JSON.stringify(s.anexo)) : {};
   entregues = (s.entregues && typeof s.entregues==='object') ? JSON.parse(JSON.stringify(s.entregues)) : {};
-  toggleDetails(); recalc();
+  atestadoAtual = (s.atestado && typeof s.atestado==='object') ? JSON.parse(JSON.stringify(s.atestado)) : null;
+  toggleDetails(); recalc(); renderAtestado();
 }
 
 /* ===================== show/hide conditional blocks ===================== */
@@ -1109,6 +1127,8 @@ document.querySelectorAll('.tabs button').forEach(function(btn){
     document.getElementById('ckPdfBar').style.display = tab==='checklist' ? 'flex':'none';
     document.getElementById('tabTexto').style.display = tab==='texto' ? 'block':'none';
     document.getElementById('tabAnexo').style.display = tab==='anexo' ? 'block':'none';
+    document.getElementById('tabAtestado').style.display = tab==='atestado' ? 'block':'none';
+    if(tab==='atestado') renderAtestado();
   });
 });
 
@@ -1143,7 +1163,8 @@ function folhas(o, pre, out){
   Object.keys(o||{}).forEach(function(k){
     if(!pre.length && (k==='atualizadoEm' || k==='carimbos')) return;
     var v = o[k], cam = pre.concat([k]);
-    if(v && typeof v==='object' && !Array.isArray(v)) folhas(v, cam, out);
+    var bloco = !pre.length && k==='atestado';   // o atestado (arquivo + envios) muda sempre junto
+    if(v && typeof v==='object' && !Array.isArray(v) && !bloco) folhas(v, cam, out);
     else out[JSON.stringify(cam)] = JSON.stringify(v===undefined?null:v);
   });
   return out;
@@ -1206,6 +1227,7 @@ document.getElementById('btnSalvar').addEventListener('click', function(){
   saveAll(all);
   refreshSavedList();
   document.getElementById('selSalvos').value = key;
+  renderAtestado();
   alert('Evento salvo: ' + nome);
 });
 
@@ -1236,7 +1258,7 @@ document.getElementById('btnNovo').addEventListener('click', function(){
   document.querySelectorAll('#formcol input[type=text], #formcol input[type=number], #formcol input[type=date], #formcol input[type=time], #formcol input[type=email], #formcol textarea').forEach(function(el){el.value='';});
   document.querySelectorAll('#formcol input[type=radio], #formcol input[type=checkbox]').forEach(function(el){el.checked=false;});
   document.getElementById('ev_tipo').value='';
-  anexoAnswers = {}; entregues = {};
+  anexoAnswers = {}; entregues = {}; atestadoAtual = null; renderAtestado();
   document.getElementById('selSalvos').value = '';
   toggleDetails(); recalc();
 });
@@ -1844,6 +1866,202 @@ document.querySelectorAll('[data-pdf]').forEach(function(b){
   b.addEventListener('click', function(){ gerarPdf(b.getAttribute('data-pdf').split(','), b.getAttribute('data-acao')); });
 });
 
+/* ===================== ATESTADO PRONTO (PDF anexado ao evento) =====================
+   O PDF fica guardado no próprio aparelho (IndexedDB, aguenta arquivo grande) e o evento guarda
+   só os dados dele (nome, tamanho, data, envios). Pela sincronização o PDF vai e volta pelo Drive.
+   Envio: o app nunca envia sozinho; abre o menu de compartilhar, o WhatsApp ou o e-mail do
+   destinatário escolhido (responsável pelo evento ou responsável técnico), já com a mensagem pronta. */
+var atestadoAtual = null;   // {id, nome, tamanho, anexadoEm, driveId, envios:[{para, nome, via, em}]}
+var atDestino = 'resp';
+function idbAbrir(){
+  return new Promise(function(ok, falha){
+    var r = indexedDB.open('evtemp_arquivos', 1);
+    r.onupgradeneeded = function(){ r.result.createObjectStore('pdf'); };
+    r.onsuccess = function(){ ok(r.result); }; r.onerror = function(){ falha(r.error); };
+  });
+}
+function idbPegar(id){ return idbAbrir().then(function(db){ return new Promise(function(ok, falha){
+  var t = db.transaction('pdf','readonly').objectStore('pdf').get(id); t.onsuccess=function(){ ok(t.result||null); }; t.onerror=function(){ falha(t.error); }; }); }); }
+function idbGravar(id, blob){ return idbAbrir().then(function(db){ return new Promise(function(ok, falha){
+  var tx = db.transaction('pdf','readwrite'); tx.objectStore('pdf').put(blob, id); tx.oncomplete=function(){ ok(); }; tx.onerror=function(){ falha(tx.error); }; }); }); }
+function idbApagar(id){ return idbAbrir().then(function(db){ return new Promise(function(ok){
+  var tx = db.transaction('pdf','readwrite'); tx.objectStore('pdf').delete(id); tx.oncomplete=function(){ ok(); }; tx.onerror=function(){ ok(); }; }); }); }
+
+function atGravarNoEvento(){
+  var key = document.getElementById('selSalvos').value, all = loadAll();
+  if(!key || !all[key]) return false;
+  all[key].atestado = atestadoAtual ? JSON.parse(JSON.stringify(atestadoAtual)) : null;
+  saveAll(all); refreshSavedList(); document.getElementById('selSalvos').value = key;
+  return true;
+}
+function atTam(b){ return b > 1048576 ? (b/1048576).toFixed(1).replace('.',',')+' MB' : Math.max(1,Math.round(b/1024))+' KB'; }
+function atDataHora(iso){ try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+function atFone(t){
+  var d = String(t||'').replace(/\D/g,'');
+  if(!d) return '';
+  if(d.indexOf('55')===0 && d.length>=12) return d;
+  if(d.length===10 || d.length===11) return '55'+d;
+  return d;
+}
+function atDestinatarios(s){
+  return {
+    resp:{rot:'Responsável pelo evento', nome:(s.resp&&s.resp.nome)||'', tel:(s.resp&&s.resp.tel)||'', email:(s.resp&&s.resp.email)||''},
+    rt:{rot:'Responsável técnico', nome:(s.rt&&s.rt.nome)||'', tel:(s.rt&&s.rt.tel)||'', email:(s.rt&&s.rt.email)||''}
+  };
+}
+function atMensagem(s, d){
+  var ev = s.evento||{}, datas = ev.dataIni ? txtData(ev.dataIni) + (ev.dataFim && ev.dataFim!==ev.dataIni ? ' a '+txtData(ev.dataFim) : '') : '';
+  var pn = String(d.nome||'').trim().split(/\s+/).filter(function(w){ return w && !/\.$/.test(w) && !/^(eng|engº|enga|engª|dr|dra|sr|sra|arq|prof)$/i.test(w); })[0] || '';
+  return 'Olá' + (pn ? ', ' + pn : '') + '! Aqui é do Corpo de Bombeiros Militar de Santa Catarina.\n\n' +
+    'Segue o atestado do evento temporário "' + (ev.nome||'') + '"' + (datas ? ', de ' + datas : '') + '.\n\n' +
+    'O documento deve ficar disponível no local durante todo o evento. Qualquer dúvida, estamos à disposição.';
+}
+function atRegistrarEnvio(d, via){
+  if(!atestadoAtual) return;
+  atestadoAtual.envios = (atestadoAtual.envios||[]).concat([{para:atDestino, nome:d.nome, via:via, em:new Date().toISOString()}]);
+  atGravarNoEvento(); renderAtestado();
+}
+function renderAtestado(){
+  var box = document.getElementById('tabAtestado'); if(!box) return;
+  var key = document.getElementById('selSalvos').value, s = collectState();
+  if(!key){
+    box.innerHTML = '<p class="empty-msg">Salve o evento (ou abra um evento salvo) para anexar o atestado a ele.</p>';
+    return;
+  }
+  var h = '<div class="at-box"><h4>Atestado pronto (PDF)</h4>';
+  if(atestadoAtual){
+    var a = atestadoAtual;
+    h += '<div class="at-arq"><div class="ico">PDF</div><div><b>'+pdfEsc(a.nome)+'</b><br><span class="note">'+atTam(a.tamanho||0)+' · anexado em '+atDataHora(a.anexadoEm)+
+      (a.driveId ? ' · ☁️ no Drive' : '')+'</span><br><span class="note" id="atLocal"></span></div></div>'+
+      '<div class="at-btns"><button class="copybtn cinza" id="atVer">Abrir</button><button class="copybtn cinza" id="atTrocar">Trocar arquivo</button><button class="copybtn cinza" id="atRemover">Remover</button></div>';
+  } else {
+    h += '<p class="note" style="margin:0 0 8px;">Nenhum atestado anexado a este evento.</p><button class="copybtn" id="atTrocar">Anexar o atestado (PDF)</button>';
+  }
+  h += '<input type="file" id="atArquivo" accept="application/pdf,.pdf" style="display:none"></div>';
+
+  if(atestadoAtual){
+    var ds = atDestinatarios(s);
+    h += '<div class="at-box"><h4>Enviar para</h4>';
+    ['resp','rt'].forEach(function(k){
+      var d = ds[k], falta = [];
+      if(!d.nome) falta.push('nome'); if(!d.tel) falta.push('telefone'); if(!d.email) falta.push('e-mail');
+      h += '<label class="at-dest'+(atDestino===k?' sel':'')+'"><input type="radio" name="atDest" value="'+k+'"'+(atDestino===k?' checked':'')+'>'+
+        '<div><div class="q">'+d.rot+'</div><b>'+pdfEsc(d.nome||'(sem nome cadastrado)')+'</b><br>'+
+        (d.tel ? '📞 '+pdfEsc(d.tel)+'<br>' : '')+(d.email ? '✉️ '+pdfEsc(d.email)+'<br>' : '')+
+        (falta.length ? '<span class="falta">Falta no cadastro: '+falta.join(', ')+'</span>' : '')+'</div></label>';
+    });
+    var d = ds[atDestino];
+    h += '<div class="at-btns">'+
+      '<button class="copybtn verde" id="atWhats"'+(atFone(d.tel)?'':' disabled style="opacity:.45"')+'>WhatsApp do destinatário</button>'+
+      '<button class="copybtn" id="atShare">Compartilhar o PDF</button>'+
+      '<button class="copybtn azul" id="atEmail"'+(d.email?'':' disabled style="opacity:.45"')+'>E-mail</button></div>'+
+      '<p class="note" style="margin:8px 0 0;">WhatsApp: abre a conversa com a mensagem pronta; anexe o PDF pelo clipe (o app salva o arquivo no aparelho para facilitar). '+
+      'Compartilhar: escolha o WhatsApp e o contato, o PDF já vai junto com a mensagem. E-mail: abre o e-mail com destinatário e texto prontos; anexe o PDF.</p>';
+    var env = (atestadoAtual.envios||[]);
+    if(env.length){
+      var rotVia = {whatsapp:'WhatsApp', compartilhar:'compartilhado', email:'e-mail'};
+      h += '<div class="at-hist"><b>Envios:</b><br>'+env.slice().reverse().map(function(e){
+        return atDataHora(e.em)+' · '+(e.para==='rt'?'Resp. técnico':'Resp. pelo evento')+(e.nome?' ('+pdfEsc(e.nome)+')':'')+' · '+(rotVia[e.via]||e.via);
+      }).join('<br>')+'</div>';
+    }
+    h += '</div>';
+  }
+  box.innerHTML = h;
+
+  var inp = document.getElementById('atArquivo');
+  document.getElementById('atTrocar').addEventListener('click', function(){ inp.click(); });
+  inp.addEventListener('change', function(){
+    var f = inp.files[0]; inp.value = '';
+    if(!f) return;
+    if(!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)){ alert('Escolha um arquivo PDF.'); return; }
+    var antigo = atestadoAtual && atestadoAtual.id;
+    var id = 'at_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+    idbGravar(id, f).then(function(){
+      atestadoAtual = {id:id, nome:f.name, tamanho:f.size, anexadoEm:new Date().toISOString(), driveId:'', envios:[]};
+      atGravarNoEvento(); renderAtestado();
+      if(antigo) idbApagar(antigo);
+    }).catch(function(){ alert('Não consegui guardar o arquivo neste aparelho.'); });
+  });
+  if(!atestadoAtual) return;
+  idbPegar(atestadoAtual.id).then(function(b){
+    var el = document.getElementById('atLocal');
+    if(el && !b) el.textContent = atestadoAtual.driveId ? 'O arquivo está no Drive: toque em ☁️ Sincronizar para trazer para este aparelho.' : 'O arquivo não está neste aparelho.';
+  });
+  document.getElementById('atVer').addEventListener('click', function(){
+    atComArquivo(function(b){ var u = URL.createObjectURL(b); window.open(u, '_blank'); setTimeout(function(){ URL.revokeObjectURL(u); }, 60000); });
+  });
+  document.getElementById('atRemover').addEventListener('click', function(){
+    if(!confirm('Remover o atestado deste evento?')) return;
+    var id = atestadoAtual.id; atestadoAtual = null; atGravarNoEvento(); renderAtestado(); idbApagar(id);
+  });
+  box.querySelectorAll('input[name=atDest]').forEach(function(r){
+    r.addEventListener('change', function(){ atDestino = r.value; renderAtestado(); });
+  });
+  var dd = atDestinatarios(collectState())[atDestino];
+  document.getElementById('atWhats').addEventListener('click', function(){
+    var fone = atFone(dd.tel); if(!fone) return;
+    var msg = atMensagem(collectState(), dd);
+    atComArquivo(function(b){ baixarBlob(b, atestadoAtual.nome); });
+    window.open('https://wa.me/' + fone + '?text=' + encodeURIComponent(msg), '_blank');
+    atRegistrarEnvio(dd, 'whatsapp');
+  });
+  document.getElementById('atShare').addEventListener('click', function(){
+    atComArquivo(function(b){
+      var msg = atMensagem(collectState(), dd), file = null;
+      try{ file = new File([b], atestadoAtual.nome, {type:'application/pdf'}); }catch(e){}
+      if(file && podeCompartilhar(file)){
+        navigator.share({files:[file], text:msg, title:atestadoAtual.nome}).then(function(){ atRegistrarEnvio(dd, 'compartilhar'); }).catch(function(){});
+      } else {
+        baixarBlob(b, atestadoAtual.nome);
+        alert('Este navegador não abre o menu de compartilhar. O PDF foi baixado; use o WhatsApp ou o e-mail para enviar.');
+      }
+    });
+  });
+  document.getElementById('atEmail').addEventListener('click', function(){
+    if(!dd.email) return;
+    var s2 = collectState();
+    atComArquivo(function(b){ baixarBlob(b, atestadoAtual.nome); });
+    location.href = 'mailto:' + encodeURIComponent(dd.email) + '?subject=' + encodeURIComponent('Atestado do evento ' + (s2.evento.nome||'')) +
+      '&body=' + encodeURIComponent(atMensagem(s2, dd) + '\n\n(O atestado segue em anexo.)');
+    atRegistrarEnvio(dd, 'email');
+  });
+}
+function atComArquivo(fn){
+  if(!atestadoAtual) return;
+  idbPegar(atestadoAtual.id).then(function(b){
+    if(b) fn(b);
+    else alert(atestadoAtual.driveId ? 'O PDF ainda não está neste aparelho. Toque em ☁️ Sincronizar para trazê-lo do Drive.' : 'O PDF não está neste aparelho. Anexe de novo.');
+  });
+}
+
+/* PDFs dos atestados na sincronização: sobe o que só existe aqui, baixa o que só existe no Drive */
+function syncAtestados(tok, pasta, eventos){
+  var agora = new Date().toISOString(), passos = [], subiu = 0, desceu = 0;
+  Object.keys(eventos).forEach(function(k){
+    var a = eventos[k].atestado; if(!a || !a.id) return;
+    passos.push(function(){
+      return idbPegar(a.id).then(function(b){
+        if(b && !a.driveId){
+          return gdriveJson('https://www.googleapis.com/drive/v3/files?fields=id', tok, {method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name:'Atestado - '+(eventos[k].evento&&eventos[k].evento.nome||k)+' - '+a.nome, parents:[pasta], mimeType:'application/pdf'})})
+          .then(function(x){
+            return gdriveApi('https://www.googleapis.com/upload/drive/v3/files/'+x.id+'?uploadType=media', tok, {method:'PATCH', headers:{'Content-Type':'application/pdf'}, body:b})
+              .then(function(){
+                a.driveId = x.id; subiu++;
+                eventos[k].carimbos = eventos[k].carimbos || {}; eventos[k].carimbos['["atestado"]'] = agora; eventos[k].atualizadoEm = agora;
+              });
+          });
+        }
+        if(!b && a.driveId){
+          return gdriveApi('https://www.googleapis.com/drive/v3/files/'+a.driveId+'?alt=media', tok).then(function(r){ return r.blob(); })
+            .then(function(bl){ desceu++; return idbGravar(a.id, new Blob([bl], {type:'application/pdf'})); });
+        }
+      }).catch(function(){ /* um PDF que falhar não impede o resto */ });
+    });
+  });
+  return passos.reduce(function(p, f){ return p.then(f); }, Promise.resolve()).then(function(){ return {subiu:subiu, desceu:desceu}; });
+}
+
 /* ===================== SINCRONIZAÇÃO PELO GOOGLE DRIVE =====================
    Só pelo botão (nunca sozinha ao abrir, porque no campo costuma faltar internet).
    Mesmo login do Vistoria (conta 10215ssci, escopo drive.file: o app só enxerga o que ele cria).
@@ -1945,8 +2163,12 @@ function sincronizarDrive(){
     return gdriveJson('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media', tok);
   })
   .then(function(rem){
-    var aberto = document.getElementById('selSalvos').value;
     var res = mesclarEventos({eventos:loadAll(), excluidos:loadExcluidos()}, rem||{});
+    syncInfo('Conferindo os atestados em PDF…');
+    return syncAtestados(tok, pasta, res.eventos).then(function(pdfs){ res.pdfs = pdfs; return res; });
+  })
+  .then(function(res){
+    var aberto = document.getElementById('selSalvos').value;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(res.eventos));     // grava direto, sem recarimbar
     localStorage.setItem(EXCLUIDOS_KEY, JSON.stringify(res.excluidos));
     var corpo = JSON.stringify({app:'evento-temporario', versao:1, geradoEm:new Date().toISOString(), eventos:res.eventos, excluidos:res.excluidos});
@@ -1960,7 +2182,8 @@ function sincronizarDrive(){
       if(aberto && res.eventos[aberto]){ document.getElementById('selSalvos').value = aberto; applyState(res.eventos[aberto]); }
       var n = Object.keys(res.eventos).length;
       syncInfo('Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+': '+n+' evento(s)'+
-        (res.recebidos ? ', '+res.recebidos+' atualizado(s) vindo(s) do Drive' : '')+(res.removidos ? ', '+res.removidos+' removido(s)' : '')+'.');
+        (res.recebidos ? ', '+res.recebidos+' atualizado(s) vindo(s) do Drive' : '')+(res.removidos ? ', '+res.removidos+' removido(s)' : '')+
+        (res.pdfs && res.pdfs.subiu ? ', '+res.pdfs.subiu+' atestado(s) enviado(s)' : '')+(res.pdfs && res.pdfs.desceu ? ', '+res.pdfs.desceu+' atestado(s) recebido(s)' : '')+'.');
       try{ localStorage.setItem('evtemp_ultima_sync', new Date().toISOString()); }catch(e){}
     });
   })
