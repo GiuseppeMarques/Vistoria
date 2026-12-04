@@ -920,7 +920,7 @@ function renderChecklist(s){
   var out = document.getElementById('tabChecklist');
   var res = gerarChecklist(s);
   if(res.porte===null){
-    out.innerHTML = '<p class="empty-msg">Preencha ao menos o tipo de local e o público previsto (seção 5) para ver a classificação.</p>';
+    out.removeAttribute('data-html'); out.innerHTML = '<p class="empty-msg">Preencha ao menos o tipo de local e o público previsto (seção 5) para ver a classificação.</p>';
     return;
   }
   var labelPorte = {isento:'Isento de fiscalização', pequeno:'Pequeno porte', medio:'Médio porte', grande:'Grande porte'}[res.porte];
@@ -940,6 +940,10 @@ function renderChecklist(s){
     });
     html += '</div>';
   });
+  /* só redesenha se mudou: senão o toque no quadrado logo após digitar num campo se perde
+     (o "change" do campo redesenhava a lista entre o apertar e o soltar do dedo) */
+  if(out.getAttribute('data-html') === html) return;
+  out.setAttribute('data-html', html);
   out.innerHTML = html;
   out.querySelectorAll('.checklist-item').forEach(function(el){
     el.addEventListener('click', function(){ alternarEntregue(decodeURIComponent(el.getAttribute('data-ck'))); });
@@ -1129,13 +1133,43 @@ function canonJSON(v){
   if(v && typeof v==='object') return '{'+Object.keys(v).sort().map(function(k){ return JSON.stringify(k)+':'+canonJSON(v[k]); }).join(',')+'}';
   return JSON.stringify(v===undefined?null:v);
 }
-function semCarimbo(o){ var c = JSON.parse(JSON.stringify(o||{})); delete c.atualizadoEm; if(!c.entregues) c.entregues = {}; if(!c.anexo) c.anexo = {}; return canonJSON(c); }
+function semCarimbo(o){ var c = JSON.parse(JSON.stringify(o||{})); delete c.atualizadoEm; delete c.carimbos; if(!c.entregues) c.entregues = {}; if(!c.anexo) c.anexo = {}; return canonJSON(c); }
 function loadExcluidos(){ try{ return JSON.parse(localStorage.getItem(EXCLUIDOS_KEY)) || {}; }catch(e){ return {}; } }
+/* Carimbo ITEM A ITEM: cada campo do evento (nome, público, cada resposta, cada documento marcado
+   como entregue, cada marcação do anexo) guarda a hora da última alteração em "carimbos".
+   Na sincronização vence, campo por campo, a alteração mais recente; campos diferentes se somam. */
+function folhas(o, pre, out){
+  out = out || {}; pre = pre || [];
+  Object.keys(o||{}).forEach(function(k){
+    if(!pre.length && (k==='atualizadoEm' || k==='carimbos')) return;
+    var v = o[k], cam = pre.concat([k]);
+    if(v && typeof v==='object' && !Array.isArray(v)) folhas(v, cam, out);
+    else out[JSON.stringify(cam)] = JSON.stringify(v===undefined?null:v);
+  });
+  return out;
+}
+function montarDeFolhas(f){
+  var o = {};
+  Object.keys(f).forEach(function(p){
+    var cam = JSON.parse(p), alvo = o;
+    for(var i=0;i<cam.length-1;i++){ if(!alvo[cam[i]] || typeof alvo[cam[i]]!=='object') alvo[cam[i]] = {}; alvo = alvo[cam[i]]; }
+    alvo[cam[cam.length-1]] = JSON.parse(f[p]);
+  });
+  return o;
+}
+function maxCarimbo(c, padrao){ var m = padrao||''; Object.keys(c||{}).forEach(function(p){ if(c[p] > m) m = c[p]; }); return m; }
+function carimbar(antigo, novo, agora){
+  var fa = antigo ? folhas(antigo) : {}, fb = folhas(novo), car = Object.assign({}, antigo && antigo.carimbos);
+  if(antigo && antigo.atualizadoEm) Object.keys(fa).forEach(function(p){ if(!car[p]) car[p] = antigo.atualizadoEm; });
+  var cams = {}; Object.keys(fa).concat(Object.keys(fb)).forEach(function(p){ cams[p]=1; });
+  Object.keys(cams).forEach(function(p){ if(fa[p] !== fb[p]) car[p] = agora; });
+  novo.carimbos = car;
+  novo.atualizadoEm = maxCarimbo(car, antigo && antigo.atualizadoEm);
+}
 function saveAll(obj){
   var antes = loadAll(), agora = new Date().toISOString(), exc = loadExcluidos();
   Object.keys(obj).forEach(function(k){
-    if(!antes[k] || semCarimbo(antes[k]) !== semCarimbo(obj[k])) obj[k].atualizadoEm = agora;
-    else if(antes[k].atualizadoEm && !obj[k].atualizadoEm) obj[k].atualizadoEm = antes[k].atualizadoEm;
+    carimbar(antes[k], obj[k], agora);
     delete exc[k];
   });
   Object.keys(antes).forEach(function(k){ if(!obj[k]) exc[k] = agora; });
@@ -1582,7 +1616,7 @@ function renderAnexo(s){
   var porte = classificar(s).porte;
   var wrap = document.getElementById('anexoWrap');
   if(!porte || porte==='isento'){
-    wrap.innerHTML = '<p class="empty-msg">'+(porte==='isento' ? 'Evento isento — não se aplica anexo de regularização.' : 'Preencha a classificação do evento para gerar o anexo.')+'</p>';
+    wrap.removeAttribute('data-html'); wrap.innerHTML = '<p class="empty-msg">'+(porte==='isento' ? 'Evento isento — não se aplica anexo de regularização.' : 'Preencha a classificação do evento para gerar o anexo.')+'</p>';
     return;
   }
   var m = ANEXO_MODELOS[porte], c = anexoContexto(s);
@@ -1607,6 +1641,8 @@ function renderAnexo(s){
     '<span class="amostra"></span>'+nPend+' pergunta(s) em amarelo são de dimensionamento ou declaração do Responsável Técnico — ficam em branco para ele preencher.'+
     (nMan ? '<br><button type="button" id="btnAnexoReset">Desfazer as '+nMan+' marcação(ões) feita(s) à mão</button>' : '')+
     '</div>';
+  if(wrap.getAttribute('data-html') === legenda + html) return;
+  wrap.setAttribute('data-html', legenda + html);
   wrap.innerHTML = legenda + html;
   wrap.querySelectorAll('.chk').forEach(function(td){
     td.addEventListener('click', function(){
@@ -1862,14 +1898,30 @@ function gdriveAcharArquivo(tok, pasta){
   return gdriveJson('https://www.googleapis.com/drive/v3/files?q='+q+'&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)', tok)
     .then(function(j){ return (j.files && j.files[0]) || null; });
 }
-/* junta os dois lados: por evento fica o de atualizadoEm mais novo; exclusão vale se for mais nova que a edição */
+/* junta o MESMO evento campo a campo: em cada campo vale a alteração mais recente (carimbo do campo);
+   o que foi mexido só de um lado entra como está. Evento antigo sem carimbos usa a hora geral dele. */
+function mesclarCampos(a, b){
+  var fa = folhas(a), fb = folhas(b), ca = a.carimbos||{}, cb = b.carimbos||{};
+  var cams = {}; [fa, fb, ca, cb].forEach(function(x){ Object.keys(x).forEach(function(p){ cams[p]=1; }); });
+  var f = {}, car = {};
+  Object.keys(cams).forEach(function(p){
+    var ta = ca[p] || (p in fa ? (a.atualizadoEm||'') : ''), tb = cb[p] || (p in fb ? (b.atualizadoEm||'') : '');
+    var usaB = tb > ta, val = usaB ? fb[p] : fa[p];
+    if(val !== undefined) f[p] = val;
+    var t = usaB ? tb : ta; if(t) car[p] = t;
+  });
+  var v = montarDeFolhas(f);
+  v.carimbos = car; v.atualizadoEm = maxCarimbo(car, (a.atualizadoEm > (b.atualizadoEm||'') ? a.atualizadoEm : b.atualizadoEm) || '');
+  return v;
+}
+/* junta os dois lados; exclusão do evento vale se for mais nova que a última alteração dele */
 function mesclarEventos(loc, rem){
   var ev = {}, exc = {}, mudouAqui = 0;
   [loc.excluidos, rem.excluidos].forEach(function(x){ Object.keys(x||{}).forEach(function(k){ if(!exc[k] || x[k] > exc[k]) exc[k] = x[k]; }); });
   var chaves = {}; Object.keys(loc.eventos||{}).concat(Object.keys(rem.eventos||{})).forEach(function(k){ chaves[k]=1; });
   Object.keys(chaves).forEach(function(k){
     var a = (loc.eventos||{})[k], b = (rem.eventos||{})[k];
-    var v = !a ? b : !b ? a : ((b.atualizadoEm||'') > (a.atualizadoEm||'') ? b : a);
+    var v = !a ? b : !b ? a : mesclarCampos(a, b);
     var t = v.atualizadoEm || '';
     if(exc[k] && exc[k] >= t) return;   // excluído depois da última edição
     delete exc[k];
