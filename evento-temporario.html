@@ -83,6 +83,55 @@ legend{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:7
 .checklist-item .box-ico{flex:none;width:15px;height:15px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px;}
 .checklist-item .txt b{display:block;}
 .checklist-item .txt .ref{color:var(--gray);font-size:11px;}
+/* marcação de documento entregue (fica gravada no evento) */
+.checklist-item .box-ico{cursor:pointer;position:relative;width:20px;height:20px;margin-top:0;background:#fff;}
+.checklist-item.ok .box-ico{background:var(--green);border-color:var(--green);}
+.checklist-item.ok .box-ico:after{content:'';position:absolute;left:6px;top:1px;width:5px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+.checklist-item.ok .txt b{color:var(--green);}
+.checklist-item .entregue{display:block;font-size:11px;color:var(--green);font-weight:700;}
+.checklist-item .txt{cursor:pointer;}
+.ck-resumo{font-size:12.5px;margin:-4px 0 14px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:6px;}
+.ck-resumo b{color:var(--green);}
+.pdfbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.pdfbar .copybtn{margin-top:0;}
+.copybtn.azul{background:#2b5fa3;}
+.copybtn.cinza{background:#555;}
+.pdf-tudo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 20px;background:#fff3f1;border-bottom:1px solid var(--line);font-size:12px;}
+.pdf-tudo b{margin-right:4px;}
+.pdf-tudo .copybtn{margin:0;padding:7px 12px;}
+#pdfMsg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:120;align-items:center;justify-content:center;}
+#pdfMsg .cx{background:#fff;border-radius:10px;padding:18px 20px;width:min(420px,92vw);display:flex;flex-direction:column;gap:10px;font-size:13.5px;}
+#pdfMsg .cx .linha{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+#pdfMsg .cx .copybtn{margin:0;}
+/* documento montado para o PDF (fica fora da tela, só serve de molde) */
+.pdfdoc{width:100%;box-sizing:border-box;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.45;}
+.pdfdoc .pcab{border-bottom:2px solid #B71C1C;padding-bottom:6px;margin-bottom:12px;}
+.pdfdoc .pcab .t1{font-size:15px;font-weight:700;color:#B71C1C;}
+.pdfdoc .pcab .t2{font-size:11px;color:#444;}
+.pdfdoc h3.psec{font-size:13.5px;margin:0 0 8px;color:#8a1414;text-transform:uppercase;letter-spacing:.3px;}
+.pdfdoc .pporte{display:inline-block;padding:3px 10px;border-radius:12px;color:#fff;font-weight:700;font-size:11px;margin-bottom:8px;}
+.pdfdoc .pgrupo{font-weight:700;font-size:12px;margin:10px 0 4px;border-bottom:1px solid #ccc;padding-bottom:2px;}
+.pdfdoc .pitem{display:flex;gap:8px;padding:3px 0;}
+.pdfdoc .pbox{flex:none;width:14px;height:14px;border:1.5px solid #222;border-radius:2px;position:relative;margin-top:1px;}
+.pdfdoc .pitem.ok .pbox{background:#1a7a3c;border-color:#1a7a3c;}
+.pdfdoc .pitem.ok .pbox:after{content:'';position:absolute;left:4px;top:0px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+.pdfdoc .pitem .pst{font-size:10.5px;font-weight:700;}
+.pdfdoc .pitem.ok .pst{color:#1a7a3c;}
+.pdfdoc .pitem.pend .pst{color:#a5670a;}
+.pdfdoc .pref{color:#555;font-size:10.5px;}
+.pdfdoc .ptexto{white-space:pre-wrap;font-size:11.5px;line-height:1.5;}
+.pdfdoc .anexo-doc{border:none;padding:0;}
+.pdfdoc .anexo-doc td.qcell.pend{background:none;}
+.pdfdoc .anexo-doc td.chk.man{color:#000;font-weight:400;}
+@media (max-width:980px){
+  .outcol{position:static;height:auto;border-left:none;border-top:3px solid var(--red);}
+  .tabs{top:0;}
+  .formcol{padding:16px 14px 30px;}
+  .row{flex-wrap:wrap;}
+  .row > div{min-width:140px;}
+  header{padding:10px 12px;position:static;}
+  .toolbar button{padding:7px 9px;}
+}
 .empty-msg{color:var(--gray);font-size:13px;padding:20px 0;}
 #txtPadrao{white-space:pre-wrap;font-size:13px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;}
 .copybtn{margin-top:10px;background:var(--red);color:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;}
@@ -174,6 +223,12 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
     </div>
   </div>
 </div>
+
+<div id="pdfMsg"><div class="cx">
+  <b id="pdfMsgTit">Gerando o PDF…</b>
+  <span id="pdfMsgTxt" class="note"></span>
+  <div class="linha" id="pdfMsgBtns"></div>
+</div></div>
 
 <div class="savedbar">
   <span>Eventos salvos:</span>
@@ -468,6 +523,11 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
 
   <div class="outcol">
     <div class="outhead"><h2>Classificação &amp; Saídas</h2></div>
+    <div class="pdf-tudo">
+      <b>Tudo em um PDF</b><span class="note">(checklist + texto + anexo)</span>
+      <button class="copybtn" data-pdf="checklist,texto,anexo" data-acao="compartilhar">Compartilhar PDF</button>
+      <button class="copybtn azul" data-pdf="checklist,texto,anexo" data-acao="baixar">Salvar PDF</button>
+    </div>
     <div class="tabs">
       <button class="active" data-tab="checklist">Checklist</button>
       <button data-tab="texto">Texto padrão</button>
@@ -475,15 +535,25 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
     </div>
     <div class="outbody">
       <div id="tabChecklist"></div>
+      <div id="ckPdfBar" class="pdfbar">
+        <button class="copybtn cinza" data-pdf="checklist" data-acao="compartilhar" title="Lista para o solicitante: o que já foi entregue e o que falta">Compartilhar PDF</button>
+        <button class="copybtn azul" data-pdf="checklist" data-acao="baixar">Salvar PDF</button>
+      </div>
       <div id="tabTexto" style="display:none;">
         <div id="txtPadrao"></div>
-        <button class="copybtn" id="btnCopiar">Copiar texto</button>
+        <div class="pdfbar">
+          <button class="copybtn" id="btnCopiar">Copiar texto</button>
+          <button class="copybtn cinza" data-pdf="texto" data-acao="compartilhar">Compartilhar PDF</button>
+          <button class="copybtn azul" data-pdf="texto" data-acao="baixar">Salvar PDF</button>
+        </div>
       </div>
       <div id="tabAnexo" style="display:none;">
         <div id="anexoWrap"></div>
-        <div style="margin-top:12px;display:flex;gap:8px;">
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
           <button class="copybtn" id="btnImprimirAnexo">Imprimir anexo</button>
           <button class="copybtn" id="btnBaixarDocx" style="background:#2b5fa3;" title="Arquivo .doc: abre no Word e no LibreOffice; para enviar, salve como .docx ou PDF">Baixar para Word (.doc)</button>
+          <button class="copybtn cinza" data-pdf="anexo" data-acao="compartilhar">Compartilhar PDF</button>
+          <button class="copybtn azul" data-pdf="anexo" data-acao="baixar">Salvar PDF</button>
         </div>
       </div>
     </div>
@@ -533,7 +603,8 @@ function collectState(){
       pirConjuntos: val('pir_conjuntos'), pirTubos: val('pir_tubos'), pirCalibre: val('pir_calibre'), pirPublico: radioVal('pir_publico')
     },
     obsGerais: val('obs_gerais'),
-    anexo: JSON.parse(JSON.stringify(anexoAnswers))
+    anexo: JSON.parse(JSON.stringify(anexoAnswers)),
+    entregues: JSON.parse(JSON.stringify(entregues))
   };
 }
 
@@ -564,6 +635,7 @@ function applyState(s){
   setVal('pir_conjuntos', s.ex.pirConjuntos); setVal('pir_tubos', s.ex.pirTubos); setVal('pir_calibre', s.ex.pirCalibre); setRadio('pir_publico', s.ex.pirPublico);
   setVal('obs_gerais', s.obsGerais);
   anexoAnswers = (s.anexo && typeof s.anexo==='object') ? JSON.parse(JSON.stringify(s.anexo)) : {};
+  entregues = (s.entregues && typeof s.entregues==='object') ? JSON.parse(JSON.stringify(s.entregues)) : {};
   toggleDetails(); recalc();
 }
 
@@ -851,17 +923,25 @@ function renderChecklist(s){
   }
   var labelPorte = {isento:'Isento de fiscalização', pequeno:'Pequeno porte', medio:'Médio porte', grande:'Grande porte'}[res.porte];
   var html = '<span class="porte-badge porte-'+res.porte+'">'+labelPorte+'</span>';
+  var tot = 0, ok = 0;
+  res.groups.forEach(function(g){ g.items.forEach(function(it){ tot++; if(entregues[ckChave(it)]) ok++; }); });
+  if(tot) html += '<div class="ck-resumo"><b>'+ok+' de '+tot+'</b> documento(s) entregue(s) e conferido(s). Toque no quadrado para marcar o que o solicitante já entregou.</div>';
   if(res.groups.length===0){
     html += '<p class="empty-msg">Nenhum documento adicional identificado ainda.</p>';
   }
   res.groups.forEach(function(g){
     html += '<div class="checklist-group"><h3>'+g.title+'</h3>';
     g.items.forEach(function(it){
-      html += '<div class="checklist-item"><div class="box-ico"></div><div class="txt"><b>'+it.item+'</b><span class="ref">'+it.ref+'</span></div></div>';
+      var k = ckChave(it), dt = entregues[k];
+      html += '<div class="checklist-item'+(dt?' ok':'')+'" data-ck="'+encodeURIComponent(k)+'"><div class="box-ico"></div><div class="txt"><b>'+it.item+'</b><span class="ref">'+it.ref+'</span>'+
+        (dt ? '<span class="entregue">Entregue e conferido em '+dt.split('-').reverse().join('/')+'</span>' : '')+'</div></div>';
     });
     html += '</div>';
   });
   out.innerHTML = html;
+  out.querySelectorAll('.checklist-item').forEach(function(el){
+    el.addEventListener('click', function(){ alternarEntregue(decodeURIComponent(el.getAttribute('data-ck'))); });
+  });
 }
 
 /* ===================== texto padrão ===================== */
@@ -1020,6 +1100,7 @@ document.querySelectorAll('.tabs button').forEach(function(btn){
     btn.classList.add('active');
     var tab = btn.getAttribute('data-tab');
     document.getElementById('tabChecklist').style.display = tab==='checklist' ? 'block':'none';
+    document.getElementById('ckPdfBar').style.display = tab==='checklist' ? 'flex':'none';
     document.getElementById('tabTexto').style.display = tab==='texto' ? 'block':'none';
     document.getElementById('tabAnexo').style.display = tab==='anexo' ? 'block':'none';
   });
@@ -1043,11 +1124,19 @@ function saveAll(obj){ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
 function refreshSavedList(){
   var all = loadAll();
   var sel = document.getElementById('selSalvos');
-  sel.innerHTML = '<option value="">— selecionar —</option>';
+  sel.innerHTML = '<option value="">— selecionar ('+Object.keys(all).length+' salvo(s)) —</option>';
   Object.keys(all).sort().forEach(function(k){
     var opt = document.createElement('option');
     opt.value = k;
-    opt.textContent = all[k].evento && all[k].evento.nome ? all[k].evento.nome : k;
+    var ev = all[k].evento || {};
+    var rot = ev.nome || k;
+    if(ev.dataIni) rot += ' · ' + ev.dataIni.split('-').reverse().join('/');
+    try{
+      var r = gerarChecklist(all[k]), tot = 0, ok = 0, en = all[k].entregues || {};
+      if(r.porte){ r.groups.forEach(function(g){ g.items.forEach(function(it){ tot++; if(en[ckChave(it)]) ok++; }); }); }
+      if(tot) rot += ' · ' + ok + '/' + tot + ' entregues';
+    }catch(e){}
+    opt.textContent = rot;
     sel.appendChild(opt);
   });
 }
@@ -1071,6 +1160,11 @@ document.getElementById('btnAbrir').addEventListener('click', function(){
   applyState(all[key]);
 });
 
+document.getElementById('selSalvos').addEventListener('change', function(){
+  var key = this.value; if(!key) return;
+  var all = loadAll(); if(all[key]) applyState(all[key]);
+});
+
 document.getElementById('btnExcluir').addEventListener('click', function(){
   var key = document.getElementById('selSalvos').value;
   if(!key) return;
@@ -1086,7 +1180,8 @@ document.getElementById('btnNovo').addEventListener('click', function(){
   document.querySelectorAll('#formcol input[type=text], #formcol input[type=number], #formcol input[type=date], #formcol input[type=time], #formcol input[type=email], #formcol textarea').forEach(function(el){el.value='';});
   document.querySelectorAll('#formcol input[type=radio], #formcol input[type=checkbox]').forEach(function(el){el.checked=false;});
   document.getElementById('ev_tipo').value='';
-  anexoAnswers = {};
+  anexoAnswers = {}; entregues = {};
+  document.getElementById('selSalvos').value = '';
   toggleDetails(); recalc();
 });
 
@@ -1532,6 +1627,163 @@ document.getElementById('btnBaixarDocx').addEventListener('click', function(){
   var nome = (s.evento.nome||'evento').replace(/[^a-z0-9]+/gi,'_');
   a.download = 'Anexo_' + cls.porte + '_' + nome + '.doc';
   a.click();
+});
+
+/* ===================== DOCUMENTOS ENTREGUES (marcação no checklist) =====================
+   Cada item do checklist pode ser marcado como entregue e conferido. A marcação vai junto
+   com o evento (campo "entregues") e, se o evento já está salvo, é gravada na hora. */
+var entregues = {}; // chave do item -> 'AAAA-MM-DD' (data em que foi marcado)
+function ckChave(it){ return String(it.item||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim(); }
+function hojeISO(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+function alternarEntregue(k){
+  if(entregues[k]) delete entregues[k]; else entregues[k] = hojeISO();
+  var key = document.getElementById('selSalvos').value;
+  if(key){
+    var all = loadAll();
+    if(all[key]){ all[key].entregues = JSON.parse(JSON.stringify(entregues)); saveAll(all); refreshSavedList(); document.getElementById('selSalvos').value = key; }
+  }
+  renderChecklist(collectState());
+}
+
+/* ===================== PDF (salvar ou compartilhar) =====================
+   Monta um documento com as partes pedidas (checklist, texto padrão, anexo) e gera o PDF com a
+   biblioteca html2pdf, carregada só na hora (precisa de internet na primeira vez). Compartilhar usa
+   o menu do celular/computador (WhatsApp, e-mail, Drive); onde não houver, o PDF é baixado. */
+var PDF_LIBS = ['https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js',
+                'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'];
+var pdfLibPromise = null;
+function carregarPdfLib(){
+  if(window.html2pdf) return Promise.resolve();
+  if(pdfLibPromise) return pdfLibPromise;
+  pdfLibPromise = new Promise(function(ok, falha){
+    var i = 0;
+    (function tenta(){
+      if(i >= PDF_LIBS.length){ pdfLibPromise = null; falha(new Error('sem internet')); return; }
+      var sc = document.createElement('script'); sc.src = PDF_LIBS[i++];
+      sc.onload = function(){ window.html2pdf ? ok() : tenta(); };
+      sc.onerror = function(){ sc.remove(); tenta(); };
+      document.head.appendChild(sc);
+    })();
+  });
+  return pdfLibPromise;
+}
+function pdfEsc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function pdfMsg(tit, txt, botoes){
+  var m = document.getElementById('pdfMsg');
+  document.getElementById('pdfMsgTit').textContent = tit;
+  document.getElementById('pdfMsgTxt').textContent = txt || '';
+  var b = document.getElementById('pdfMsgBtns'); b.innerHTML = '';
+  (botoes||[]).forEach(function(x){
+    var el = document.createElement('button'); el.className = 'copybtn' + (x.cls ? ' '+x.cls : ''); el.textContent = x.rot;
+    el.addEventListener('click', function(){ if(x.fechar !== false) m.style.display='none'; x.fn && x.fn(); });
+    b.appendChild(el);
+  });
+  m.style.display = 'flex';
+}
+function pdfFechar(){ document.getElementById('pdfMsg').style.display='none'; }
+
+function pdfCabecalho(s, titulo){
+  var ev = s.evento || {}, lc = s.local || {};
+  var datas = ev.dataIni ? txtData(ev.dataIni) + (ev.dataFim && ev.dataFim!==ev.dataIni ? ' a ' + txtData(ev.dataFim) : '') : '';
+  var ender = [lc.end, lc.num, lc.bairro, lc.cidade].filter(function(x){ return x && String(x).trim(); }).join(', ');
+  return '<div class="pcab"><div class="t1">'+pdfEsc(titulo)+'</div><div class="t2">'+
+    '<b>Evento:</b> '+pdfEsc(ev.nome || '(sem nome)')+(datas ? ' &nbsp;·&nbsp; <b>Data:</b> '+datas : '')+
+    (ender ? '<br><b>Local:</b> '+pdfEsc(ender) : '')+
+    (s.resp && s.resp.nome ? '<br><b>Responsável:</b> '+pdfEsc(s.resp.nome) : '')+
+    '<br>Corpo de Bombeiros Militar de Santa Catarina · gerado em '+new Date().toLocaleDateString('pt-BR')+'</div></div>';
+}
+function pdfParteChecklist(s){
+  var res = gerarChecklist(s);
+  if(res.porte===null) return null;
+  var rot = {isento:'Isento de fiscalização', pequeno:'Pequeno porte', medio:'Médio porte', grande:'Grande porte'}[res.porte];
+  var cor = {isento:'#5a5a5a', pequeno:'#1a7a3c', medio:'#a5670a', grande:'#B71C1C'}[res.porte];
+  var tot=0, ok=0, h='';
+  res.groups.forEach(function(g){
+    h += '<div class="pgrupo">'+g.title+'</div>';
+    g.items.forEach(function(it){
+      var dt = entregues[ckChave(it)]; tot++; if(dt) ok++;
+      h += '<div class="pitem '+(dt?'ok':'pend')+'"><div class="pbox"></div><div><b>'+it.item+'</b> <span class="pst">'+
+        (dt ? '· ENTREGUE ('+dt.split('-').reverse().join('/')+')' : '· PENDENTE')+'</span><br><span class="pref">'+it.ref+'</span></div></div>';
+    });
+  });
+  var cab = '<h3 class="psec">Checklist de documentos</h3><span class="pporte" style="background:'+cor+'">'+rot+'</span>';
+  if(tot) cab += '<div style="margin-bottom:6px;"><b>'+ok+' de '+tot+'</b> documento(s) já entregue(s). '+
+    (tot-ok ? 'Faltam <b>'+(tot-ok)+'</b>, marcados como PENDENTE.' : 'Nenhuma pendência de documento.')+'</div>';
+  else h = '<p>Nenhum documento adicional identificado.</p>';
+  return cab + h;
+}
+function pdfParteTexto(){
+  var t = document.getElementById('txtPadrao').textContent.trim();
+  return t ? '<h3 class="psec">Texto padrão</h3><div class="ptexto">'+pdfEsc(t)+'</div>' : null;
+}
+function pdfParteAnexo(){
+  var a = document.getElementById('anexoPrintArea');
+  if(!a) return null;
+  var c = a.cloneNode(true); c.removeAttribute('id');
+  c.querySelectorAll('.pend').forEach(function(x){ x.classList.remove('pend'); });
+  c.querySelectorAll('.man').forEach(function(x){ x.classList.remove('man'); });
+  return c.outerHTML;
+}
+
+function gerarPdf(partes, acao){
+  var s = collectState();
+  var nomes = {checklist:'Checklist', texto:'Texto', anexo:'Anexo'};
+  var blocos = [], faltou = [];
+  partes.forEach(function(p){
+    var h = p==='checklist' ? pdfParteChecklist(s) : p==='texto' ? pdfParteTexto() : pdfParteAnexo();
+    if(h) blocos.push(h); else faltou.push(nomes[p]);
+  });
+  if(!blocos.length){ alert('Nada para gerar ainda. Preencha a classificação do evento (seção 5).'); return; }
+  var titulo = partes.length>1 ? 'Evento temporário · documentos' : (partes[0]==='checklist' ? 'Evento temporário · checklist de documentos' : partes[0]==='texto' ? 'Evento temporário · texto padrão' : 'Evento temporário · anexo IN 24');
+  var doc = document.createElement('div'); doc.className = 'pdfdoc';
+  doc.innerHTML = pdfCabecalho(s, titulo) + blocos.join('<div class="html2pdf__page-break"></div>');
+  var base = (s.evento.nome || 'evento').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,'') || 'evento';
+  var arq = 'Evento_' + base + '_' + (partes.length>1 ? 'completo' : nomes[partes[0]]) + '.pdf';
+  pdfMsg('Gerando o PDF…', faltou.length ? 'Sem conteúdo ainda, fica de fora: ' + faltou.join(', ') + '.' : 'Aguarde alguns segundos.');
+  carregarPdfLib().then(function(){
+    var opt = { margin:[10,10,12,10], filename:arq, image:{type:'jpeg', quality:0.85},
+      html2canvas:{scale:2, useCORS:true, backgroundColor:'#ffffff', scrollX:0, scrollY:0},
+      jsPDF:{unit:'mm', format:'a4', orientation:'portrait'},
+      pagebreak:{mode:['css','legacy'], avoid:['tr','.pitem','.pgrupo','.sign']} };
+    return html2pdf().set(opt).from(doc).outputPdf('blob');
+  }).then(function(blob){
+    entregarPdf(blob, arq, acao);
+  }).catch(function(err){
+    pdfMsg('Não consegui gerar o PDF', 'A primeira geração precisa de internet para carregar o gerador de PDF. Sem internet, use Imprimir e escolha "Salvar como PDF".',
+      [{rot:'Fechar', cls:'cinza'}]);
+    if(window.console) console.error(err);
+  });
+}
+function baixarBlob(blob, arq){
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = arq;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function podeCompartilhar(file){
+  try{ return !!(navigator.canShare && navigator.share && navigator.canShare({files:[file]})); }catch(e){ return false; }
+}
+function compartilharArquivo(file, arq){
+  return navigator.share({files:[file], title:arq.replace(/\.pdf$/,'').replace(/_/g,' ')});
+}
+function entregarPdf(blob, arq, acao){
+  var file = null;
+  try{ file = new File([blob], arq, {type:'application/pdf'}); }catch(e){}
+  if(acao==='baixar' || !file || !podeCompartilhar(file)){
+    baixarBlob(blob, arq);
+    if(acao==='compartilhar') pdfMsg('PDF salvo', 'Este navegador não abre o menu de compartilhar. O arquivo foi baixado ('+arq+'); anexe ele no WhatsApp ou no e-mail.', [{rot:'OK'}]);
+    else pdfFechar();
+    return;
+  }
+  compartilharArquivo(file, arq).then(pdfFechar).catch(function(err){
+    if(err && err.name==='AbortError'){ pdfFechar(); return; }
+    /* o navegador pede um toque novo do usuário quando a geração demora: oferece o botão */
+    pdfMsg('PDF pronto', arq, [
+      {rot:'Compartilhar', fn:function(){ compartilharArquivo(file, arq).catch(function(){}); }},
+      {rot:'Salvar', cls:'azul', fn:function(){ baixarBlob(blob, arq); }},
+      {rot:'Fechar', cls:'cinza'}]);
+  });
+}
+document.querySelectorAll('[data-pdf]').forEach(function(b){
+  b.addEventListener('click', function(){ gerarPdf(b.getAttribute('data-pdf').split(','), b.getAttribute('data-acao')); });
 });
 
 /* ===================== IMPORTAR RESPOSTAS DO FORMULÁRIO GOOGLE (CSV) ===================== */
