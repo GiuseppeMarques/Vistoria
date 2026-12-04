@@ -209,6 +209,7 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
     <input type="file" id="fileImportForm" accept=".csv,text/csv" style="display:none">
     <button id="btnColarWA" title="Colar a mensagem que chegou pelo WhatsApp, enviada pela Triagem do GBM">Colar do WhatsApp</button>
     <button id="btnImprimir">Imprimir</button>
+    <button id="btnSync" title="Envia e recebe os eventos pelo Google Drive (conta do SSCI), para o celular e o computador ficarem iguais">☁️ Sincronizar</button>
   </div>
 </header>
 
@@ -235,6 +236,7 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
   <select id="selSalvos"><option value="">— selecionar —</option></select>
   <button id="btnAbrir" style="padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;">Abrir</button>
   <button id="btnExcluir" style="padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:12px;">Excluir</button>
+  <span id="syncInfo" class="note"></span>
 </div>
 
 <div class="layout">
@@ -1119,7 +1121,27 @@ var STORAGE_KEY = 'evtemp_eventos_v1';
 function loadAll(){
   try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ return {}; }
 }
-function saveAll(obj){ localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); }
+/* Toda gravação marca a hora em que cada evento mudou (atualizadoEm) e anota os excluídos,
+   para a sincronização pelo Drive saber qual versão é a mais nova entre celular e computador. */
+var EXCLUIDOS_KEY = 'evtemp_excluidos_v1';
+function canonJSON(v){
+  if(Array.isArray(v)) return '['+v.map(canonJSON).join(',')+']';
+  if(v && typeof v==='object') return '{'+Object.keys(v).sort().map(function(k){ return JSON.stringify(k)+':'+canonJSON(v[k]); }).join(',')+'}';
+  return JSON.stringify(v===undefined?null:v);
+}
+function semCarimbo(o){ var c = JSON.parse(JSON.stringify(o||{})); delete c.atualizadoEm; if(!c.entregues) c.entregues = {}; if(!c.anexo) c.anexo = {}; return canonJSON(c); }
+function loadExcluidos(){ try{ return JSON.parse(localStorage.getItem(EXCLUIDOS_KEY)) || {}; }catch(e){ return {}; } }
+function saveAll(obj){
+  var antes = loadAll(), agora = new Date().toISOString(), exc = loadExcluidos();
+  Object.keys(obj).forEach(function(k){
+    if(!antes[k] || semCarimbo(antes[k]) !== semCarimbo(obj[k])) obj[k].atualizadoEm = agora;
+    else if(antes[k].atualizadoEm && !obj[k].atualizadoEm) obj[k].atualizadoEm = antes[k].atualizadoEm;
+    delete exc[k];
+  });
+  Object.keys(antes).forEach(function(k){ if(!obj[k]) exc[k] = agora; });
+  localStorage.setItem(EXCLUIDOS_KEY, JSON.stringify(exc));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+}
 
 function refreshSavedList(){
   var all = loadAll();
@@ -1784,6 +1806,122 @@ function entregarPdf(blob, arq, acao){
 }
 document.querySelectorAll('[data-pdf]').forEach(function(b){
   b.addEventListener('click', function(){ gerarPdf(b.getAttribute('data-pdf').split(','), b.getAttribute('data-acao')); });
+});
+
+/* ===================== SINCRONIZAÇÃO PELO GOOGLE DRIVE =====================
+   Só pelo botão (nunca sozinha ao abrir, porque no campo costuma faltar internet).
+   Mesmo login do Vistoria (conta 10215ssci, escopo drive.file: o app só enxerga o que ele cria).
+   Um arquivo fixo, EVENTOS_TEMPORARIOS.json, na pasta "Vistoria Claude". A cada toque: baixa o
+   arquivo, junta com o que está no aparelho (por evento, fica a versão alterada por último;
+   excluído some dos dois lados), grava aqui e envia de volta. */
+var GDRIVE_CLIENT_ID = '659798983978-pfasthvc84fgeltrke8mm8idfgv8cn1l.apps.googleusercontent.com';
+var GDRIVE_PASTA = 'Vistoria Claude', GDRIVE_ARQ = 'EVENTOS_TEMPORARIOS.json';
+var gdriveTok = {t:'', ate:0};
+function gdriveCarregarGIS(){
+  return new Promise(function(ok, falha){
+    if(window.google && google.accounts && google.accounts.oauth2) return ok();
+    var sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = function(){ ok(); }; sc.onerror = function(){ falha(new Error('sem internet ou o Google não respondeu')); };
+    document.head.appendChild(sc);
+  });
+}
+function gdriveToken(){
+  if(gdriveTok.t && Date.now() < gdriveTok.ate) return Promise.resolve(gdriveTok.t);
+  return gdriveCarregarGIS().then(function(){
+    return new Promise(function(ok, falha){
+      var cli = google.accounts.oauth2.initTokenClient({
+        client_id: GDRIVE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.file', login_hint: '10215ssci@gmail.com',
+        callback: function(r){
+          if(r && r.access_token){ gdriveTok = {t:r.access_token, ate:Date.now()+(Number(r.expires_in||3600)-120)*1000}; ok(gdriveTok.t); }
+          else falha(new Error((r && (r.error_description||r.error)) || 'login não concluído'));
+        },
+        error_callback: function(e){ falha(new Error((e && (e.message||e.type)) || 'login cancelado')); }
+      });
+      cli.requestAccessToken({prompt: ''});
+    });
+  });
+}
+function gdriveApi(url, tok, opt){
+  opt = opt || {}; opt.headers = Object.assign({Authorization:'Bearer '+tok}, opt.headers||{});
+  return fetch(url, opt).then(function(r){
+    if(!r.ok) return r.text().then(function(t){ throw new Error('Drive '+r.status+': '+t.slice(0,120)); });
+    return r;
+  });
+}
+function gdriveJson(url, tok, opt){ return gdriveApi(url, tok, opt).then(function(r){ return r.json(); }); }
+function gdrivePasta(tok){
+  var q = encodeURIComponent("name='"+GDRIVE_PASTA+"' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  return gdriveJson('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)', tok).then(function(j){
+    if(j.files && j.files.length) return j.files[0].id;
+    return gdriveJson('https://www.googleapis.com/drive/v3/files?fields=id', tok, {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({name:GDRIVE_PASTA, mimeType:'application/vnd.google-apps.folder'})}).then(function(x){ return x.id; });
+  });
+}
+function gdriveAcharArquivo(tok, pasta){
+  var q = encodeURIComponent("'"+pasta+"' in parents and name='"+GDRIVE_ARQ+"' and trashed=false");
+  return gdriveJson('https://www.googleapis.com/drive/v3/files?q='+q+'&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime)', tok)
+    .then(function(j){ return (j.files && j.files[0]) || null; });
+}
+/* junta os dois lados: por evento fica o de atualizadoEm mais novo; exclusão vale se for mais nova que a edição */
+function mesclarEventos(loc, rem){
+  var ev = {}, exc = {}, mudouAqui = 0;
+  [loc.excluidos, rem.excluidos].forEach(function(x){ Object.keys(x||{}).forEach(function(k){ if(!exc[k] || x[k] > exc[k]) exc[k] = x[k]; }); });
+  var chaves = {}; Object.keys(loc.eventos||{}).concat(Object.keys(rem.eventos||{})).forEach(function(k){ chaves[k]=1; });
+  Object.keys(chaves).forEach(function(k){
+    var a = (loc.eventos||{})[k], b = (rem.eventos||{})[k];
+    var v = !a ? b : !b ? a : ((b.atualizadoEm||'') > (a.atualizadoEm||'') ? b : a);
+    var t = v.atualizadoEm || '';
+    if(exc[k] && exc[k] >= t) return;   // excluído depois da última edição
+    delete exc[k];
+    ev[k] = v;
+    if(!a || semCarimbo(a) !== semCarimbo(v)) mudouAqui++;
+  });
+  var removidosAqui = Object.keys(loc.eventos||{}).filter(function(k){ return !ev[k]; }).length;
+  return {eventos:ev, excluidos:exc, recebidos:mudouAqui, removidos:removidosAqui};
+}
+function syncInfo(msg, erro){ var el = document.getElementById('syncInfo'); el.textContent = msg; el.style.color = erro ? '#a5670a' : '#1a7a3c'; }
+function sincronizarDrive(){
+  if(!navigator.onLine){ syncInfo('Sem internet: sincronize quando tiver sinal.', true); return; }
+  var btn = document.getElementById('btnSync'); btn.disabled = true; btn.textContent = '☁️ Sincronizando…';
+  syncInfo('Conectando ao Drive…');
+  var tok, pasta, arq;
+  gdriveToken().then(function(t){ tok = t; return gdrivePasta(tok); })
+  .then(function(p){ pasta = p; return gdriveAcharArquivo(tok, pasta); })
+  .then(function(f){
+    arq = f;
+    if(!f) return {eventos:{}, excluidos:{}};
+    return gdriveJson('https://www.googleapis.com/drive/v3/files/'+f.id+'?alt=media', tok);
+  })
+  .then(function(rem){
+    var aberto = document.getElementById('selSalvos').value;
+    var res = mesclarEventos({eventos:loadAll(), excluidos:loadExcluidos()}, rem||{});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(res.eventos));     // grava direto, sem recarimbar
+    localStorage.setItem(EXCLUIDOS_KEY, JSON.stringify(res.excluidos));
+    var corpo = JSON.stringify({app:'evento-temporario', versao:1, geradoEm:new Date().toISOString(), eventos:res.eventos, excluidos:res.excluidos});
+    var envio = arq
+      ? gdriveApi('https://www.googleapis.com/upload/drive/v3/files/'+arq.id+'?uploadType=media', tok, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:corpo})
+      : gdriveJson('https://www.googleapis.com/drive/v3/files?fields=id', tok, {method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({name:GDRIVE_ARQ, parents:[pasta], mimeType:'application/json'})})
+        .then(function(x){ return gdriveApi('https://www.googleapis.com/upload/drive/v3/files/'+x.id+'?uploadType=media', tok, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:corpo}); });
+    return envio.then(function(){
+      refreshSavedList();
+      if(aberto && res.eventos[aberto]){ document.getElementById('selSalvos').value = aberto; applyState(res.eventos[aberto]); }
+      var n = Object.keys(res.eventos).length;
+      syncInfo('Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+': '+n+' evento(s)'+
+        (res.recebidos ? ', '+res.recebidos+' atualizado(s) vindo(s) do Drive' : '')+(res.removidos ? ', '+res.removidos+' removido(s)' : '')+'.');
+      try{ localStorage.setItem('evtemp_ultima_sync', new Date().toISOString()); }catch(e){}
+    });
+  })
+  .catch(function(e){ syncInfo('Não sincronizou ('+e.message+'). Os dados deste aparelho continuam salvos.', true); })
+  .then(function(){ btn.disabled = false; btn.textContent = '☁️ Sincronizar'; });
+}
+document.getElementById('btnSync').addEventListener('click', function(){
+  var s = collectState(), key = document.getElementById('selSalvos').value, all = loadAll();
+  if(key && all[key] && semCarimbo(all[key]) !== semCarimbo(s) &&
+     confirm('O evento aberto tem alterações que ainda não foram salvas. Salvar antes de sincronizar?')){
+    document.getElementById('btnSalvar').click();
+  }
+  sincronizarDrive();
 });
 
 /* ===================== IMPORTAR RESPOSTAS DO FORMULÁRIO GOOGLE (CSV) ===================== */
