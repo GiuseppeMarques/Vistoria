@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vistoria-quartel-v176';
+const CACHE_NAME = 'vistoria-quartel-v177';
 
 self.addEventListener('install', function(e){
   self.skipWaiting();
@@ -14,6 +14,7 @@ self.addEventListener('activate', function(e){
 
 self.addEventListener('fetch', function(e){
   if(e.request.method !== 'GET') return;
+  if(e.request.url.indexOf('.pmtiles')>-1) return;   // mapa de SC (80 MB) vai direto pro IndexedDB, não pro cache
   e.respondWith(
     caches.open(CACHE_NAME).then(function(cache){
       return cache.match(e.request).then(function(cached){

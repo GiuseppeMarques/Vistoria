@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v126</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v127</div>
   </header>
 
   <main>
@@ -535,6 +535,7 @@
         <div class="sec-title" style="margin-top:0">Mapa de Santa Catarina (arquivo único)</div>
         <div id="scStatus" class="gps-warn" style="background:rgba(28,28,30,.4);border-color:var(--border);color:var(--sub);margin-bottom:8px"></div>
         <input type="file" id="scInput" accept=".pmtiles" style="display:none" onchange="scImportar(this)">
+        <button class="btn primary" style="width:100%;margin-bottom:8px" onclick="scBaixarSite()">⬇️ Baixar mapa de SC pronto (Wi-Fi, ~80 MB)</button>
         <button class="btn primary" style="width:100%;margin-bottom:8px" onclick="document.getElementById('scInput').click()">⬆️ Importar mapa de SC (.pmtiles)</button>
         <button class="btn" id="scRemoverBtn" style="width:100%;margin-bottom:16px;display:none" onclick="scRemover()">🗑️ Remover mapa de SC</button>
 
@@ -5235,6 +5236,23 @@ function renderScStatus(){
     el.innerHTML = '✅ <b>Mapa de SC instalado</b> (funciona sem internet)<br>'+(scAtual.nome||'')+' · '+scTamanhoTxt(scAtual.tamanho||0)+' · zoom até '+(scAtual.maxZoom||'?')+(scAtual.em ? ' · importado em '+new Date(scAtual.em).toLocaleDateString('pt-BR') : '');
     if(bt) bt.style.display = '';
   }
+}
+// ── MAPA DE SC PRONTO NO SITE: mesmo arquivo para Vistoria, Rastro e Rota Rural (repositório Aplicativos) ──
+var SC_URL_SITE='https://giuseppemarques.github.io/Aplicativos/sc.pmtiles';
+function scBaixarSite(){
+  var st=document.getElementById('scStatus');
+  if(!navigator.onLine){alert('Precisa de internet (de preferência Wi-Fi).');return;}
+  if(scAtual&&!confirm('Já existe um mapa de SC instalado. Baixar de novo e substituir?'))return;
+  st.innerHTML='⏳ Conectando...';
+  fetch(SC_URL_SITE,{cache:'no-store'}).then(function(r){
+    if(!r.ok){st.innerHTML='❌ O mapa ainda não está disponível no site ('+r.status+'). Use "Importar mapa de SC".';return;}
+    var tot=+r.headers.get('content-length')||0;
+    if(tot&&!confirm('O mapa de SC tem '+Math.round(tot/1048576)+' MB. Baixar agora? Use Wi-Fi.')){renderScStatus();return;}
+    var rd=r.body.getReader(),partes=[],rec=0;
+    function passo(){return rd.read().then(function(x){if(x.done)return;partes.push(x.value);rec+=x.value.length;
+      st.innerHTML='⏳ Baixando o mapa de SC: <b>'+Math.round(rec/1048576)+' MB'+(tot?' de '+Math.round(tot/1048576)+' MB ('+Math.round(rec/tot*100)+'%)':'')+'</b>. Não feche o app.';return passo();});}
+    return passo().then(function(){var f=new File(partes,'sc.pmtiles',{type:'application/octet-stream'});scImportar({files:[f],value:''});});
+  }).catch(function(){st.innerHTML='❌ A conexão caiu no meio do download. Tente de novo com Wi-Fi.';});
 }
 function scImportar(input){
   var file = input.files && input.files[0]; input.value = '';
