@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v127</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v128</div>
   </header>
 
   <main>
@@ -257,6 +257,7 @@
           <select id="mapFiltroRota" style="box-shadow:0 2px 8px rgba(0,0,0,.4)" onchange="setMapFiltroRota(this.value)">
             <option value="">Todas as edificações</option>
           </select>
+          <div id="mapTrajBanner"></div>
           <div id="mapFiltroGeoBanner"></div>
           <div id="mapFiltroReBanner"></div>
         </div>
@@ -383,9 +384,9 @@
 <details class="mn-sec"><summary>2. Antes de sair: receber dados e mapas</summary><div class="mn-corpo"><ol><li>Toque em Mais.</li><li>Em &quot;Receber do Quartel&quot;: &quot;Importar arquivo do Quartel&quot; (arquivo .vst ou .json) ou &quot;Buscar do Drive (último enviado pelo Quartel)&quot;.</li><li>Mapas: em Mais (ou no ícone ⬇️ do mapa), escolha &quot;Importar mapa de SC (.pmtiles)&quot; ou digite um município ou região, escolha Rua ou Satélite e toque em &quot;Buscar e baixar mapa&quot;. Também é possível importar um pacote .mvd.</li><li>Veja as rotas do dia na aba Vistorias e o dossiê das edificações na aba Dossiês.</li></ol><div class="mn-atencao"><b>Atenção:</b> Baixar mapas e buscar do Drive exigem internet. Faça isso antes de sair, com Wi-Fi.</div></div></details>
 <details class="mn-sec"><summary>3. Mapa e navegação</summary><div class="mn-corpo"><ul><li>Ícone 📍: centraliza o mapa na sua localização (GPS). Toque de novo para seguir você.</li><li>Botão de bússola (modo navegação): gira o mapa para que a frente fique sempre para cima.</li><li>＋ e －: zoom. 🗂️: camadas (o que aparece no mapa). 🛰️: alterna ruas e satélite. ⬇️: mapas offline.</li><li>Campo de busca &quot;Ir&quot;: procure uma edificação pelo RE.</li><li>Filtro de rota: o seletor &quot;Todas as edificações&quot; permite mostrar só as paradas de uma rota.</li><li>Toque numa edificação para abrir o cartão: nome, risco (cor), situação do funcionamento, endereço, última vistoria e as ações Vistoriar, Navegar, Ciência/Notificação, Só atualizar foto/local, Pular e Editar.</li><li>➕ Adicionar edificação encontrada: toque no mapa onde ela está e cadastre no local.</li></ul><p>Navegação sem internet com as suas vias: no cartão da edificação, o botão Navegar usa vias que você marcou no mapa. Para marcar, abra &quot;Marcar cruzamentos&quot;: toque no mapa nos pontos por onde quer passar, na ordem (cruzamento 1, 2, 3...). Toque num número para apagá-lo. Há &quot;Desfazer&quot;, &quot;Limpar&quot;, &quot;Pular ponto&quot; e &quot;Recomeçar&quot;. Concluir marcação salva a via. Tudo funciona sem internet.</p></div></details>
 <details class="mn-sec"><summary>4. Edificações (lista)</summary><div class="mn-corpo"><ul><li>🔍 Buscar: por RE, nome, endereço ou bairro.</li><li>📍 Por cidade/bairro/rua: navega por cidade, bairro e rua; &quot;ver no mapa&quot; mostra o bairro.</li><li>Filtros de risco: Todas, Risco 1+, 2+, 3+, 4+ ou Só risco 5.</li><li>Radar: lista as edificações próximas num raio de 50 m a 1 km, com o mesmo filtro de risco. &quot;Baixar edificações capturadas (.csv)&quot; exporta a lista.</li><li>+ Nova edificação (cadastrar no local): preenche RE, risco, ocupação, endereço, responsável etc. ali mesmo.</li></ul><p>Editar uma edificação: toque nela e depois em &quot;Editar&quot;. Dá para usar a localização atual (&quot;Usar minha localização atual&quot;), tirar ou escolher foto, marcar &quot;Edificação desocupada&quot; ou &quot;Não faz parte do que eu fiscalizo&quot;, cadastrar protocolos (&quot;+ Adicionar protocolo&quot;), preventivos, blocos e pavimentos. Se a edificação já existia com outro cadastro, use &quot;Já existe cadastrada? Mesclar com a antiga&quot;.</p></div></details>
-<details class="mn-sec"><summary>5. Trajetória: marcar edificações e registrar o percurso</summary><div class="mn-corpo"><p>A aba Trajetória grava o seu caminho por GPS e permite marcar edificações encontradas na rua.</p><ol><li>Digite um nome para a trajetória (opcional).</li><li>Toque em &quot;▶ Iniciar&quot;. O app registra o percurso, a distância e o tempo.</li><li>Ao passar por uma edificação, toque em &quot;🏢 Marcar edificação&quot; e escolha a categoria. Depois, no quadro de detalhes, informe nome, observação e foto (opcionais), ou toque em &quot;Pular&quot;.</li><li>Se não for caso de Bombeiro, toque em &quot;🚫 Não é caso de Bombeiro&quot;.</li><li>Pause, continue e finalize a trajetória quando terminar.</li></ol><p>As trajetórias finalizadas ficam no histórico e podem ser vistas no mapa. As edificações marcadas seguem para a triagem do Quartel.</p></div></details>
+<details class="mn-sec"><summary>5. Trajetória: marcar edificações e registrar o percurso</summary><div class="mn-corpo"><p>A aba Trajetória grava o seu caminho por GPS e permite marcar edificações encontradas na rua.</p><ol><li>Digite um nome para a trajetória (opcional).</li><li>Toque em &quot;▶ Iniciar&quot;. O app registra o percurso, a distância e o tempo.</li><li>Ao passar por uma edificação, toque em &quot;🏢 Marcar edificação&quot; e escolha a categoria. Depois, no quadro de detalhes, informe nome, observação e foto (opcionais), ou toque em &quot;Pular&quot;.</li><li>Se não for caso de Bombeiro, toque em &quot;🚫 Não é caso de Bombeiro&quot;.</li><li>Pause, continue e finalize a trajetória quando terminar.</li></ol><p>Trajeto automático com rota: ao escolher uma rota no seletor do mapa, o trajeto começa sozinho e registra por onde você passa. Ao abrir uma vistoria, ele pausa. Ao fechar a vistoria, o mapa mostra o botão &quot;▶ Retomar trajeto&quot;. Na última vistoria da rota, o app pergunta se você está encerrando o dia ali (o trajeto é salvo) ou indo para o quartel (continua gravando até você tocar em &quot;🏁 Cheguei: encerrar&quot; no mapa).</p><p>As trajetórias finalizadas ficam no histórico e podem ser vistas no mapa. As edificações marcadas seguem para a triagem do Quartel.</p></div></details>
 <details class="mn-sec"><summary>6. Vistorias e rotas do dia</summary><div class="mn-corpo"><p>A aba Vistorias traz o que foi planejado no Quartel. Você pode ver por modelo (agrupado por mês, cidade e bairro) ou pela agenda da semana, com filtros por tipo de processo e por rota.</p><ul><li>Cada cartão mostra tipo, motivo, rota, endereço e status. Se houver multa em aberto, aparece o aviso &quot;💰 MULTA EM ABERTO&quot;.</li><li>Toque no cartão para continuar a vistoria em andamento.</li><li>🧭 Navegar até aqui: abre a navegação até a edificação.</li><li>⏭️ Pular (informar motivo): para quando não foi possível. Motivos prontos: Fechado/ninguém atendeu, Responsável ausente, Sem tempo na rota, Acesso difícil (chuva, estrada), Pediu para voltar outro dia, Reagendar com o responsável. O item vai para a rota &quot;Pendentes&quot; do mês.</li><li>Excluir: remove a vistoria do celular.</li></ul></div></details>
-<details class="mn-sec"><summary>7. Executar uma vistoria</summary><div class="mn-corpo"><ol><li>Abra a edificação (pelo cartão do mapa ou pela aba Vistorias) e toque em Vistoriar.</li><li>Escolha o tipo: Habite-se, Funcionamento, Ex-ofício ou Cartório. O checklist carrega para o tipo escolhido.</li><li>Confira a ocupação do local (pode ter mais de uma) e os sistemas preventivos ativos. &quot;Pré-preencher o básico&quot; agiliza, e em cada grupo o botão &quot;Tudo conforme&quot; marca todos os itens do grupo de uma vez.</li><li>Percorra os grupos do checklist por bloco e andar. Em cada item toque em Conforme, Não conf., Não apl. (não se aplica) ou Não aval. (não avaliado). Itens não avaliados contam como aprovados; só entra como pendência o que você marcou como não conforme.</li><li>Nos itens não conformes dá para informar a causa, o local, uma observação e marcar dúvida. Existem motivos rápidos para tocar.</li><li>Verificação quantitativa (amostragem): informe quantos foram aprovados de quantos esperados por sistema. A contagem é somada automaticamente dos andares. Para Habite-se, o app pergunta se a construção é anterior a 2013 e aplica a regra de 50% (anteriores) ou atendimento pleno (2013 em diante).</li><li>Decisão: Deferido, Deferido com Auto de Fiscalização (AF) ou Indeferido. O app sugere a partir do checklist e do quantitativo; a decisão manual é permitida.</li><li>Encerramento (opcional): responsável (nome, telefone, vínculo), foto da edificação, localização GPS e registro no e-SCI.</li><li>Toque em Concluir.</li></ol><ul><li>Registro no e-SCI: Sem registro (controle interno), Pendente de lançar ou Já lançado. O app não presume lançamento: só muda quando você marcar.</li><li>Situação da edificação: Em funcionamento/ocupada, Desocupada ou Atividade desativada (fica registrada e aparece no mapa e no Quartel).</li><li>Se faltou solicitar o Funcionamento de bloco, marque a opção correspondente na vistoria (com observação opcional): ela entra na mensagem ao responsável e vira um passo pendente em &quot;Lançar no e-SCI&quot; no Quartel.</li><li>📋 Dossiê: abre o dossiê da edificação sem sair da vistoria (AFs, multas e protocolos pendentes).</li><li>Ao concluir, o resultado fica pronto para você mandar ao responsável (ver &quot;Avisar o responsável no local&quot;).</li></ul><div class="mn-dica"><b>Dica:</b> Ao sair do celular, a vistoria fica salva. Dá para fechar o app e voltar depois. A vistoria só fica fechada quando você toca em Concluir.</div></div></details>
+<details class="mn-sec"><summary>7. Executar uma vistoria</summary><div class="mn-corpo"><ol><li>Abra a edificação (pelo cartão do mapa ou pela aba Vistorias) e toque em Vistoriar.</li><li>Escolha o tipo: Habite-se, Funcionamento, Ex-ofício ou Cartório. O checklist carrega para o tipo escolhido.</li><li>Confira a ocupação do local (pode ter mais de uma) e os sistemas preventivos ativos. &quot;Pré-preencher o básico&quot; agiliza, e em cada grupo o botão &quot;Tudo conforme&quot; marca todos os itens do grupo de uma vez.</li><li>Percorra os grupos do checklist por bloco e andar. Em cada item toque em Conforme, Não conf., Não apl. (não se aplica) ou Não aval. (não avaliado). Itens não avaliados contam como aprovados; só entra como pendência o que você marcou como não conforme.</li><li>Nos itens não conformes dá para informar a causa, o local, uma observação e marcar dúvida. Existem motivos rápidos para tocar.</li><li>Preventivos quantitativos: ao abrir a vistoria, os blocos e andares já vêm abertos com os sistemas (extintores, iluminação etc.). Em cada um, toque em &quot;▼ Reprovações e observação&quot; para expandir os motivos de reprovação e marcar; eles ficam ocultos até você pedir.</li><li>Verificação quantitativa (amostragem): informe quantos foram aprovados de quantos esperados por sistema. A contagem é somada automaticamente dos andares. Para Habite-se, o app pergunta se a construção é anterior a 2013 e aplica a regra de 50% (anteriores) ou atendimento pleno (2013 em diante).</li><li>Decisão: Deferido, Deferido com Auto de Fiscalização (AF) ou Indeferido. O app sugere a partir do checklist e do quantitativo; a decisão manual é permitida.</li><li>Encerramento (opcional): responsável (nome, telefone, vínculo), foto da edificação, localização GPS e registro no e-SCI.</li><li>Toque em Concluir.</li></ol><ul><li>Registro no e-SCI: Sem registro (controle interno), Pendente de lançar ou Já lançado. O app não presume lançamento: só muda quando você marcar.</li><li>Situação da edificação: Em funcionamento/ocupada, Desocupada ou Atividade desativada (fica registrada e aparece no mapa e no Quartel).</li><li>Se faltou solicitar o Funcionamento de bloco, marque a opção correspondente na vistoria (com observação opcional): ela entra na mensagem ao responsável e vira um passo pendente em &quot;Lançar no e-SCI&quot; no Quartel.</li><li>📋 Dossiê: abre o dossiê da edificação sem sair da vistoria (AFs, multas e protocolos pendentes).</li><li>Ao concluir, o resultado fica pronto para você mandar ao responsável (ver &quot;Avisar o responsável no local&quot;).</li></ul><div class="mn-dica"><b>Dica:</b> Ao sair do celular, a vistoria fica salva. Dá para fechar o app e voltar depois. A vistoria só fica fechada quando você toca em Concluir.</div></div></details>
 <details class="mn-sec"><summary>8. Cartório em campo: ciência, notificação e conferência de AF</summary><div class="mn-corpo"><p>Use quando a ida é para colher ciência de uma AF ou multa, notificar uma edificação ou conferir o cumprimento de uma AF. No cartão da edificação toque em &quot;📜 Ciência / Notificação&quot;, ou abra a parada do tipo Cartório.</p><ul><li>Ciência: escolha qual AF ou qual multa vai tratar, informe quem recebeu (nome completo, CPF com máscara automática e telefone) e conclua.</li><li>Notificação: usada quando a edificação precisa regularizar o funcionamento. Descreva o que foi apurado e o prazo para regularizar (opcional). A notificação é colhida agora e, no Quartel, você gera a vistoria e a F.</li><li>Conferir cumprimento de AF: o app lista as exigências da AF e os preventivos que ela cobra. Marque o que foi cumprido; o que encontrar errado fica registrado na vistoria.</li><li>Multa: registre uma multa nova com número, motivo e prazo.</li><li>&quot;O que foi feito nesta ida?&quot;: escolha &quot;Só o Cartório&quot; ou &quot;Cartório + vistoria completa&quot;, e o tipo da vistoria completa. O relatório sai junto e fica registrado que foi completa.</li><li>Observação da visita (opcional): por exemplo &quot;extintor recarregado, falta placa&quot;.</li></ul><div class="mn-atencao"><b>Atenção:</b> Se aparecer o aviso &quot;O registro ligado a esta parada não veio do Quartel&quot;, escolha outro registro acima ou importe o Cartório de novo do Quartel. Se a AF &quot;ainda não está no Cartório do app&quot;, importe as AFs do e-SCI no Quartel e traga os dados atualizados.</div></div></details>
 <details class="mn-sec"><summary>9. Avisar o responsável no local (WhatsApp)</summary><div class="mn-corpo"><p>Ao concluir, o cartão &quot;Avisar o responsável no local&quot; prepara a mensagem pelo WhatsApp. Há três tipos: ciência (confirma, com data e hora, que a ciência foi efetuada), notificação (informa que a edificação foi notificada e o que foi apurado) e resultado da vistoria (envia resultado, pendências e prazos já calculados, e pede resposta com &quot;ciente&quot;, nome completo, CPF e cargo).</p><ul><li>Destino: o telefone do responsável. Sem telefone, o WhatsApp abre para você escolher o contato.</li><li>Opção &quot;Pedir que o responsável solicite o funcionamento (por bloco) no sistema&quot;.</li><li>&quot;Ver texto&quot; mostra a mensagem antes de enviar; &quot;Enviar mensagem&quot; abre o WhatsApp. Quem envia é você.</li></ul></div></details>
 <details class="mn-sec"><summary>10. Só atualizar foto ou local</summary><div class="mn-corpo"><p>Quando você está de passagem e só quer atualizar a foto da fachada ou a localização GPS de uma edificação, use &quot;📷 Só atualizar foto/local&quot; no cartão. Isso registra uma visita de atualização e não gera vistoria para lançar no e-SCI. Você pode escrever uma observação (por exemplo &quot;aproveitei a viagem&quot;).</p></div></details>
@@ -1315,6 +1316,10 @@ function abrirExecucao(edificacaoId, vistoriaId, modoAtu){
   var db = loadDB();
   var e = db.edificacoes.find(function(x){return x.id===edificacaoId;});
   if(!e) return;
+  pausarTrajPorVistoria(); // vistoriando: o trajeto pausa e volta quando você tocar em Retomar no mapa
+  // preventivos quantitativos já abertos (blocos e andares); as reprovações de cada um ficam ocultas
+  prevMotivosAbertos = {};
+  (e.blocos||[]).forEach(function(b,bi){ blocosExpandidosCampo[bi] = true; (b.pavimentos||[]).forEach(function(pv,pi){ pavimentosExpandidosCampo[bi+'_'+pi] = true; }); });
 
   document.getElementById('execHdrNome').textContent = e.nome;
   document.getElementById('execHdrRe').textContent = e.re || 'Sem RE';
@@ -1381,6 +1386,12 @@ function excluirVistoriaCampo(vistId){
 }
 
 var execConcluiuRotaId = null;
+var execUltimaDaRota = false;
+// depois de salvar a vistoria como concluída: era a última pendente da rota dela?
+function marcarUltimaDaRota(v){
+  var db = loadDB(), r = v.rotaId && (db.rotas||[]).find(function(x){return x.id===v.rotaId;});
+  execUltimaDaRota = !!(r && !(db.vistorias||[]).some(function(x){ return x.rotaId===r.id && !x.concluida && x.id!==v.id; }));
+}
 // ════════════════════════════════════════
 // PULAR PARADA COM MOTIVO  →  rota "Pendentes de <mês>" (acumula todas do mês)
 // ATUALIZAÇÃO SÓ DE FOTO/LOCAL  →  registra a ida (e.visitas), sem vistoria para lançar
@@ -1520,7 +1531,10 @@ function fecharExecucao(){
   execEdificacaoId = null; execVistoriaId = null; execTipo = null; execModoAtu = false;
   renderVistoriasCampo();
   if(map){ renderMapEdificacoes(); }
+  var ultima = execUltimaDaRota; execUltimaDaRota = false;
   if(execConcluiuRotaId){ var rid = execConcluiuRotaId; execConcluiuRotaId = null; irParaProximaDaRota(rid); }
+  if(ultima && traj){ navTo('mapa'); perguntarFimDoDia(); }
+  atualizarBannerTrajMapa();
 }
 function avisoMapaCampo(html){
   var el = document.getElementById('avisoMapaCampo');
@@ -1606,16 +1620,6 @@ function renderCardPrev(label, esperado, chave, qd, anteriorInfo, sid, prevInfo)
       '<button class="btn primary" style="width:40px;padding:7px 0;font-size:14px" onclick="ajustarAprovadoPrev(\''+chave+'\',1)">+1</button>'+
     '</div>';
 
-  var causasPadrao = CAUSAS_REPROVACAO[sid] || [];
-  if(causasPadrao.length){
-    html += '<div style="font-size:11px;color:var(--sub);margin-top:6px">Motivo de reprovação (toque pra somar):</div>'+
-      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">'+
-      causasPadrao.map(function(c){
-        return '<button class="btn" style="width:auto;padding:6px 10px;font-size:11px;background:var(--card2);border:1px solid var(--red2);color:var(--red2)" onclick="tocarMotivoRapido(\''+chave+'\',\''+sid+'\',\''+c.replace(/'/g,"\\'")+'\')">'+c+'</button>';
-      }).join('')+
-    '</div>';
-  }
-
   if(SIDS_COM_LAUDO.indexOf(sid)>=0 && prevInfo){
     var anosLaudo = sid==='ala' ? (parseInt(prevInfo.laudoPeriodicidade,10)||1) : PERIODICIDADE_LAUDO_PADRAO.shp;
     var statusL = statusLaudo(prevInfo.laudoData, anosLaudo);
@@ -1626,6 +1630,19 @@ function renderCardPrev(label, esperado, chave, qd, anteriorInfo, sid, prevInfo)
     } else {
       html += '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--sub)">Data do laudo não informada no cadastro.</div>';
     }
+  }
+
+  var abertoMot = !!prevMotivosAbertos[chave];
+  html += '<button class="btn" style="width:100%;margin-top:6px;font-size:12px;padding:8px 0;background:var(--card2);border:1px solid var(--border)" onclick="togglePrevMotivos(\''+chave+'\')">'+(abertoMot?'▲ Ocultar reprovações':'▼ Reprovações e observação')+(reprovadosTotal>0?' ('+reprovadosTotal+' reprovado(s))':'')+'</button>';
+  if(abertoMot){
+  var causasPadrao = CAUSAS_REPROVACAO[sid] || [];
+  if(causasPadrao.length){
+    html += '<div style="font-size:11px;color:var(--sub);margin-top:6px">Motivo de reprovação (toque pra somar):</div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0">'+
+      causasPadrao.map(function(c){
+        return '<button class="btn" style="width:auto;padding:6px 10px;font-size:11px;background:var(--card2);border:1px solid var(--red2);color:var(--red2)" onclick="tocarMotivoRapido(\''+chave+'\',\''+sid+'\',\''+c.replace(/'/g,"\\'")+'\')">'+c+'</button>';
+      }).join('')+
+    '</div>';
   }
 
   motivos.forEach(function(m, idx){
@@ -1639,8 +1656,9 @@ function renderCardPrev(label, esperado, chave, qd, anteriorInfo, sid, prevInfo)
   });
 
   html += '<button class="btn" style="width:100%;margin-top:4px;font-size:12px;padding:8px 0" onclick="adicionarMotivoPrev(\''+chave+'\')">+ Outro motivo (digitar)</button>'+
-    '<input type="text" style="margin-top:8px" value="'+((qd.obs||'').replace(/"/g,'&quot;'))+'" placeholder="Observação (opcional)" onchange="setObsPrevBloco(\''+chave+'\',this.value)">'+
-  '</div>';
+    '<input type="text" style="margin-top:8px" value="'+((qd.obs||'').replace(/"/g,'&quot;'))+'" placeholder="Observação (opcional)" onchange="setObsPrevBloco(\''+chave+'\',this.value)">';
+  }
+  html += '</div>';
   return html;
 }
 function garantirVistoria(){
@@ -2082,6 +2100,7 @@ function concluirCartorioCampo(){
   salvarVistoria(v);
   registrarCartorioLocalCampo(v);
   execConcluiuRotaId = v.rotaId || null;
+  marcarUltimaDaRota(v);
   renderExecucao();
 }
 // marca já no aparelho (o mapa muda na hora); o Quartel repete o mesmo registro ao importar
@@ -2413,6 +2432,8 @@ function setQtvAno(ano){
 
 var blocosExpandidosCampo = {};
 var pavimentosExpandidosCampo = {};
+var prevMotivosAbertos = {};
+function togglePrevMotivos(chave){ prevMotivosAbertos[chave] = !prevMotivosAbertos[chave]; renderExecucao(); }
 function toggleBlocoExpandidoCampo(bi){ blocosExpandidosCampo[bi] = !blocosExpandidosCampo[bi]; renderExecucao(); }
 function togglePavimentoExpandidoCampo(chave){ pavimentosExpandidosCampo[chave] = !pavimentosExpandidosCampo[chave]; renderExecucao(); }
 
@@ -3249,6 +3270,7 @@ function concluirExecucao(){
   v.concluidaEm = new Date().toISOString();
   salvarVistoria(v);
   execConcluiuRotaId = v.rotaId || null;
+  marcarUltimaDaRota(v);
   if(traj && traj.edificacoesEncontradas.indexOf(execEdificacaoId)<0){
     traj.edificacoesEncontradas.push(execEdificacaoId);
     persistirTrajAtiva();
@@ -3283,6 +3305,7 @@ function navTo(v){
     initMap();
     setTimeout(function(){
       if(map){ map.invalidateSize(); renderMapEdificacoes(); renderMapPontos(); renderMapLive(); }
+      atualizarBannerTrajMapa();
     }, 50);
   } else if(v==='vist'){
     renderVistoriasCampo();
@@ -3583,11 +3606,12 @@ function fmtTempo(ms){
 }
 
 function persistirTrajAtiva(){
-  try{ localStorage.setItem(TRAJ_ATIVA_KEY, JSON.stringify({traj:traj, acumPausaMs:acumPausaMs})); }catch(e){}
+  try{ localStorage.setItem(TRAJ_ATIVA_KEY, JSON.stringify({traj:traj, acumPausaMs:acumPausaMs, pausaIniciada:pausaIniciada})); }catch(e){}
 }
 function limparTrajAtiva(){ localStorage.removeItem(TRAJ_ATIVA_KEY); }
 
-function iniciarTrajetoria(){
+function iniciarTrajetoria(rotaId, nomeAuto){
+  if(traj) return;
   if(!navigator.geolocation){
     mostrarAvisoGPS('❌ Este dispositivo não tem GPS disponível.');
     return;
@@ -3605,7 +3629,11 @@ function iniciarTrajetoria(){
     status: 'ativa',
     vistoriasRealizadas: [],
     pontosMarcados: [],
-    edificacoesEncontradas: []
+    edificacoesEncontradas: [],
+    rotaId: (typeof rotaId==='string' && rotaId) ? rotaId : null,
+    nomeAuto: nomeAuto || '',
+    pausadaPorVistoria: false,
+    indoQuartel: false
   };
   acumPausaMs = 0;
   pausaIniciada = null;
@@ -4567,9 +4595,9 @@ function continuarTrajetoria(){
   renderTrajUI();
 }
 
-function finalizarTrajetoria(){
+function finalizarTrajetoria(semConfirmar){
   if(!traj) return;
-  if(!confirm('Finalizar esta trajetória? Você poderá consultá-la no histórico.')) return;
+  if(semConfirmar!==true && !confirm('Finalizar esta trajetória? Você poderá consultá-la no histórico.')) return;
 
   if(watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
   pararTimer();
@@ -4579,7 +4607,8 @@ function finalizarTrajetoria(){
   traj.status = 'finalizada';
   traj.atualizadoEm = new Date().toISOString();
   var nomeInput = document.getElementById('tNomeInput').value.trim();
-  traj.nome = nomeInput || ('Trajetória '+new Date(traj.horaInicio).toLocaleDateString('pt-BR'));
+  traj.pausadaPorVistoria = false; traj.indoQuartel = false;
+  traj.nome = nomeInput || traj.nomeAuto || ('Trajetória '+new Date(traj.horaInicio).toLocaleDateString('pt-BR'));
 
   var db = loadDB();
   db.trajetorias.push(traj);
@@ -4587,15 +4616,88 @@ function finalizarTrajetoria(){
   limparTrajAtiva();
 
   traj = null;
-  acumPausaMs = 0;
+  acumPausaMs = 0; pausaIniciada = null;
+  try{ document.getElementById('tNomeInput').value = ''; }catch(_){}
   renderTrajUI();
   renderHistorico();
   renderMapLive();
   if(map && map.hasLayer(lyrTrajAnt)) renderMapTrajAnteriores();
 }
 
+// ── Trajeto automático ligado à rota e às vistorias ──
+// Escolher a rota no mapa inicia o trajeto; abrir uma vistoria pausa; ao fechar, o mapa oferece retomar;
+// na última vistoria da rota o app pergunta se encerra o dia ou segue para o quartel.
+function iniciarTrajetoAutoRota(rotaId){
+  if(traj || !rotaId) return;
+  var r = (loadDB().rotas||[]).find(function(x){return x.id===rotaId;});
+  iniciarTrajetoria(rotaId, r ? r.nome : '');
+  if(traj) avisoMapaCampo('🔴 Trajeto iniciado: o app registra por onde você passa. Pausa sozinho ao abrir uma vistoria.');
+}
+function pausarTrajPorVistoria(){
+  if(!traj || traj.status!=='ativa') return;
+  pausarTrajetoria();
+  traj.pausadaPorVistoria = true;
+  persistirTrajAtiva();
+  atualizarBannerTrajMapa();
+}
+function retomarTrajMapa(){
+  if(!traj) return;
+  if(traj.status==='pausada') continuarTrajetoria();
+  traj.pausadaPorVistoria = false;
+  persistirTrajAtiva();
+  atualizarBannerTrajMapa();
+}
+function encerrarTrajChegueiQuartel(){
+  if(!traj) return;
+  finalizarTrajetoria(true);
+  atualizarBannerTrajMapa();
+  avisoMapaCampo('🏁 Trajeto encerrado e salvo no histórico.');
+}
+var _bannerTrajCache = null;
+function atualizarBannerTrajMapa(){
+  var el = document.getElementById('mapTrajBanner'); if(!el) return;
+  var h = '';
+  var estilo = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);';
+  var btn = 'width:auto;padding:7px 12px;font-size:13px;white-space:nowrap';
+  if(traj && traj.status==='pausada' && traj.pausadaPorVistoria){
+    h = '<div style="'+estilo+'background:#b36b00"><span>⏸ Trajeto pausado</span><button class="btn primary" style="'+btn+'" onclick="retomarTrajMapa()">▶ Retomar trajeto</button></div>';
+  } else if(traj && traj.status==='ativa' && traj.indoQuartel){
+    h = '<div style="'+estilo+'background:#0a6bd6"><span>🚗 Indo para o quartel · '+traj.distanciaKm.toFixed(1).replace('.',',')+' km</span><button class="btn primary" style="'+btn+'" onclick="encerrarTrajChegueiQuartel()">🏁 Cheguei: encerrar</button></div>';
+  } else if(traj && traj.status==='ativa'){
+    h = '<div style="'+estilo+'background:rgba(31,157,77,.92)"><span>🔴 Gravando trajeto · '+traj.distanciaKm.toFixed(1).replace('.',',')+' km</span></div>';
+  }
+  if(h===_bannerTrajCache) return;
+  _bannerTrajCache = h; el.innerHTML = h;
+}
+// última vistoria da rota concluída: encerra o dia aqui ou segue para o quartel
+function perguntarFimDoDia(){
+  if(!traj) return;
+  var ov = document.getElementById('fimDiaModal');
+  if(!ov){
+    ov = document.createElement('div'); ov.id = 'fimDiaModal';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:100010;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px';
+    document.body.appendChild(ov);
+  }
+  ov.innerHTML = '<div style="background:var(--card);color:var(--txt);width:100%;max-width:420px;border-radius:16px;padding:18px">'+
+    '<div style="font-weight:800;font-size:16px;margin-bottom:6px">🏁 Última vistoria da rota concluída</div>'+
+    '<div style="font-size:13px;color:var(--sub);margin-bottom:14px">Você está encerrando o dia aqui ou indo para o quartel?</div>'+
+    '<button class="btn primary" style="width:100%;margin-bottom:8px" onclick="fimDoDiaEscolha(\'dia\')">🏁 Encerrando o dia aqui</button>'+
+    '<button class="btn" style="width:100%;margin-bottom:8px" onclick="fimDoDiaEscolha(\'quartel\')">🚗 Indo para o quartel (continua gravando)</button>'+
+    '<button class="btn" style="width:100%;background:transparent;border:1px solid var(--border)" onclick="fimDoDiaEscolha(\'depois\')">Decidir depois</button>'+
+  '</div>';
+  ov.style.display = 'flex';
+}
+function fimDoDiaEscolha(op){
+  var ov = document.getElementById('fimDiaModal'); if(ov) ov.style.display = 'none';
+  if(!traj) return;
+  if(op==='dia'){ finalizarTrajetoria(true); avisoMapaCampo('🏁 Dia encerrado. Trajeto salvo no histórico.'); }
+  else if(op==='quartel'){ traj.indoQuartel = true; retomarTrajMapa(); avisoMapaCampo('🚗 Boa viagem! O trajeto segue gravando até você encerrar no mapa.'); }
+  atualizarBannerTrajMapa();
+}
+
 function renderTrajUI(){
   var ativo = !!traj;
+  try{ atualizarBannerTrajMapa(); }catch(_){}
   document.getElementById('tDist').textContent = ativo ? traj.distanciaKm.toFixed(2) : '0,00';
   document.getElementById('tTime').textContent = ativo ? fmtTempo(duracaoAtualMs()) : '00:00:00';
   if(!ativo) document.getElementById('tPts').textContent = '0';
@@ -4853,7 +4955,7 @@ function tentarRecuperarTrajAtiva(){
       iniciarWatch();
       iniciarTimer();
     } else if(traj.status==='pausada'){
-      pausaIniciada = new Date().toISOString();
+      pausaIniciada = data.pausaIniciada || new Date().toISOString();
     }
     renderTrajUI();
   }catch(e){}
@@ -5747,6 +5849,7 @@ function navegarComVias(id){
 var mapFiltroRota = '';
 function setMapFiltroRota(rotaId){
   mapFiltroRota = rotaId;
+  if(rotaId) iniciarTrajetoAutoRota(rotaId);
   renderMapEdificacoes();
 }
 function popularFiltroRotaMapa(){
@@ -5878,6 +5981,7 @@ function abrirCartaoEdificacao(e){
       '<div><div style="font-weight:800;font-size:15px">'+(e.re||'Sem RE')+(e.desocupada?' 🏚️':'')+'</div>'+
       '<div style="font-size:12px;color:var(--sub)">'+e.nome+(e.desocupada?' · Desocupada':'')+'</div></div>'+
     '</div>'+
+    dossieBannerHtml(e)+
     fotoCartaoHtml(db, e)+
     (e.competencia==='fora' ? '<div style="margin:12px 0;background:rgba(107,107,112,.22);border:1px solid #6b6b70;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5"><b>🚫 Fora de competência: não fiscalizamos</b><br>Motivo: '+(e.competenciaMotivo ? ocupEsc(e.competenciaMotivo) : '<i>não registrado (toque em Detalhes e depois em Editar para informar)</i>')+(e.competenciaData ? '<br><span style="color:var(--sub);font-size:11px">Marcada em '+new Date(e.competenciaData).toLocaleDateString('pt-BR')+'</span>' : '')+'</div>' : '')+
     '<div class="hs-banner '+hs.classe+'" style="margin:12px 0">'+hs.icone+' Habite-se: '+hs.texto+(hs.protocolo?' · '+hs.protocolo:'')+'</div>'+
@@ -5890,7 +5994,6 @@ function abrirCartaoEdificacao(e){
     '</div>'+
     (textoProgramadaCampo(db, e.id) ? '<div style="font-size:12px;background:rgba(10,132,255,.12);border:1px solid rgba(10,132,255,.4);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.6">'+textoProgramadaCampo(db, e.id)+'</div>' : '')+
     (e.obsCampo ? '<div style="font-size:12px;background:rgba(255,159,10,.12);border:1px solid rgba(255,159,10,.4);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.5;white-space:pre-wrap"><b>📝 Observações:</b> '+ocupEsc(e.obsCampo)+'</div>' : '')+
-    dossieBannerHtml(e)+
     '<div class="btnrow">'+
       '<button class="btn" onclick="abrirDetalhesCompletos(\''+e.id+'\')">Detalhes</button>'+
       '<button class="btn" onclick="editarEdifDoMapa(\''+e.id+'\')">✏️ Editar</button>'+
