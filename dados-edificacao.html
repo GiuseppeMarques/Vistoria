@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Dados da edificação - GBM Alfredo Wagner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+/* Layout: coluna única de atendimento, 3 passos (serviço, dados, enviar) */
+:root{
+  --bg:#f6f4f2; --surface:#ffffff; --ink:#1e1b1a; --muted:#5f5753; --line:#e2dbd6;
+  --red:#b3241b; --red-ink:#ffffff; --red-soft:#fbe9e7; --amber:#8a5a00; --amber-soft:#fff3d6; --green:#1d7a46;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171413; --surface:#221e1c; --ink:#f1ece9; --muted:#b4aaa5; --line:#3a3330;
+  --red:#e0574c; --red-ink:#1a0b09; --red-soft:#3a1d1a; --amber:#f0c060; --amber-soft:#3a2f17; --green:#5fcf8f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#171413; --surface:#221e1c; --ink:#f1ece9; --muted:#b4aaa5; --line:#3a3330;
+  --red:#e0574c; --red-ink:#1a0b09; --red-soft:#3a1d1a; --amber:#f0c060; --amber-soft:#3a2f17; --green:#5fcf8f; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:4px;border-bottom:3px solid var(--red);padding-bottom:14px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-size:34px;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:24px;margin:0;text-wrap:balance}
+p{margin:0}
+.lead{color:var(--muted)}
+.alert{background:var(--red-soft);border-radius:8px;padding:10px 14px;font-size:15px}
+.alert b{color:var(--red)}
+.glossario{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px}
+.glossario summary{cursor:pointer;font-weight:600}
+.glossario dl{margin:10px 0 0;display:grid;gap:8px}
+.glossario dt{font-weight:700}
+.glossario dd{margin:0;color:var(--muted)}
+.steps{display:flex;gap:8px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.steps span{padding:2px 10px;border:1px solid var(--line);border-radius:99px}
+.steps span.on{background:var(--red);color:var(--red-ink);border-color:var(--red);font-weight:600}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.svc{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.svc:hover{border-color:var(--red)}
+.svc:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.svc strong{font-size:18px}
+.svc small{color:var(--muted);font-size:15px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;display:flex;flex-direction:column;gap:16px}
+.tut{display:flex;flex-direction:column;gap:8px;background:var(--amber-soft);border-radius:8px;padding:12px 14px;font-size:15px}
+.tut a{color:var(--ink);font-weight:700}
+.field{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.sec{font-family:var(--display);font-size:20px;margin:8px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--red)}
+label,.legend{font-weight:600}
+.req{color:var(--red)}
+.hint{font-size:14px;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;box-sizing:border-box}
+textarea{min-height:84px;resize:vertical}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts label{font-weight:400;display:flex;gap:10px;align-items:flex-start}
+.opts input{width:auto;margin-top:5px}
+.err{color:var(--red);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;text-align:center;padding:12px 18px;border-radius:8px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+.btn.wa{background:var(--green);color:#fff;border-color:var(--green);flex:1 1 220px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;font-family:var(--body);font-size:15px}
+footer{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.num{font-variant-numeric:tabular-nums;user-select:all;font-weight:700;color:var(--ink)}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">CBMSC · 5º/1º/2ª/10º BBM · Alfredo Wagner</span>
+    <h1>Dados da edificação</h1>
+    <p class="lead">Preencha os dados da edificação. No final, a mensagem vai pronta para o WhatsApp do quartel.</p>
+  </header>
+
+  <p class="alert"><b>Emergência? Ligue 193.</b> Este canal é só para serviços administrativos. Nunca envie sua senha do e-SCI.</p>
+
+  <details class="glossario" id="gloss" hidden>
+    <summary>Não conhece algum termo? Veja o que significa</summary>
+    <dl>
+      <dt>RE (Registro de Endereço)</dt><dd>Número que identifica o imóvel no sistema do Corpo de Bombeiros. Aparece nos atestados, nos autos de fiscalização e no e-SCI. Todo pedido sobre um imóvel começa por ele.</dd>
+      <dt>e-SCI</dt><dd>Sistema on-line do Corpo de Bombeiros de SC onde você mesmo faz as solicitações (vistorias, renovação, recursos), entrando com seu CPF e senha.</dd>
+      <dt>PPCI</dt><dd>Projeto Preventivo Contra Incêndio e Pânico: o projeto de segurança contra incêndio do imóvel, feito por engenheiro ou arquiteto e aprovado pelo Corpo de Bombeiros. É exigido para o Habite-se.</dd>
+      <dt>Habite-se</dt><dd>Vistoria que confere se a obra nova ou ampliada foi executada conforme o PPCI, para liberar o uso do imóvel.</dd>
+      <dt>Vistoria de Funcionamento</dt><dd>Vistoria que libera o funcionamento de uma empresa ou atividade no imóvel. Precisa ser renovada periodicamente.</dd>
+      <dt>AF (Auto de Fiscalização)</dt><dd>Documento emitido após a vistoria, com o que precisa ser corrigido e o prazo.</dd>
+      <dt>Auto de Infração</dt><dd>A multa aplicada pelo Corpo de Bombeiros quando uma exigência não é cumprida.</dd>
+      <dt>Vínculo</dt><dd>Ligar o seu cadastro pessoal no e-SCI à empresa (CNPJ) ou ao imóvel, para poder fazer pedidos em nome dela.</dd>
+      <dt>Reenquadramento</dt><dd>Nova classificação do imóvel quando muda a área ou a atividade; nesse caso não basta renovar.</dd>
+      <dt>Responsável técnico (RT)</dt><dd>Engenheiro, arquiteto ou técnico habilitado que assina projetos e laudos.</dd>
+    </dl>
+  </details>
+
+  <div class="steps" aria-hidden="true" hidden><span id="st1" class="on">1 · Serviço</span><span id="st2">2 · Dados</span><span id="st3">3 · Enviar</span></div>
+
+  <section id="pick" hidden>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="form" class="panel" hidden></section>
+
+  <section id="send" class="panel" hidden>
+    <h2>Confira e envie</h2>
+    <p class="hint">Toque em "Enviar pelo WhatsApp". A conversa abre com a mensagem já escrita; é só tocar em enviar. Se tiver documentos em PDF, anexe logo depois.</p>
+    <pre id="preview"></pre>
+    <p id="afterNote" class="tut" hidden></p>
+    <div class="row">
+      <a id="waBtn" class="btn wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button id="copyBtn" class="btn" type="button">Copiar mensagem</button>
+    </div>
+    <p id="copyMsg" class="hint" hidden></p>
+    <button id="editBtn" class="btn" type="button">Voltar e corrigir</button>
+  </section>
+
+  <footer>
+    <p>WhatsApp do quartel: <span class="num">(48) 3276-1211</span></p>
+    <p>Assuntos que não são do Corpo de Bombeiros (alvará municipal, obras, tributos) devem ser tratados com a Prefeitura de Alfredo Wagner: WhatsApp <span class="num">(48) 99833-0610</span> · <a href="https://wa.me/5548998330610" target="_blank" rel="noopener">abrir conversa</a></p>
+  </footer>
+</div>
+
+<script>
+const WA = "554832761211";
+const T = {
+  func:  ["01 – Funcionamento / Cadastro no e-SCI","https://drive.google.com/file/d/1Lb7tXA7PjVYenmbic_q3J-U9CcFrBgM6/view?usp=sharing"],
+  hab:   ["02 – Solicitação de Habite-se","https://drive.google.com/file/d/1oqkz6vSOSmJJXWtbwqGn5PnpUgDsF2xD/view?usp=sharing"],
+  af:    ["Ciência no Auto de Fiscalização (como acessar a AF)","https://drive.google.com/file/d/1CQnggpdYqP2U2jAH0Gb4zqYhY3rDNPhP/view?usp=sharing"],
+  afc:   ["Cumprimento de AF (informar as correções)","https://drive.google.com/file/d/12utvCGltPsLhYqwKc1lz2skSPBwHubY_/view?usp=sharing"],
+  afp:   ["Prorrogação de prazo da AF","https://drive.google.com/file/d/1c27eDm0IS66TqaENxSj5g_O7hIJLodCK/view?usp=sharing"],
+  multa: ["04 – Recurso de Multa","https://drive.google.com/file/d/1tbCq408FZqIxoO8AUE8FBSP1frjzefeh/view?usp=sharing"],
+  renov: ["05 – Renovação de Funcionamento e Reenquadramento","https://drive.google.com/file/d/101GaTqoeykB5qXfZc3FDZ6k1dk1772Xo/view?usp=sharing"],
+  re:    ["06 – Como localizar o RE","https://drive.google.com/file/d/1lBl-Drlp1BUfTbZTKzbH5F6fVzD-1yTN/view?usp=sharing"],
+  cad:   ["07 – Cadastro e vinculação do responsável pelo CNPJ","https://drive.google.com/file/d/1KDM2ORsybaOHoIAD2nwb9xWHFk-Iqx1y/view?usp=sharing"],
+  evt:   ["08 – Questionário de Evento Temporário","https://drive.google.com/file/d/13gxSFWx_6VHhGAHd7DX3Ulp2cgNSG7PW/view?usp=sharing"]
+};
+const RE = {id:"re",label:"RE (Registro de Endereço) da edificação",hint:"Registro de Endereço: o número que identifica o imóvel no sistema do Corpo de Bombeiros (aparece nos atestados, autos de fiscalização e no e-SCI). Não sabe ou não tem? Escreva \"não tenho\" e veja o serviço \"Localizar ou criar o RE\"."};
+const END = {id:"end",label:"Endereço da edificação",req:1};
+
+const S = [
+ {id:"func",title:"Vistoria de Funcionamento",sub:"Primeira vez ou renovação",tut:["func","renov","re"],
+  note:"Vistoria que libera o funcionamento da empresa no imóvel. A solicitação é feita por você no e-SCI (o sistema on-line do Corpo de Bombeiros), com seu CPF e senha. O Corpo de Bombeiros orienta, mas não solicita em seu nome.",
+  fields:[
+   {id:"tipo",label:"É a primeira vez ou renovação?",type:"radio",req:1,opts:["Primeira vez (empresa nova no local)","Renovação"]},
+   {id:"alt",label:"Na renovação: houve mudança de área ou de atividade?",type:"radio",opts:["Não","Sim","Não sei"],hint:"Se houve mudança, pode ser preciso reenquadramento (nova classificação do imóvel) em vez de renovação."},
+   RE, END,
+   {id:"cnpj",label:"CNPJ da empresa",req:1},
+   {id:"ocupa",label:"A empresa ocupa",type:"radio",req:1,opts:["Toda a edificação","Só uma parte (sala, loja)"]}
+  ]},
+ {id:"hab",title:"Vistoria de Habite-se",sub:"Liberar o uso de obra nova ou ampliada",tut:["hab","re"],
+  note:"O Habite-se confere se a obra foi feita conforme o projeto de segurança, para liberar o uso. Para pedir a vistoria a edificação precisa ter RE (Registro de Endereço) e PPCI aprovado (Projeto Preventivo Contra Incêndio e Pânico, feito por engenheiro ou arquiteto). A solicitação é feita por você no e-SCI, o sistema on-line do Corpo de Bombeiros.",
+  fields:[
+   RE, END,
+   {id:"area",label:"Área da edificação",type:"radio",req:1,opts:["Até 200 m²","Mais de 200 m²"]},
+   {id:"ppci",label:"O PPCI (projeto de segurança contra incêndio) está aprovado?",type:"radio",req:1,opts:["Sim","Não","Não sei"],hint:"Se não souber, informe o RE que o quartel consulta."}
+  ]},
+ {id:"af",title:"Pendências da AF (Auto de Fiscalização)",sub:"Dúvida sobre o que corrigir após a vistoria",tut:["af","afc","afp"],
+  note:"A AF (Auto de Fiscalização) é o documento emitido após a vistoria, com o que precisa ser corrigido e o prazo. Consulte primeiro a AF no e-SCI: lá aparecem as pendências, prazos e documentos. Se a dúvida continuar, descreva abaixo.",
+  fields:[RE, END,{id:"afn",label:"Número da AF (se tiver)",hint:"Aparece no topo do Auto de Fiscalização."},{id:"duv",label:"Qual pendência gerou dúvida?",type:"area",req:1}]},
+ {id:"multa",title:"Recurso de Auto de Infração",sub:"Contestar multa aplicada pelo Corpo de Bombeiros",tut:["multa"],
+  note:"Auto de Infração é a multa aplicada pelo Corpo de Bombeiros. O recurso é apresentado por você no e-SCI: \"Meus Autos de Fiscalização e de Infração\" › \"Autos de Infração\". O quartel orienta, mas não protocola em seu nome.",
+  fields:[{id:"ain",label:"Número do Auto de Infração",req:1,hint:"Está no documento da multa recebido."}, END,{id:"duv",label:"Qual a sua dúvida sobre o procedimento?",type:"area"}]},
+ {id:"re",title:"Localizar ou criar o RE (Registro de Endereço)",sub:"Número que identifica o imóvel no Corpo de Bombeiros",tut:["re","cad"],
+  note:"O RE (Registro de Endereço) é o número que identifica o imóvel no sistema do Corpo de Bombeiros. Sem ele não é possível pedir vistorias. Tente localizar pelo tutorial 06; se a edificação ainda não tiver RE, siga o tutorial 07 para criar.",
+  fields:[END,{id:"res",label:"Resultado",type:"radio",req:1,opts:["Não encontrei o RE","Encontrei, mas preciso de ajuda para continuar","Não consegui criar o RE"]},{id:"duv",label:"Descreva onde travou",type:"area"}]},
+ {id:"cad",title:"Cadastro e vínculo no e-SCI",sub:"Ligar seu acesso à empresa ou ao imóvel",tut:["cad"],
+  note:"No e-SCI (sistema on-line do Corpo de Bombeiros) você cria seu acesso pessoal e depois faz o vínculo, que liga esse acesso à empresa (CNPJ) ou ao imóvel. Os dois passos são feitos por você. Tenha e-mail ativo, número de WhatsApp e documento com foto. Para o vínculo podem ser pedidos documentos que mostrem sua relação com a edificação.",
+  fields:[{id:"cnpj",label:"CNPJ",req:1}, RE, END,{id:"duv",label:"Onde travou?",type:"area",req:1}]},
+ {id:"evt",title:"Evento Temporário",sub:"Festas, shows, feiras e outros eventos (IN 24)",tut:[],nocommon:1,
+  note:"Este é o questionário de Evento Temporário, conforme a IN 24 (norma do Corpo de Bombeiros de SC para eventos). Com ele o quartel enquadra o evento (isento, pequeno, médio ou grande porte) e diz quais documentos serão necessários. Leva cerca de 15 minutos. Responda com o que está previsto; perguntas extras só aparecem quando você responde \"Sim\".",
+  after:"Depois de enviar a mensagem, mande na mesma conversa o croqui ou fotos do local, se tiver. Quando o quartel pedir documentos, envie sempre em PDF; documentos do responsável técnico com assinatura digital.",
+  fields:evtFields()},
+ {id:"edif",title:"Dados da edificação",sub:"Para o quartel indicar os sistemas de segurança exigidos",tut:[],nocommon:1,
+  note:"Com estas informações o quartel identifica quais sistemas de segurança contra incêndio (extintores, iluminação, sinalização, alarme etc.) a sua edificação precisa, conforme as normas do Corpo de Bombeiros de SC. Leva cerca de 5 minutos. Se não souber um número exato, informe o aproximado.",
+  after:"Se tiver planta, croqui ou fotos da edificação, mande na mesma conversa. Isso ajuda o quartel a responder mais rápido.",
+  fields:edifFields()},
+ {id:"oc",title:"Documentos de ocorrência",sub:"Certidão ou Informe Pericial",tut:[],
+  note:"Certidão de Ocorrência é o documento que comprova o atendimento do Corpo de Bombeiros e é gratuita. Informe Pericial de Incêndio é o relatório da perícia sobre a causa do incêndio e é pago: depois de localizar o documento e verificar o direito de acesso, o quartel envia a taxa e agenda a entrega após o pagamento.",
+  fields:[
+   {id:"doc",label:"Documento",type:"radio",req:1,opts:["Certidão de Ocorrência (gratuita)","Informe Pericial de Incêndio (pago)"]},
+   {id:"vit",label:"Nome da vítima ou do proprietário",req:1},
+   {id:"data",label:"Data da ocorrência",req:1},{id:"hora",label:"Horário aproximado"},
+   {id:"endo",label:"Endereço da ocorrência",req:1},{id:"ocn",label:"Número da ocorrência (se tiver)"},
+   {id:"rel",label:"Sua relação com a ocorrência ou vítima",req:1,hint:"Ex.: proprietário, familiar, seguradora, advogado."},
+   {id:"email",label:"E-mail do solicitante",m:"E-mail",type:"email",req:1,show:["doc","Informe Pericial de Incêndio (pago)"],hint:"Necessário para emitir o Informe Pericial."}
+  ]}
+];
+const S_ALL=S;S.splice(0,S.length,...S_ALL.filter(s=>s.id==="edif"));
+const COMMON = [{id:"sol",label:"Seu nome",req:1},{id:"obs",label:"Observações (opcional)",m:"Observações",type:"area"}];
+
+const $ = s => document.querySelector(s);
+let cur = null, vals = {};
+
+function step(n){[1,2,3].forEach(i=>$("#st"+i).classList.toggle("on",i===n))}
+
+S.forEach(s=>{
+  const b=document.createElement("button");b.type="button";b.className="svc";
+  b.innerHTML=`<strong>${s.title}</strong><small>${s.sub}</small>`;
+  b.onclick=()=>open(s);$("#grid").appendChild(b);
+});
+
+function edifFields(){
+ const SN=["Sim","Não"],SNN=["Sim","Não","Não sei"];
+ const sec=t=>({type:"sec",label:t});
+ return [
+  sec("1. Identificação"),
+  {id:"rn",label:"Seu nome",m:"Solicitante",req:1},
+  {id:"tel",label:"Telefone / WhatsApp com DDD",m:"Telefone",type:"tel",req:1},
+  {id:"papel",label:"Você é",m:"Relação com o imóvel",type:"radio",req:1,opts:["Proprietário","Inquilino / responsável pela empresa","Engenheiro ou arquiteto (responsável técnico)","Outro"]},
+  {id:"ne",label:"Nome do estabelecimento ou da edificação",m:"Nome",req:1},
+  {id:"cnpj",label:"CNPJ (se houver)",m:"CNPJ"},
+  RE, END,
+  sec("2. Uso do imóvel"),
+  {id:"uso",label:"O que funciona no imóvel?",m:"Uso principal",type:"radio",req:1,opts:["Casa (residência)","Prédio de apartamentos","Pousada, hotel ou hospedagem","Loja ou comércio","Mercado ou supermercado","Escritório, consultório ou serviço","Restaurante, bar ou lanchonete","Salão de festas, clube ou casa noturna","Igreja ou templo","Escola, creche ou curso","Academia ou ginásio","Clínica, hospital ou asilo","Indústria, oficina ou marcenaria","Depósito ou galpão de armazenagem","Estufa de fumo, silo ou galpão rural","Outro"]},
+  {id:"ativ",label:"Descreva a atividade em poucas palavras",m:"Atividade",type:"area",req:1,hint:"Ex.: loja de roupas; restaurante com 60 lugares; pousada com 12 quartos; marcenaria."},
+  {id:"mais",label:"Existe outra atividade no mesmo imóvel?",m:"Outra atividade",type:"radio",req:1,opts:SN,hint:"Ex.: loja embaixo e casa em cima; pousada com residência do dono; mercado com depósito."},
+  {id:"outra",label:"Qual a outra atividade e a área que ela ocupa (m²)?",m:"Outra atividade (qual e área)",show:["mais","Sim"],req:1},
+  {id:"sep",label:"As atividades ficam separadas por parede ou em prédios diferentes?",m:"Separação entre atividades",type:"radio",opts:["Prédios diferentes, afastados","Mesmo prédio, separadas por parede","Mesmo prédio, sem separação","Não sei"],show:["mais","Sim"]},
+  sec("3. Tamanho da edificação"),
+  {id:"area",label:"Área total construída (m²)",m:"Área total (m²)",req:1,num:1,hint:"Soma de todos os pavimentos. Só o número. Ex.: 320"},
+  {id:"pav",label:"Quantos pavimentos (andares) tem, contando o térreo?",m:"Pavimentos",req:1,num:1,hint:"Térreo = 1. Térreo e mais um andar = 2."},
+  {id:"subs",label:"Tem subsolo (andar abaixo do nível da rua) usado para alguma atividade?",m:"Subsolo ocupado",type:"radio",req:1,opts:["Não","Sim, só garagem","Sim, com outra atividade"]},
+  {id:"alt",label:"Altura aproximada do piso do último andar até o chão (m)",m:"Altura (m)",num:1,hint:"Deixe em branco se for térreo. Cada andar tem cerca de 3 m."},
+  {id:"lot",label:"Quantas pessoas podem estar no local ao mesmo tempo, no máximo?",m:"Público máximo",num:1,hint:"Clientes, hóspedes, alunos, fiéis, convidados, somados aos funcionários."},
+  {id:"func",label:"Quantos funcionários trabalham por turno?",m:"Funcionários por turno",num:1},
+  {id:"quartos",label:"Quantos quartos ou dormitórios?",m:"Dormitórios",num:1,hint:"Só para hospedagem, residências e alojamentos."},
+  sec("4. Situação e riscos"),
+  {id:"ano",label:"Quando a construção foi concluída?",m:"Construção concluída",type:"radio",req:1,opts:["Antes de novembro de 2013","Entre 2013 e fevereiro de 2020","Depois de fevereiro de 2020","Ainda em obra ou em projeto","Não sei"]},
+  {id:"ppci",label:"Já tem projeto preventivo (PPCI) aprovado no Corpo de Bombeiros?",m:"PPCI aprovado",type:"radio",req:1,opts:SNN},
+  {id:"amp",label:"Houve ou haverá ampliação da área construída?",m:"Ampliação",type:"radio",opts:SNN,hint:"Se sim, informe nas observações quanto foi ampliado e quando."},
+  {id:"gas",label:"Usa gás de cozinha (GLP)?",m:"Gás GLP",type:"radio",req:1,opts:["Não","Botijão de 13 kg (P-13)","Botijões de 45 kg (P-45)","Botijões de 90 kg ou maiores","Gás encanado da rua"]},
+  {id:"qgas",label:"Se usa botijões: quantos ficam ligados ou guardados?",m:"Quantidade de botijões",num:1},
+  {id:"risc",label:"Existe no local (marque o que houver)",m:"Riscos no local",type:"check",opts:["Piscina","Revenda ou depósito de botijões de gás","Tanque ou tambores de combustível, tinta ou solvente","Carregador de carro elétrico","Caldeira","Cozinha industrial com coifa","Fogos de artifício ou explosivos","Nenhum destes"]},
+  {id:"me",label:"A empresa é microempresa (ME) ou empresa de pequeno porte (EPP)?",m:"ME ou EPP",type:"radio",opts:SNN},
+  {id:"obs",label:"Observações",type:"area",hint:"Algo mais que o quartel deve saber?"},
+  {id:"decl",label:"Declaração",m:"Declaração",type:"check",req:1,opts:["Declaro que as informações prestadas são verdadeiras."]}
+ ];
+}
+
+function evtFields(){
+ const SN=["Sim","Não"],SNN=["Sim","Não","Não sei"];
+ const sec=t=>({type:"sec",label:t});
+ const yn=(id,label,m,hint,o)=>Object.assign({id,label,m,hint,type:"radio",req:1,opts:SN},o||{});
+ return [
+  sec("1. Identificação do evento"),
+  {id:"nome",label:"Nome do evento",req:1},
+  {id:"tipo",label:"Tipo de evento",type:"radio",req:1,opts:["Show musical","Festa junina","Feira","Evento esportivo","Evento religioso","Evento social/corporativo","Outro"]},
+  {id:"desc",label:"Descreva o evento em poucas palavras",type:"area",req:1,hint:"Ex.: festa de igreja com almoço e baile; rodeio; circo; parque de diversões; feira de produtores."},
+  {id:"di",label:"Data de início",type:"date",req:1},{id:"hi",label:"Horário de início",type:"time",req:1},
+  {id:"df",label:"Data de encerramento",type:"date",req:1},{id:"hf",label:"Horário de encerramento",type:"time",req:1},
+  yn("ing","Haverá cobrança de ingresso?","Cobrança de ingresso"),
+  {id:"quem",label:"Quem pode participar do evento?",type:"radio",req:1,opts:["Aberto ao público em geral","Evento familiar ou particular, em residência, só para convidados","Evento de empresa, dentro da própria empresa, só para funcionários, familiares e convidados","Outro"]},
+  {id:"quem_o",label:"Qual?",m:"Participantes (outro)",req:1,show:["quem","Outro"]},
+  sec("2. Local do evento"),
+  {id:"end",label:"Endereço (rua, estrada ou praça)",req:1},{id:"nr",label:"Número",hint:"Se não tiver, escreva s/n."},
+  {id:"bairro",label:"Bairro ou localidade",req:1},{id:"cid",label:"Cidade",req:1,def:"Alfredo Wagner"},
+  {id:"cep",label:"CEP",num:1},{id:"comp",label:"Complemento / ponto de referência"},
+  yn("imovel","O evento será em imóvel já construído (salão, ginásio, clube, galpão)?","Em imóvel já construído",null,{hint:"Se for em terreno aberto, marque Não."}),
+  {id:"re",label:"RE do imóvel",hint:"Registro de Endereço: número que identifica o imóvel no sistema do Corpo de Bombeiros. Aparece nos atestados e documentos do imóvel. Se não souber, deixe em branco.",show:["imovel","Sim"]},
+  {id:"prot",label:"Protocolo de Funcionamento do imóvel",hint:"Número do atestado de funcionamento, documento do Corpo de Bombeiros que libera o uso do imóvel. Se não souber, deixe em branco.",show:["imovel","Sim"]},
+  {id:"val",label:"Validade do atestado de funcionamento",type:"date",show:["imovel","Sim"]},
+  {id:"areg",label:"O evento usará somente as áreas já regularizadas do imóvel?",m:"Só áreas regularizadas",type:"radio",opts:SNN,show:["imovel","Sim"],hint:"Responda Não se também forem usadas áreas externas, anexos ou estruturas montadas fora do que já está regularizado."},
+  {id:"alt",label:"O evento vai alterar os sistemas de segurança do imóvel?",m:"Altera sistemas de segurança",type:"radio",opts:SNN,show:["imovel","Sim"],hint:"Ex.: bloquear ou reduzir saídas, retirar extintores, mudar divisórias ou a disposição, aumentar a lotação."},
+  sec("3. Responsável pelo evento"),
+  {id:"rn",label:"Nome completo ou razão social",m:"Responsável",req:1},
+  {id:"rd",label:"CPF ou CNPJ",m:"CPF/CNPJ do responsável",req:1,num:1},
+  {id:"rt",label:"Telefone / WhatsApp com DDD",m:"Telefone do responsável",req:1,type:"tel"},
+  {id:"re_mail",label:"E-mail",m:"E-mail do responsável",req:1,type:"email",hint:"Usaremos este e-mail para enviar orientações e documentos."},
+  sec("4. Responsável técnico (RT)"),
+  yn("temrt","Já contratou um responsável técnico (engenheiro, arquiteto etc.)?","Já tem RT"),
+  {id:"rtn",label:"Nome do RT",show:["temrt","Sim"]},{id:"rtc",label:"CPF do RT",num:1,show:["temrt","Sim"]},
+  {id:"rtt",label:"Telefone do RT",type:"tel",show:["temrt","Sim"]},
+  {id:"rtr",label:"Registro no conselho de classe",m:"Registro do RT",hint:"Ex.: CREA, CAU, CFT.",show:["temrt","Sim"]},
+  {id:"rte",label:"E-mail do RT",type:"email",show:["temrt","Sim"]},
+  sec("5. Local e público"),
+  {id:"como",label:"Como será o evento? (onde o público ficará concentrado)",m:"Tipo de local",type:"radio",req:1,opts:["Ao ar livre, SEM delimitação de área (sem cerca, grade ou controle de entrada)","Ao ar livre, COM delimitação de área (grades, tapumes, muros etc.)","Coberto e ABERTO nas laterais (tenda sem paredes, galpão aberto)","Coberto e FECHADO nas laterais (salão, ginásio, tenda com paredes)"]},
+  {id:"pub",label:"Público total previsto (pessoas)",m:"Público total",req:1,num:1,hint:"Número máximo de pessoas esperado."},
+  {id:"flut",label:"Público flutuante, se diferente (pessoas)",m:"Público flutuante",num:1,hint:"Pessoas que entram e saem ao longo do dia. Se não souber, deixe em branco."},
+  {id:"defp",label:"Como o público será definido?",m:"Definição do público",type:"radio",opts:["Cálculo de lotação feito por responsável técnico (IN 9)","Quantidade de ingressos","Limitação de público sem controle por ingresso","Não sei"]},
+  sec("Quadro de áreas"),
+  {id:"at",label:"Área total utilizada no evento (m²)",m:"Área total (m²)",req:1,num:1,hint:"Estruturas provisórias + construções + áreas ao ar livre. Só o número. Ex.: 900"},
+  {id:"ap",label:"Área das instalações permanentes (m²)",m:"Área permanente (m²)",num:1,hint:"Salão, ginásio etc. Se não houver, 0."},
+  {id:"aprov",label:"Área das estruturas provisórias (m²)",m:"Área provisória (m²)",num:1,hint:"Tendas, arquibancadas, palcos, camarotes. Se não houver, 0."},
+  sec("6. Estruturas temporárias"),
+  yn("tend","Haverá tendas ou bloco de tendas?","Tendas"),
+  {id:"tq",label:"Quantas tendas ou blocos separados?",m:"Qtd. de tendas/blocos",num:1,show:["tend","Sim"],hint:"Tendas encostadas contam como um bloco só."},
+  {id:"ta",label:"Área da MAIOR tenda ou bloco (m²)",m:"Maior tenda/bloco (m²)",num:1,show:["tend","Sim"],hint:"Ex.: 2 tendas de 10 x 10 m unidas = 200."},
+  {id:"taf",label:"Afastamento entre tendas ou blocos (metros)",m:"Afastamento entre tendas (m)",num:1,show:["tend","Sim"],hint:"Se houver só uma tenda ou um bloco, deixe em branco."},
+  {id:"tab",label:"As tendas ficam em local descoberto, abertas em pelo menos metade das laterais e a no máximo 15 m de caminhada até área externa aberta?",m:"Tendas abertas/até 15 m da saída",type:"radio",opts:SNN,show:["tend","Sim"]},
+  yn("palco","Haverá palco, tablado, camarote ou estrutura parecida?","Palco/tablado/camarote"),
+  {id:"pa",label:"Área do palco / tablado / camarote (m²)",m:"Área do palco (m²)",num:1,show:["palco","Sim"]},
+  {id:"ph",label:"Altura do piso em relação ao solo (cm)",m:"Altura do palco (cm)",num:1,show:["palco","Sim"],hint:"Em centímetros. Ex.: 50 ou 120 (1 metro = 100 cm)."},
+  yn("arq","Haverá arquibancada provisória?","Arquibancada provisória"),
+  yn("brq","Haverá grandes brinquedos mecânicos (roda-gigante, carrossel, barca)?","Brinquedos mecânicos",null,{hint:"Infláveis e playground NÃO contam."}),
+  {id:"brqq",label:"Quantidade e tipos de brinquedos mecânicos",m:"Brinquedos (qtd. e tipos)",show:["brq","Sim"]},
+  yn("pont","Haverá pontes, passarelas ou estruturas similares?","Pontes/passarelas"),
+  yn("met","Haverá estruturas metálicas (treliças, pórticos, torres de som ou luz)?","Estruturas metálicas"),
+  yn("acab","Serão usados acabamentos ou decoração que NÃO fazem parte do local (tecidos, carpetes, painéis, espumas)?","Acabamento/decoração extra"),
+  {id:"term",label:"Algum desses materiais tem tratamento termoacústico (espumas ou mantas)?",m:"Tratamento termoacústico",type:"radio",opts:SNN,show:["acab","Sim"]},
+  sec("7. Gás (GLP) e instalações elétricas"),
+  yn("glp","Haverá uso de GLP (gás de cozinha)?","GLP"),
+  {id:"glpk",label:"Gás em central ou abrigo (kg)",m:"GLP em central (kg)",num:1,show:["glp","Sim"],hint:"Ex.: 2 cilindros P-45 = 90. Não conte os P-13 de food trucks e barracas. Sem central, 0."},
+  {id:"p13",label:"Quantos botijões P-13 individuais?",m:"Botijões P-13",num:1,show:["glp","Sim"],hint:"Food trucks, barracas, carrinhos. Se não houver, 0."},
+  yn("ilum","Haverá iluminação especial ou cênica, além da que o local já possui?","Iluminação especial"),
+  yn("som","Haverá sonorização (caixas, mesa de som, banda ou DJ)?","Sonorização"),
+  yn("ger","Haverá gerador de energia?","Gerador"),
+  sec("8. Exigências específicas"),
+  yn("fogueira","Haverá festa junina com fogueira?","Fogueira"),
+  yn("avent","Haverá esportes de aventura (escalada, arvorismo, tirolesa)?","Esportes de aventura"),
+  yn("compet","Haverá competição ou exibição de carros, motos, aeronaves, rodeio, balonismo ou similar?","Competição/exibição"),
+  {id:"compp",label:"Além das pistas e arenas, haverá estruturas para o público (arquibancadas, tendas, praça de alimentação)?",m:"Estruturas para público na competição",type:"radio",opts:SNN,show:["compet","Sim"]},
+  yn("itin","É um evento itinerante (o mesmo evento em vários municípios)?","Itinerante"),
+  yn("ft","Haverá food trucks?","Food trucks"),
+  {id:"ftq",label:"Quantidade de food trucks",m:"Qtd. de food trucks",num:1,show:["ft","Sim"]},
+  {id:"ftc",label:"Haverá mais de 1 food truck concentrado em local coberto ou delimitado?",m:"Food trucks concentrados",type:"radio",opts:SN,show:["ft","Sim"]},
+  yn("piro","Haverá queima de fogos de artifício?","Fogos de artifício"),
+  {id:"pamb",label:"Ambiente da queima",m:"Ambiente dos fogos",type:"radio",opts:["Aberto / descoberto","Fechado / coberto"],show:["piro","Sim"]},
+  {id:"pcl",label:"Classe dos fogos (marque todas que se aplicam)",m:"Classe dos fogos",type:"check",opts:["Classe A","Classe B","Classe C","Classe D","Indoor","Não sei"],show:["piro","Sim"],hint:"Vem na embalagem ou é informada pela empresa que fará a queima."},
+  {id:"pconj",label:"Número de conjuntos de fogos (classe B, C ou D)",m:"Conjuntos de fogos",num:1,show:["piro","Sim"]},
+  {id:"ptub",label:"Número de tubos por conjunto",m:"Tubos por conjunto",num:1,show:["piro","Sim"]},
+  {id:"pcal",label:"Calibre dos tubos (mm)",m:"Calibre (mm)",num:1,show:["piro","Sim"]},
+  {id:"ppub",label:"Haverá público na área de queima?",m:"Público na área de queima",type:"radio",opts:SN,show:["piro","Sim"]},
+  sec("9. Observações e declaração"),
+  {id:"obs",label:"Observações",type:"area",hint:"Algo mais que devemos saber sobre o evento?"},
+  {id:"decl",label:"Declaração",m:"Declaração",type:"check",req:1,opts:["Declaro que as informações prestadas são verdadeiras e correspondem ao que está previsto para o evento."]}
+ ];
+}
+
+const esc=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function fieldHTML(f){
+  if(f.type==="sec") return `<h3 class="sec">${f.label}</h3>`;
+  const r=f.req?' <span class="req">*</span>':'';
+  const h=f.hint?`<span class="hint">${f.hint}</span>`:'';
+  const v=vals[f.id]!==undefined?vals[f.id]:(f.def||"");
+  const show=f.show?` data-show="${f.show[0]}|${esc(f.show[1])}"`:'';
+  if(f.type==="radio"||f.type==="check"){
+    const t=f.type==="radio"?"radio":"checkbox",sel=f.type==="check"?String(v).split("; "):[v];
+    return `<fieldset class="field" id="w_${f.id}"${show}><legend class="legend">${f.label}${r}</legend>${h}<div class="opts">${f.opts.map((o,i)=>`<label><input type="${t}" id="f_${f.id}_${i}" name="f_${f.id}" value="${esc(o)}" ${sel.includes(o)?"checked":""}> ${o}</label>`).join("")}</div><span class="err" id="e_${f.id}" hidden>${f.type==="check"?"Marque para continuar.":"Escolha uma opção."}</span></fieldset>`;
+  }
+  const ty={date:"date",time:"time",email:"email",tel:"tel"}[f.type]||"text";
+  const inp=f.type==="area"?`<textarea id="f_${f.id}">${esc(v)}</textarea>`:`<input id="f_${f.id}" type="${ty}" ${f.num?'inputmode="decimal"':''} value="${esc(v)}">`;
+  return `<div class="field" id="w_${f.id}"${show}><label for="f_${f.id}">${f.label}${r}</label>${h}${inp}<span class="err" id="e_${f.id}" hidden>Preencha este campo.</span></div>`;
+}
+
+function fieldsOf(s){return s.fields.concat(s.nocommon?[]:COMMON).filter(f=>f.type!=="sec")}
+function visible(f){if(!f.show)return true;const c=document.querySelector(`input[name="f_${f.show[0]}"]:checked`);return !!c&&c.value===f.show[1]}
+function refresh(){fieldsOf(cur).forEach(f=>{if(f.show)$("#w_"+f.id).hidden=!visible(f)})}
+
+function open(s,keep){
+  cur=s; vals=keep||{};
+  const tut=s.tut.length?`<div class="tut"><span><b>Antes, veja o tutorial.</b> Muitas vezes ele resolve sem precisar de atendimento.</span>${s.tut.map(k=>`<a href="${T[k][1]}" target="_blank" rel="noopener">${T[k][0]} ↗</a>`).join("")}</div>`:"";
+  const paper=s.id==="evt"?`<p class="hint">Prefere responder no papel? <a href="${T.evt[1]}" target="_blank" rel="noopener">Questionário em PDF ↗</a></p>`:"";
+  $("#form").innerHTML=`<h2>${s.title}</h2><p class="hint">${s.note}</p>${tut}${paper}<p class="hint">Campos com <span class="req">*</span> são obrigatórios. Mande tudo de uma vez: assim o quartel orienta sem precisar perguntar de novo.</p>${s.fields.concat(s.nocommon?[]:COMMON).map(fieldHTML).join("")}<div class="row"><button class="btn primary" type="button" id="go">Gerar mensagem</button></div>`;
+  $("#pick").hidden=true;$("#send").hidden=true;$("#form").hidden=false;step(2);
+  $("#form").onchange=refresh;refresh();
+  $("#go").onclick=gen;window.scrollTo(0,0);
+}
+
+function read(f){
+  if(f.type==="radio"){const c=document.querySelector(`input[name="f_${f.id}"]:checked`);return c?c.value:""}
+  if(f.type==="check")return [...document.querySelectorAll(`input[name="f_${f.id}"]:checked`)].map(c=>c.value).join("; ");
+  return ($("#f_"+f.id).value||"").trim();
+}
+function fmt(f,v){
+  if(f.type==="date"&&/^\d{4}-\d{2}-\d{2}$/.test(v)){const[y,m,d]=v.split("-");return `${d}/${m}/${y}`}
+  if(f.id==="decl")return "Sim, declaro que as informações são verdadeiras";
+  return v;
+}
+
+function gen(){
+  const all=fieldsOf(cur);let ok=true,first=null;vals={};
+  all.forEach(f=>{const vis=visible(f);vals[f.id]=read(f);const bad=vis&&f.req&&!vals[f.id];$("#e_"+f.id).hidden=!bad;if(bad){ok=false;first=first||f}});
+  if(!ok){$("#e_"+first.id).scrollIntoView({block:"center"});return}
+  const KEY={func:["tipo"],hab:["area","ppci"],multa:["ain"],re:["res"],evt:["nome","di"],oc:["doc"],edif:["ne","uso"]};
+  const kf=(KEY[cur.id]||[]).map(id=>all.find(f=>f.id===id)).filter(f=>f&&vals[f.id]);
+  const kv=kf.map(f=>{let v=fmt(f,vals[f.id]).split(" (")[0];if(f.id==="ppci")v="PPCI aprovado: "+v;if(f.id==="ain")v="Auto nº "+v;return v});
+  const quem=vals.sol||vals.rn||"";
+  const lines=[`*ASSUNTO: ${cur.title.toUpperCase()}*${kv.length?"\n*"+kv.join(" · ")+"*":""}`];
+  if(quem)lines.push(`Solicitante: ${quem}`);
+  if(!cur.fields.some(f=>f.type==="sec"))lines.push("","*Dados*");
+  cur.fields.concat(cur.nocommon?[]:COMMON).forEach(f=>{
+    if(f.id==="sol")return;
+    if(f.type==="sec"){lines.push("",`*${f.label}*`);return}
+    if(!visible(f)||!vals[f.id])return;
+    lines.push(`• ${(f.m||f.label).replace(/\?$/,"")}: ${fmt(f,vals[f.id])}`);
+  });
+  if(cur.tut.length) lines.push("","Já consultei o tutorial no catálogo.");
+  lines.push("","_Enviado pelo formulário Dados da edificação do GBM Alfredo Wagner_");
+  const msg=lines.join("\n");
+  $("#preview").textContent=msg;
+  $("#waBtn").href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  $("#afterNote").textContent=cur.after||"";$("#afterNote").hidden=!cur.after;
+  $("#form").hidden=true;$("#send").hidden=false;$("#copyMsg").hidden=true;step(3);window.scrollTo(0,0);
+}
+
+$("#copyBtn").onclick=()=>{
+  const t=$("#preview").textContent,m=$("#copyMsg");
+  const done=()=>{m.textContent="Mensagem copiada. Abra o WhatsApp do quartel e cole.";m.hidden=false};
+  try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+  function sel(){const r=document.createRange();r.selectNodeContents($("#preview"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Texto selecionado: use Copiar do celular.";m.hidden=false}
+};
+$("#editBtn").onclick=()=>open(cur,{...vals});
+open(S[0]);
+function reset(){open(S[0])}
+</script>
+
+</body>
+</html>
