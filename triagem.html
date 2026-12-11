@@ -177,6 +177,10 @@ const S = [
   note:"Este é o questionário de Evento Temporário, conforme a IN 24 (norma do Corpo de Bombeiros de SC para eventos). Com ele o quartel enquadra o evento (isento, pequeno, médio ou grande porte) e diz quais documentos serão necessários. Leva cerca de 15 minutos. Responda com o que está previsto; perguntas extras só aparecem quando você responde \"Sim\".",
   after:"Depois de enviar a mensagem, mande na mesma conversa o croqui ou fotos do local, se tiver. Quando o quartel pedir documentos, envie sempre em PDF; documentos do responsável técnico com assinatura digital.",
   fields:evtFields()},
+ {id:"edif",title:"Dados da edificação",sub:"Para o quartel indicar os sistemas de segurança exigidos",tut:[],nocommon:1,
+  note:"Com estas informações o quartel identifica quais sistemas de segurança contra incêndio (extintores, iluminação, sinalização, alarme etc.) a sua edificação precisa, conforme as normas do Corpo de Bombeiros de SC. Leva cerca de 5 minutos. Se não souber um número exato, informe o aproximado.",
+  after:"Se tiver planta, croqui ou fotos da edificação, mande na mesma conversa. Isso ajuda o quartel a responder mais rápido.",
+  fields:edifFields()},
  {id:"oc",title:"Documentos de ocorrência",sub:"Certidão ou Informe Pericial",tut:[],
   note:"Certidão de Ocorrência é o documento que comprova o atendimento do Corpo de Bombeiros e é gratuita. Informe Pericial de Incêndio é o relatório da perícia sobre a causa do incêndio e é pago: depois de localizar o documento e verificar o direito de acesso, o quartel envia a taxa e agenda a entrega após o pagamento.",
   fields:[
@@ -200,6 +204,44 @@ S.forEach(s=>{
   b.innerHTML=`<strong>${s.title}</strong><small>${s.sub}</small>`;
   b.onclick=()=>open(s);$("#grid").appendChild(b);
 });
+
+function edifFields(){
+ const SN=["Sim","Não"],SNN=["Sim","Não","Não sei"];
+ const sec=t=>({type:"sec",label:t});
+ return [
+  sec("1. Identificação"),
+  {id:"rn",label:"Seu nome",m:"Solicitante",req:1},
+  {id:"tel",label:"Telefone / WhatsApp com DDD",m:"Telefone",type:"tel",req:1},
+  {id:"papel",label:"Você é",m:"Relação com o imóvel",type:"radio",req:1,opts:["Proprietário","Inquilino / responsável pela empresa","Engenheiro ou arquiteto (responsável técnico)","Outro"]},
+  {id:"ne",label:"Nome do estabelecimento ou da edificação",m:"Nome",req:1},
+  {id:"cnpj",label:"CNPJ (se houver)",m:"CNPJ"},
+  RE, END,
+  sec("2. Uso do imóvel"),
+  {id:"uso",label:"O que funciona no imóvel?",m:"Uso principal",type:"radio",req:1,opts:["Casa (residência)","Prédio de apartamentos","Pousada, hotel ou hospedagem","Loja ou comércio","Mercado ou supermercado","Escritório, consultório ou serviço","Restaurante, bar ou lanchonete","Salão de festas, clube ou casa noturna","Igreja ou templo","Escola, creche ou curso","Academia ou ginásio","Clínica, hospital ou asilo","Indústria, oficina ou marcenaria","Depósito ou galpão de armazenagem","Estufa de fumo, silo ou galpão rural","Outro"]},
+  {id:"ativ",label:"Descreva a atividade em poucas palavras",m:"Atividade",type:"area",req:1,hint:"Ex.: loja de roupas; restaurante com 60 lugares; pousada com 12 quartos; marcenaria."},
+  {id:"mais",label:"Existe outra atividade no mesmo imóvel?",m:"Outra atividade",type:"radio",req:1,opts:SN,hint:"Ex.: loja embaixo e casa em cima; pousada com residência do dono; mercado com depósito."},
+  {id:"outra",label:"Qual a outra atividade e a área que ela ocupa (m²)?",m:"Outra atividade (qual e área)",show:["mais","Sim"],req:1},
+  {id:"sep",label:"As atividades ficam separadas por parede ou em prédios diferentes?",m:"Separação entre atividades",type:"radio",opts:["Prédios diferentes, afastados","Mesmo prédio, separadas por parede","Mesmo prédio, sem separação","Não sei"],show:["mais","Sim"]},
+  sec("3. Tamanho da edificação"),
+  {id:"area",label:"Área total construída (m²)",m:"Área total (m²)",req:1,num:1,hint:"Soma de todos os pavimentos. Só o número. Ex.: 320"},
+  {id:"pav",label:"Quantos pavimentos (andares) tem, contando o térreo?",m:"Pavimentos",req:1,num:1,hint:"Térreo = 1. Térreo e mais um andar = 2."},
+  {id:"subs",label:"Tem subsolo (andar abaixo do nível da rua) usado para alguma atividade?",m:"Subsolo ocupado",type:"radio",req:1,opts:["Não","Sim, só garagem","Sim, com outra atividade"]},
+  {id:"alt",label:"Altura aproximada do piso do último andar até o chão (m)",m:"Altura (m)",num:1,hint:"Deixe em branco se for térreo. Cada andar tem cerca de 3 m."},
+  {id:"lot",label:"Quantas pessoas podem estar no local ao mesmo tempo, no máximo?",m:"Público máximo",num:1,hint:"Clientes, hóspedes, alunos, fiéis, convidados, somados aos funcionários."},
+  {id:"func",label:"Quantos funcionários trabalham por turno?",m:"Funcionários por turno",num:1},
+  {id:"quartos",label:"Quantos quartos ou dormitórios?",m:"Dormitórios",num:1,hint:"Só para hospedagem, residências e alojamentos."},
+  sec("4. Situação e riscos"),
+  {id:"ano",label:"Quando a construção foi concluída?",m:"Construção concluída",type:"radio",req:1,opts:["Antes de novembro de 2013","Entre 2013 e fevereiro de 2020","Depois de fevereiro de 2020","Ainda em obra ou em projeto","Não sei"]},
+  {id:"ppci",label:"Já tem projeto preventivo (PPCI) aprovado no Corpo de Bombeiros?",m:"PPCI aprovado",type:"radio",req:1,opts:SNN},
+  {id:"amp",label:"Houve ou haverá ampliação da área construída?",m:"Ampliação",type:"radio",opts:SNN,hint:"Se sim, informe nas observações quanto foi ampliado e quando."},
+  {id:"gas",label:"Usa gás de cozinha (GLP)?",m:"Gás GLP",type:"radio",req:1,opts:["Não","Botijão de 13 kg (P-13)","Botijões de 45 kg (P-45)","Botijões de 90 kg ou maiores","Gás encanado da rua"]},
+  {id:"qgas",label:"Se usa botijões: quantos ficam ligados ou guardados?",m:"Quantidade de botijões",num:1},
+  {id:"risc",label:"Existe no local (marque o que houver)",m:"Riscos no local",type:"check",opts:["Piscina","Revenda ou depósito de botijões de gás","Tanque ou tambores de combustível, tinta ou solvente","Carregador de carro elétrico","Caldeira","Cozinha industrial com coifa","Fogos de artifício ou explosivos","Nenhum destes"]},
+  {id:"me",label:"A empresa é microempresa (ME) ou empresa de pequeno porte (EPP)?",m:"ME ou EPP",type:"radio",opts:SNN},
+  {id:"obs",label:"Observações",type:"area",hint:"Algo mais que o quartel deve saber?"},
+  {id:"decl",label:"Declaração",m:"Declaração",type:"check",req:1,opts:["Declaro que as informações prestadas são verdadeiras."]}
+ ];
+}
 
 function evtFields(){
  const SN=["Sim","Não"],SNN=["Sim","Não","Não sei"];
@@ -335,7 +377,7 @@ function gen(){
   const all=fieldsOf(cur);let ok=true,first=null;vals={};
   all.forEach(f=>{const vis=visible(f);vals[f.id]=read(f);const bad=vis&&f.req&&!vals[f.id];$("#e_"+f.id).hidden=!bad;if(bad){ok=false;first=first||f}});
   if(!ok){$("#e_"+first.id).scrollIntoView({block:"center"});return}
-  const KEY={func:["tipo"],hab:["area","ppci"],multa:["ain"],re:["res"],evt:["nome","di"],oc:["doc"]};
+  const KEY={func:["tipo"],hab:["area","ppci"],multa:["ain"],re:["res"],evt:["nome","di"],oc:["doc"],edif:["ne","uso"]};
   const kf=(KEY[cur.id]||[]).map(id=>all.find(f=>f.id===id)).filter(f=>f&&vals[f.id]);
   const kv=kf.map(f=>{let v=fmt(f,vals[f.id]).split(" (")[0];if(f.id==="ppci")v="PPCI aprovado: "+v;if(f.id==="ain")v="Auto nº "+v;return v});
   const quem=vals.sol||vals.rn||"";
@@ -364,6 +406,7 @@ $("#copyBtn").onclick=()=>{
   function sel(){const r=document.createRange();r.selectNodeContents($("#preview"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Texto selecionado: use Copiar do celular.";m.hidden=false}
 };
 $("#editBtn").onclick=()=>open(cur,{...vals});
+(function(){const h=location.hash.replace('#','');const map={edificacao:'edif',evento:'evt'};const id=map[h]||h;const s=S.find(x=>x.id===id);if(s)open(s)})();
 function reset(){cur=null;$("#form").hidden=true;$("#send").hidden=true;$("#pick").hidden=false;step(1);window.scrollTo(0,0)}
 </script>
 
