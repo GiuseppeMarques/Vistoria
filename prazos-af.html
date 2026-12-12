@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prazos de AF · CBMSC</title>
+<meta name="theme-color" content="#8f1d1d">
+<style>
+:root{--red:#8f1d1d;--ink:#1d1d1f;--mut:#5f6368;--bg:#f4f1ee;--card:#fff;--line:#e3ddd6;--ok:#1e6b3a;--okbg:#e6f3ea;--warn:#8a5a00;--warnbg:#fff4dc;--bad:#a11d1d;--badbg:#fde7e5}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:var(--red);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+header svg{width:38px;height:38px;flex:none}header h1{font-size:17px;margin:0}header small{opacity:.8;display:block;font-size:12px}
+nav{display:flex;gap:4px;background:#6e1515;padding:0 10px;position:sticky;top:62px;z-index:4;overflow-x:auto}
+nav button{background:none;border:0;color:#f3d6d6;padding:10px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:#fff;border-bottom-color:#ffb43a;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:14px;display:none;grid-template-columns:380px 1fr;gap:14px}main.on{display:grid}
+main.one{grid-template-columns:1fr}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.form label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+.form input,.form select{width:100%;padding:9px;border:1px solid #cfc7bf;border-radius:7px;font-size:15px;background:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q{background:#f2f0ed;border-radius:8px;padding:8px 10px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.sn{display:flex;gap:4px;flex:none}.sn button{border:1px solid #bbb;background:#fff;padding:5px 11px;border-radius:6px;cursor:pointer;font-size:13px}
+.sn button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.hint{font-size:12px;color:var(--mut);margin-top:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:8px;font-size:14px;cursor:pointer}.btn.sec{background:#fff;color:var(--red);border:1px solid var(--red)}
+.banner{border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14px}
+.banner.w{background:var(--warnbg);color:#5a3b00}.banner.i{background:#eef2f7;color:#24364d}.banner.b{background:var(--badbg);color:#6b1010}.banner.o{background:var(--okbg);color:#123d22}
+h2{font-size:16px;margin:4px 0 8px}h3{font-size:15px;margin:0 0 4px}
+.it{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;background:#fbfaf8}
+.it .x{float:right;border:0;background:none;color:var(--red);font-size:20px;cursor:pointer}
+.res{border:1px solid var(--line);border-left:5px solid #9aa0a6;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+.res.ok{border-left-color:var(--ok)}.res.w{border-left-color:#d08b00}.res.b{border-left-color:var(--bad)}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.3px;margin-left:6px}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-w{background:var(--warnbg);color:var(--warn)}.t-b{background:var(--badbg);color:var(--bad)}.t-v{background:var(--badbg);color:var(--bad)}
+.rf{color:var(--mut);font-size:12.5px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px;margin-top:6px}.dl b{white-space:nowrap}
+table.nx{width:100%;border-collapse:collapse;font-size:13.5px}table.nx td,table.nx th{border-top:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}table.nx th{font-size:12px;color:var(--mut)}
+table.nx select{padding:5px;font-size:13px;border:1px solid #cfc7bf;border-radius:6px;width:100%}
+.big{font-size:22px;font-weight:700}
+.man p,.man li,.man td{text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.5}.man h3{margin:16px 0 6px;color:var(--red)}.man td:first-child{text-align:left;width:32%}
+.empty{color:var(--mut);text-align:center;padding:30px 10px}
+#flash{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:30;max-width:90%;font-size:14px}
+@media print{header,nav,.form,.btns,.noprint{display:none!important}main{display:none!important}main.on{display:block!important;padding:0}.card{border:0}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 64 64"><path d="M32 3 7 12v18c0 15 10 26 25 31 15-5 25-16 25-31V12Z" fill="#fff"/><path d="M32 8 12 15v15c0 12 8 21 20 26 12-5 20-14 20-26V15Z" fill="#8f1d1d"/><circle cx="32" cy="31" r="12" fill="none" stroke="#ffb43a" stroke-width="3.5"/><path d="M32 23v8l6 4" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+<div><h1>Prazos de AF · CBMSC</h1><small>IN 1 Parte 1 e IN 2 (2024) · versão 1 · estimativa para conferência</small></div>
+</header>
+<nav><button data-t="af" class="on">Prazo da AF</button><button data-t="mu">Multa</button><button data-t="rc">Recursos e outros prazos</button><button data-t="man">Manual</button></nav>
+
+<!-- ===== PRAZO DA AF ===== -->
+<main class="on" id="t-af">
+<section class="card form">
+<h2>Dados da AF</h2>
+<label>Data da ciência (recebimento do auto)</label><input id="cien" type="date">
+<div class="hint">O prazo conta do recebimento pelo responsável ou preposto (IN 1 P1, art. 137). Na ciência eletrônica, vale o dia do primeiro acesso ao e-SCI após a inserção do auto (IN 2, art. 13, § 1º).</div>
+<label>Situação da edificação</label><select id="sit"><option value="nova">Nova</option><option value="recente">Recente</option><option value="exist">Existente</option></select>
+<div class="hint">Classificação da IN 5. Só a existente pode ter até 4 anos para executar os sistemas.</div>
+<div class="q"><span>Imóvel público (licitação)?</span><span class="sn" data-k="pub"></span></div>
+<h2 style="margin-top:16px">Itens do cronograma</h2>
+<div id="itens"></div>
+<div class="btns" style="margin-top:6px"><button class="btn sec" id="add">+ Item</button></div>
+<div class="btns"><button class="btn" id="pdf">PDF</button><button class="btn" id="wa" style="background:#1e6b3a">WhatsApp</button><button class="btn sec" id="cop">Copiar resumo</button><button class="btn sec" id="limpar">Limpar</button></div>
+</section>
+<section class="card" id="out"></section>
+</main>
+
+<!-- ===== MULTA ===== -->
+<main id="t-mu">
+<section class="card form">
+<h2>Sistemas irregulares</h2>
+<div class="hint">Marque a situação de cada sistema irregular constatado. A soma dos índices é o coeficiente que define a gravidade (IN 2, art. 22 e Anexo A, Tabela 1). Várias irregularidades no mesmo ato geram uma única multa (art. 28).</div>
+<div style="overflow-x:auto"><table class="nx" id="tsis"></table></div>
+<h2 style="margin-top:16px">Outras infrações</h2>
+<select id="outra"><option value="">Nenhuma (só sistemas)</option></select>
+<h2 style="margin-top:16px">Estimativa do valor (Anexo B)</h2>
+<div class="row2"><div><label>Área total At (m²)</label><input id="at" type="number" min="1" step="any"></div><div><label>Área ocupada Ao (m²)</label><input id="ao" type="number" min="0" step="any"></div></div>
+<div class="row2"><div><label>Altura Ht (m)</label><input id="ht" type="number" min="0" step="any"></div><div><label>População exposta Pe</label><input id="pe" type="number" min="0" step="1"></div></div>
+<label>Carga de incêndio (classe)</label><select id="ri"><option value="1">Desprezível</option><option value="1.2">Baixa</option><option value="1.5" selected>Média</option><option value="2">Alta</option><option value="4">Altíssima</option></select>
+<label>Ocupação (divisão)</label><select id="fo"></select>
+<div class="q"><span>Embaraço à atuação do CBMSC?</span><span class="sn" data-m="emb"></span></div>
+<div class="q"><span>Má-fé?</span><span class="sn" data-m="mf"></span></div>
+<div class="q"><span>Maus antecedentes (5 anos)?</span><span class="sn" data-m="ant"></span></div>
+<div class="q"><span>Bons antecedentes (atenuante)?</span><span class="sn" data-m="bom"></span></div>
+<label>Fator de reajuste anual (FRA)</label><input id="fra" type="number" min="0" step="any" value="1">
+<div class="hint">Acumulado do IPCA desde a Lei 18.284/2021, atualizado todo janeiro (IN 2, art. 41). Confirme o valor vigente com a SSCI; com 1 o resultado fica abaixo do real.</div>
+</section>
+<section class="card" id="mout"></section>
+</main>
+
+<!-- ===== RECURSOS ===== -->
+<main id="t-rc">
+<section class="card form">
+<h2>Calcular data</h2>
+<label>Prazo</label><select id="rtipo"></select>
+<label>Data de início (recebimento ou decisão)</label><input id="rdata" type="date">
+<div class="hint">Dias úteis: conta a partir do primeiro dia útil seguinte, descartando sábados, domingos e feriados nacionais (IN 2, art. 75). Feriados municipais e pontos facultativos não entram: confira.</div>
+</section>
+<section class="card" id="rout"></section>
+</main>
+
+<!-- ===== MANUAL ===== -->
+<main id="t-man" class="one"><section class="card man"><h2>Manual do app Prazos de AF</h2>
+<p class="rf">Versão 1 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: IN 1 Parte 1 e IN 2 do CBMSC (2024)</p>
+<h3>1. Finalidade</h3>
+<p>O app indica os prazos máximos que podem constar no cronograma do auto de fiscalização (AF), até quando cabem prorrogações, o que acontece se o prazo vencer, a gravidade e a estimativa do valor da multa e os prazos de recurso. Não depende dos dados da edificação, exceto três informações: situação (nova, recente ou existente), se o sistema é vital e se o imóvel é público. O resultado é estimativa para conferência; a decisão do prazo é do SSCI.</p>
+<h3>2. Aba Prazo da AF</h3>
+<ol>
+<li>Informe a <b>data da ciência</b>: o dia em que o responsável ou preposto recebeu o auto. Na ciência eletrônica, é o dia do primeiro acesso ao e-SCI depois da inserção do auto.</li>
+<li>Escolha a <b>situação da edificação</b> e diga se o imóvel é <b>público</b>.</li>
+<li>Para cada exigência, crie um <b>item</b> e escolha o tipo: executar sistemas do PPCI, corrigir sistemas apontados em vistoria, apresentar PPCI, solicitar habite-se, RPCI, vistoria de funcionamento, documentos, irregularidade advertida ou antissucção de piscina.</li>
+<li>Marque <b>sistema vital</b> quando o sistema tiver (V) no Anexo B da IN 1 Parte 2. O app de Preventivos mostra essa etiqueta.</li>
+<li>Na execução de sistemas em edificação existente, marque <b>necessidade justificada</b> para liberar o prazo de até 4 anos.</li>
+<li>Se já houver prazo concedido, informe dias ou meses, prorrogações já dadas e dias suspensos (pedido em análise). O app mostra o vencimento, os dias restantes e até quando pedir prorrogação.</li>
+</ol>
+<table class="nx">
+<tr><td><b>Sistema vital</b></td><td>120 dias; mais 120 só se comprovadamente inexequível; imóvel público pode ampliar por licitação (IN 1 P1, arts. 136 e 138).</td></tr>
+<tr><td><b>Etapas do cronograma</b></td><td>PPCI, execução, habite-se e correções de vistoria: até 2 anos cada; prorrogações quantas forem necessárias dentro dos 2 anos e uma única final de até 1 ano (arts. 135 e 138).</td></tr>
+<tr><td><b>Existente, execução</b></td><td>Até 4 anos com justificativa (art. 136, § 3º). Se a prorrogação de 1 ano se soma, a IN não diz: confirmar com a SSCI.</td></tr>
+<tr><td><b>RPCI, funcionamento, documentos</b></td><td>Sem teto na IN; prazo a critério do SSCI.</td></tr>
+<tr><td><b>Antissucção de piscina</b></td><td>30 dias, improrrogável; descumprido, interdição (IN 2, art. 55, II).</td></tr>
+</table>
+<p>A contagem é feita em dias corridos a partir do dia seguinte à ciência. É um critério do app: a IN 1 só diz que o prazo conta do recebimento. Os botões PDF, WhatsApp e Copiar resumo levam o quadro de prazos.</p>
+<h3>3. Aba Multa</h3>
+<p>Marque cada sistema irregular como deficiente, inoperante ou inexistente. O app soma os índices da Tabela 1 do Anexo A da IN 2 e indica a gravidade: até 0,3 levíssima; 0,4 a 0,8 leve; 0,9 a 1,5 média; 1,6 a 2,0 grave; acima de 2,0 gravíssima. Para infrações que não são de sistema (não pedir habite-se, superlotação, obstruir vistoria etc.), use a lista Outras infrações.</p>
+<p>Para estimar o valor, informe área total, área ocupada, altura, população exposta, carga de incêndio, ocupação, agravantes e atenuantes e o fator de reajuste anual (FRA). O app aplica a fórmula do Anexo B e ajusta o resultado à faixa da gravidade (art. 35). O FRA muda todo janeiro: confirme o valor com a SSCI, porque com FRA 1 a estimativa fica abaixo do real.</p>
+<h3>4. Aba Recursos e outros prazos</h3>
+<p>Escolha o prazo e a data de início. Os prazos em dias úteis começam no primeiro dia útil seguinte e descartam fins de semana e feriados nacionais (IN 2, art. 75). Feriados municipais e pontos facultativos não entram. A tabela no fim da aba reúne recursos (ordinário, especial, extraordinário e suspensão de interdição), julgamentos, pagamento da multa, prazo de 180 dias após a multa, recurso técnico, pareceres, funcionamento após habite-se, validade do atestado e reincidência.</p>
+<h3>5. Cuidados</h3>
+<ul>
+<li>O prazo máximo é teto, não direito: o SSCI define o prazo pela complexidade, risco, custo e licitação (IN 1 P1, art. 135, § 5º).</li>
+<li>Prorrogação só com pedido fundamentado no e-SCI antes do vencimento; negada, não cabe novo pedido para o mesmo item.</li>
+<li>Pontos em que a IN não é clara aparecem em faixa amarela.</li>
+<li>O app não guarda dados: ao fechar, o preenchimento se perde. Use PDF ou Copiar resumo para registrar.</li>
+</ul>
+<div class="btns noprint"><button class="btn" onclick="window.print()">Imprimir / PDF do manual</button></div></section></main>
+
+<div id="flash"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function flash(t){const e=$('flash');e.textContent=t;e.style.display='block';clearTimeout(flash.t);flash.t=setTimeout(()=>e.style.display='none',3000)}
+// ---------- datas ----------
+const D0=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const br=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'';
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addY=(d,n)=>{const x=new Date(d);x.setFullYear(x.getFullYear()+n);if(x.getDate()!==d.getDate())x.setDate(0);return x};
+const diff=(a,b)=>Math.round((b-a)/864e5);
+const hoje=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+function pascoa(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+const FER={};function feriados(y){if(FER[y])return FER[y];const s=new Set(['01-01','04-21','05-01','09-07','10-12','11-02','11-15','11-20','12-25'].map(x=>y+'-'+x));s.add(iso(addD(pascoa(y),-2)));return FER[y]=s}
+const util=d=>{const w=d.getDay();return w!==0&&w!==6&&!feriados(d.getFullYear()).has(iso(d))};
+function addUteis(d,n){let x=new Date(d),c=0;while(c<n){x=addD(x,1);if(util(x))c++}return x}
+// ---------- Prazo da AF ----------
+const ETAPAS=[
+ {k:'exec',t:'Executar sistemas previstos no PPCI/RPCI',ref:'IN 1 P1, art. 135, § 1º, II',cron:true,vit:true,multa:'Gravidade pelo coeficiente dos sistemas (IN 2, arts. 23 a 27): use a aba Multa.'},
+ {k:'corr',t:'Corrigir sistemas apontados em vistoria (inexistentes, inoperantes ou deficientes)',ref:'IN 1 P1, art. 135, § 1º, IV',cron:true,vit:true,multa:'Gravidade pelo coeficiente dos sistemas (IN 2, arts. 23 a 27): use a aba Multa.'},
+ {k:'ppci',t:'Apresentar PPCI',ref:'IN 1 P1, art. 135, § 1º, I',cron:true,multa:'Multa leve, R$ 500 a R$ 5.000 (IN 2, art. 24, II, a).'},
+ {k:'hab',t:'Solicitar vistoria de habite-se',ref:'IN 1 P1, art. 135, § 1º, III',cron:true,multa:'Multa leve, R$ 500 a R$ 5.000 (IN 2, art. 24, II, c).'},
+ {k:'rpci',t:'Solicitar RPCI',ref:'IN 2, art. 5º, § 2º, II, b',multa:'Multa leve, R$ 500 a R$ 5.000 (IN 2, art. 24, II, b).'},
+ {k:'func',t:'Solicitar vistoria de funcionamento',ref:'IN 2, art. 5º, § 2º, II, d',multa:'Multa levíssima, R$ 500 fixo (IN 2, art. 23, II).'},
+ {k:'doc',t:'Apresentar documentos ou laudos (NSCI ou estrutural)',ref:'IN 2, art. 5º, § 2º, II, e',multa:'Multa leve, R$ 500 a R$ 5.000 (IN 2, art. 24, II, d).'},
+ {k:'adv',t:'Sanar irregularidade advertida (art. 19 da IN 2)',ref:'IN 2, art. 19, § 2º',multa:'Multa leve, R$ 500 a R$ 5.000 (IN 2, art. 24, II, d, i).'},
+ {k:'antis',t:'Instalar sistema antissucção em piscina',ref:'IN 2, art. 55, II',multa:'Interdição do imóvel (IN 2, art. 55, II).'}];
+const ST={pub:false};let IT=[];
+const novoIt=()=>({et:'exec',desc:'',vital:false,just:false,conc:'',un:'d',pr:'',su:''});
+function snInit(sel,obj,cb){document.querySelectorAll(sel).forEach(sp=>{const k=sp.dataset.k||sp.dataset.m;sp.innerHTML='<button data-v="1">Sim</button><button data-v="0" class="on">Não</button>';sp.onclick=e=>{if(!e.target.dataset.v)return;obj[k]=e.target.dataset.v==='1';sp.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));cb()}})}
+function drawIt(){$('itens').innerHTML=IT.map((o,i)=>{const E=ETAPAS.find(e=>e.k===o.et);return'<div class="it">'+(IT.length>1?'<button class="x" data-i="'+i+'">×</button>':'')+'<label>Item '+(i+1)+': exigência</label><select data-i="'+i+'" data-f="et">'+ETAPAS.map(e=>'<option value="'+e.k+'"'+(e.k===o.et?' selected':'')+'>'+esc(e.t)+'</option>').join('')+'</select>'+
+ '<label>Descrição (opcional)</label><input data-i="'+i+'" data-f="desc" value="'+esc(o.desc)+'" placeholder="ex.: instalar iluminação de emergência">'+
+ (E.vit?'<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" style="width:auto" data-i="'+i+'" data-f="vital"'+(o.vital?' checked':'')+'> Sistema vital (marcado com V no Anexo B da IN 1 P2)</label>':'')+
+ (o.et==='exec'&&$('sit').value==='exist'&&!o.vital?'<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" style="width:auto" data-i="'+i+'" data-f="just"'+(o.just?' checked':'')+'> Necessidade justificada (prazo de até 4 anos)</label>':'')+
+ '<div class="row2"><div><label>Prazo concedido</label><input type="number" min="0" step="1" data-i="'+i+'" data-f="conc" value="'+esc(o.conc)+'" placeholder="opcional"></div><div><label>Unidade</label><select data-i="'+i+'" data-f="un"><option value="d"'+(o.un==='d'?' selected':'')+'>dias</option><option value="m"'+(o.un==='m'?' selected':'')+'>meses</option></select></div></div>'+
+ '<div class="row2"><div><label>Prorrogações já dadas (dias)</label><input type="number" min="0" step="1" data-i="'+i+'" data-f="pr" value="'+esc(o.pr)+'"></div><div><label>Dias suspensos (pedido em análise)</label><input type="number" min="0" step="1" data-i="'+i+'" data-f="su" value="'+esc(o.su)+'"></div></div></div>'}).join('');
+ $('itens').querySelectorAll('[data-f]').forEach(el=>{const h=()=>{const o=IT[+el.dataset.i],f=el.dataset.f;o[f]=el.type==='checkbox'?el.checked:el.value;if(f==='et'||f==='vital'){if(f==='et'&&!ETAPAS.find(e=>e.k===o.et).vit)o.vital=false;drawIt()}calc()};el.oninput=el.onchange=h});
+ $('itens').querySelectorAll('.x').forEach(b=>b.onclick=()=>{IT.splice(+b.dataset.i,1);drawIt();calc()})}
+function itemCalc(o,c){const E=ETAPAS.find(e=>e.k===o.et),sit=$('sit').value,r={E,o,lin:[],avis:[],txt:[]};
+ // prazo máximo inicial e teto com prorrogações
+ if(o.et==='antis'){r.maxIni=addD(c,30);r.maxIniTx='30 dias, improrrogável';r.ref='IN 2, art. 55, II';r.teto=r.maxIni;r.tetoTx='não cabe prorrogação';}
+ else if(o.vital){r.maxIni=addD(c,120);r.maxIniTx='120 dias (sistema vital)';r.ref='IN 1 P1, art. 136, parágrafo único';r.prDentro=null;r.teto=addD(c,240);r.tetoTx='+120 dias, só se comprovadamente inexequível (art. 138, § 4º)'+(ST.pub?'; imóvel público pode ter ampliação por licitação comprovada (art. 138, § 5º)':'');r.avis.push('Sistemas vitais entram no primeiro cronograma (art. 136, § 2º). Não cabe atestado de regularização antes da instalação total, salvo edificação existente com 50% dos vitais instalados (IN 1 P2, art. 25, III; IN 5, art. 21, V).');}
+ else if(E.cron){const q4=o.et==='exec'&&sit==='exist'&&o.just;r.maxIni=addY(c,q4?4:2);r.maxIniTx=q4?'4 anos (existente, justificado)':'2 anos por etapa';r.ref=q4?'IN 1 P1, art. 136, § 3º':'IN 1 P1, art. 135';
+  if(q4){r.teto=r.maxIni;r.tetoTx='quantas forem necessárias dentro dos 4 anos; prorrogação final de 1 ano: ver aviso';r.avis.push('A IN não deixa claro se a prorrogação única de 1 ano (art. 138, § 3º) se soma aos 4 anos. Confirme com a SSCI antes de conceder além de '+br(r.maxIni)+'.');r.teto2=addY(c,5)}
+  else{r.prDentro=addY(c,2);r.teto=addY(c,3);r.tetoTx='prorrogações quantas forem necessárias até 2 anos; depois, uma única de até 1 ano, justificada (art. 138, §§ 2º e 3º)'}
+  if(o.et==='exec'&&sit==='exist'&&!o.just&&!o.vital)r.avis.push('Edificação existente: com justificativa, a execução pode ir a 4 anos (art. 136, § 3º). Marque "necessidade justificada" se for o caso.')}
+ else{r.maxIni=null;r.maxIniTx='sem teto na IN: a critério do SSCI, pelo risco e complexidade';r.ref='IN 1 P1, art. 136; IN 2, art. 9º, § 1º';r.tetoTx='prorrogação pedida antes do vencimento (IN 2, art. 9º, § 2º)'}
+ // vencimento atual
+ const n=parseInt(o.conc);if(!isNaN(n)&&n>0){let v=o.un==='m'?(()=>{const x=new Date(c);x.setMonth(x.getMonth()+n);return x})():addD(c,n);const pr=parseInt(o.pr)||0,su=parseInt(o.su)||0;v=addD(v,pr+su);r.venc=v;r.base=o.un==='m'?n+' meses':n+' dias';r.pr=pr;r.su=su;
+  const vSemSu=addD(v,-su);if(r.maxIni&&!(pr>0)&&vSemSu>r.maxIni)r.avis.push('O prazo concedido passa do máximo inicial ('+br(r.maxIni)+').');
+  if(r.teto&&vSemSu>r.teto&&!r.teto2)r.avis.push('Com as prorrogações, o prazo passa do teto ('+br(r.teto)+').');
+  const d=diff(hoje(),v);r.rest=d}
+ return r}
+function calc(){const out=$('out'),c=D0($('cien').value);if(!c){out.innerHTML='<div class="empty">Informe a data da ciência para calcular.</div>';window._t='';return}
+ const T=['*Prazos da AF (CBMSC)*','Ciência: '+br(c)+' · Edificação '+$('sit').selectedOptions[0].text.toLowerCase()+(ST.pub?' · imóvel público':''),''];
+ let H='<h2>Prazos por item</h2><div class="rf">Ciência em '+br(c)+'. Contagem em dias corridos a partir do dia seguinte à ciência (critério do app; a IN 1 só diz que conta do recebimento, art. 137).</div>';
+ IT.forEach((o,i)=>{const r=itemCalc(o,c),E=r.E;let cls='res',tag='';
+  if(r.venc!=null){if(r.rest<0){cls+=' b';tag='<span class="tag t-b">vencido há '+(-r.rest)+' dias</span>'}else if(r.rest<=30){cls+=' w';tag='<span class="tag t-w">vence em '+r.rest+' dias</span>'}else{cls+=' ok';tag='<span class="tag t-ok">'+r.rest+' dias restantes</span>'}}
+  H+='<div class="'+cls+'"><h3>'+(i+1)+'. '+esc(o.desc||E.t)+(o.vital?'<span class="tag t-v">vital</span>':'')+tag+'</h3>'+(o.desc?'<div class="rf">'+esc(E.t)+'</div>':'')+'<div class="dl">';
+  H+='<b>Prazo máximo</b><span>'+esc(r.maxIniTx)+(r.maxIni?': até <b>'+br(r.maxIni)+'</b>':'')+' <span class="rf">('+r.ref+')</span></span>';
+  if(r.prDentro)H+='<b>Prorrogações</b><span>quantas forem necessárias, sempre até <b>'+br(r.prDentro)+'</b> (2 anos)</span><b>Prorrogação final</b><span>uma única, até <b>'+br(r.teto)+'</b>, com justificativa (art. 138, § 3º)</span>';
+  else H+='<b>Prorrogação</b><span>'+esc(r.tetoTx)+(r.teto&&r.teto!==r.maxIni?': até <b>'+br(r.teto)+'</b>':'')+'</span>';
+  if(r.venc)H+='<b>Vencimento atual</b><span><b>'+br(r.venc)+'</b> <span class="rf">('+r.base+(r.pr?' + '+r.pr+' dias de prorrogação':'')+(r.su?' + '+r.su+' dias suspensos':'')+')</span></span><b>Pedir prorrogação</b><span>até '+br(addD(r.venc,-1))+', pelo e-SCI, antes do vencimento (art. 138, § 1º)</span>';
+  H+='<b>Se não cumprir</b><span>'+esc(E.multa)+'</span></div>';
+  r.avis.forEach(a=>H+='<div class="banner w">'+esc(a)+'</div>');H+='</div>';
+  T.push((i+1)+'. '+(o.desc||E.t)+(o.vital?' [vital]':''));T.push('   Máximo: '+r.maxIniTx+(r.maxIni?' (até '+br(r.maxIni)+')':''));if(r.prDentro)T.push('   Prorrogações até '+br(r.prDentro)+'; prorrogação final até '+br(r.teto));else if(r.teto&&r.teto!==r.maxIni)T.push('   Prorrogação até '+br(r.teto));if(r.venc)T.push('   Vencimento: '+br(r.venc)+' (pedir prorrogação antes desta data)')});
+ H+='<h2 style="margin-top:16px">Regras gerais</h2><ul class="rf" style="font-size:13.5px;color:var(--ink)">'+
+ '<li>O máximo é teto, não direito: o SSCI define o prazo pela complexidade, risco, custo e licitação (IN 1 P1, art. 135, § 5º). O responsável e o RT podem propor cronograma justificado (§ 6º).</li>'+
+ '<li>Prorrogação: pedido fundamentado no e-SCI antes do vencimento; decide o chefe do SSCI ou BM delegado; o prazo fica suspenso até a decisão; negada, não cabe novo pedido para o mesmo item (art. 138, §§ 1º, 6º e 7º).</li>'+
+ '<li>Sem PPCI: a AF pede o projeto e os sistemas vitais; os demais sistemas só depois da aprovação, com prazo por sistema (art. 135, nota 14).</li>'+
+ '<li>Descumprido o prazo: multa (IN 2, art. 20, I), com novo prazo de até 180 dias para sanar (art. 30). Vencido o prazo da multa sem sanar, não cabe novo atestado de regularização (IN 1 P1, art. 130, § 2º) e pode haver cassação (IN 2, art. 63, III). Vitais não sanados no PAI caracterizam grave risco e permitem interdição (IN 2, art. 56, V).</li></ul>';
+ H+='<p class="rf" style="margin-top:12px">Estimativa para conferência. A decisão do prazo é do SSCI. Textos das INs do CBMSC vigentes (2024).</p>';
+ out.innerHTML=H;T.push('','_Estimativa para conferência. GBM Alfredo Wagner._');window._t=T.join('\n')}
+// ---------- Multa ----------
+const SIS=[['Isolamento de risco',.3,.3,.9],['Acesso de viaturas',.3,.3,.9],['Compartimentação (horizontal e/ou vertical)',.9,1.6,2.2],['Controle de materiais de acabamento (CMAR)',.4,.4,1.6],['Saídas de emergência',.4,1.6,2.2],['Pressurização de escadas',1,2,2.2],['Elevador de emergência',.9,1.6,2.2],['Brigada de incêndio',.9,1.2,1.5],['Iluminação de emergência',.1,.4,.9],['Sinalização de emergência',.1,.4,.9],['Alarme de incêndio',.6,1.6,2.2],['Detecção automática',.6,1.6,2.2],['Extintores',.1,.4,.9],['Hidráulico preventivo',.9,1.6,2.2],['Chuveiros automáticos',.9,1.6,2.2],['Água nebulizada',.9,1.6,2.2],['Espuma',.9,1.6,2.2],['Gases limpos e CO₂',.9,1.6,2.2],['Plano de emergência e gerenciamento de riscos',.4,.4,.9],['Controle de fumaça',.9,1.6,2.2],['Controle e registro de público',.9,.9,1.6],['Gás combustível (GLP e GN)',.4,.8,1.6],['Instalações elétricas',.1,.4,.9],['Medidas de segurança para piscinas',.1,.4,.9],['Antiaprisionamento em piscinas',.3,.9,1.6],['Controle de temperatura',.1,.4,.9],['Controle de pós',.1,.4,.9],['Proteção estrutural',.4,.4,.9],['Cozinhas industriais',.1,.4,.9],['Silos',.1,.4,.9],['Produtos perigosos',.4,.9,1.6]];
+const GRAD={lev:['Levíssima',.5,500,500,'art. 23'],leve:['Leve',1,500,5000,'art. 24'],med:['Média',2,1000,10000,'art. 25'],grav:['Grave',4,2000,20000,'art. 26'],gg:['Gravíssima',8,4000,40000,'art. 27']};
+const OUTRAS=[['func','Não solicitar vistoria de funcionamento no prazo','lev','art. 23, II'],['ppci','Não apresentar PPCI no prazo','leve','art. 24, II, a'],['rpci','Não solicitar RPCI no prazo','leve','art. 24, II, b'],['hab','Não solicitar habite-se no prazo','leve','art. 24, II, c'],['doc','Não apresentar documentos ou laudos no prazo','leve','art. 24, II, d'],['evp','Evento de pequeno porte sem autorização','leve','art. 24, III'],['obra','Construir, reformar ou ampliar sem processo no CBMSC','med','art. 25, V'],['rt','RT executar sistemas em desacordo com o PPCI','med','art. 25, VI'],['porta','Portas de emergência trancadas ou obstruídas','med','art. 25, VII'],['evm','Evento de médio porte sem autorização','med','art. 25, VIII'],['habsem','Habitar sem habite-se','grav','art. 26, II'],['evg','Evento de grande porte sem autorização','grav','art. 26, IV'],['burla','Burlar ou tentar burlar a fiscalização','gg','art. 27, II'],['viol','Violar imóvel interditado ou embargado','gg','art. 27, IV'],['super','Superlotação','gg','art. 27, V'],['obst','Impedir ou obstruir vistoria','gg','art. 27, VII'],['falsa','Informação inverídica em autodeclaração','gg','art. 27, VIII']];
+const FO={'1':'A-2 C-1 C-3 D-1 D-2 E-3 F-9 F-10 G-1 H-1 H-3 H-4 H-6 I-1 J-1 K-1 K-2 M-1 M-3 M-4 M-6 M-7 M-8 M-11','1.5':'A-1 A-3 B-1 B-2 D-3 D-4 E-1 E-4 G-2 G-4','1.8':'F-1 F-2 F-3 F-4 F-8 I-2 J-2 L-1 M-5 M-9 M-10','2':'C-2 E-2 E-5 E-6 F-5 F-6 F-7 G-3 G-5 H-2 H-5 I-3 J-3 L-2 M-2','3':'J-4 L-3','5':'F-11'};
+const MS={emb:false,mf:false,ant:false,bom:false};
+function gradCoef(c){c=Math.round(c*10)/10;if(c<=.3)return'lev';if(c<=.8)return'leve';if(c<=1.5)return'med';if(c<=2)return'grav';return'gg'}
+function multa(){let coef=0;const sel=[];document.querySelectorAll('#tsis select').forEach(s=>{if(s.value!==''){const v=SIS[+s.dataset.i][+s.value];coef+=v;sel.push(SIS[+s.dataset.i][0]+' ('+['','deficiente','inoperante','inexistente'][+s.value]+', '+String(v).replace('.',',')+')')}});
+ coef=Math.round(coef*10)/10;const ou=OUTRAS.find(x=>x[0]===$('outra').value);let H='',g=null,base='';
+ if(sel.length){g=gradCoef(coef);base='o coeficiente '+String(coef).replace('.',',')+' ('+GRAD[g][4]+')'}
+ if(ou){const g2=ou[2];if(!g||Object.keys(GRAD).indexOf(g2)>Object.keys(GRAD).indexOf(g)){g=g2;base='a infração "'+ou[1].toLowerCase()+'" ('+ou[3]+')'}}
+ if(!g){$('mout').innerHTML='<div class="empty">Marque os sistemas irregulares ou escolha a infração.</div>';return}
+ const G=GRAD[g];H+='<h2>Gravidade</h2><div class="big" style="color:var(--bad)">Multa '+G[0].toLowerCase()+'</div><div class="rf">Definida pelo '+esc(base).replace(/^o /,'').replace(/^a infração/,'enquadramento na infração')+'.</div>';
+ if(sel.length)H+='<div class="res"><b>Sistemas considerados</b><ul style="margin:4px 0 0 18px;padding:0">'+sel.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="rf">Faixas do coeficiente: até 0,3 levíssima; 0,4 a 0,8 leve; 0,9 a 1,5 média; 1,6 a 2,0 grave; acima de 2,0 gravíssima (IN 2, arts. 23 a 27).</div></div>';
+ if(sel.length&&ou)H+='<div class="banner w">Há infração de sistemas e outra infração no mesmo ato: as penalidades de infrações diferentes são cumulativas (IN 2, art. 16). O app mostrou a mais grave; calcule cada uma separadamente.</div>';
+ const max=(g==='gg'&&(MS.emb||MS.mf))?160000:G[3];
+ const At=parseFloat($('at').value),Ao=parseFloat($('ao').value)||0,Ht=parseFloat($('ht').value)||0,Pe=parseFloat($('pe').value)||0,Ri=parseFloat($('ri').value),fo=parseFloat($('fo').value),fra=parseFloat($('fra').value)||1;
+ H+='<h2 style="margin-top:14px">Valor</h2><div class="rf">Faixa da gravidade: '+(G[2]===G[3]?'R$ 500 fixo':'R$ '+G[2].toLocaleString('pt-BR')+' a R$ '+max.toLocaleString('pt-BR'))+' (IN 2, art. 35).</div>';
+ if(At>0&&fo){const FRI=((Math.log(At)+.05*Ao)*(1+Ht/100)+.1*Pe)*Ri;const ag=(MS.emb?4:0)+(MS.mf?2:0)+(MS.ant?2:0);const FAA=(ag||1)*(MS.bom?.5:1);let v=FRI*G[1]*fo*FAA*fra;const bruto=v;if(g==='lev')v=500;else v=Math.min(Math.max(v,G[2]),max);
+  H+='<div class="res"><div class="big">R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div><div class="dl"><b>FRI</b><span>'+FRI.toFixed(2).replace('.',',')+'</span><b>FIC</b><span>'+String(G[1]).replace('.',',')+'</span><b>FO</b><span>'+String(fo).replace('.',',')+'</span><b>FAA</b><span>'+String(FAA).replace('.',',')+'</span><b>FRA</b><span>'+String(fra).replace('.',',')+'</span><b>Fórmula</b><span>R$ '+bruto.toLocaleString('pt-BR',{maximumFractionDigits:2})+(bruto!==v?', ajustado à faixa':'')+'</span></div><div class="rf">Valor = FRI × FIC × FO × FAA × FRA (IN 2, Anexo B, equações 1 a 3).</div></div>';
+  if(MS.bom&&ag)H+='<div class="rf">Agravantes somados e multiplicados pelo atenuante (equação 3).</div>';if(fra===1)H+='<div class="banner w">FRA igual a 1: o valor real é maior. Informe o fator vigente.</div>'}
+ else H+='<div class="rf">Preencha área total e ocupação para estimar o valor.</div>';
+ H+='<h2 style="margin-top:14px">Depois da multa</h2><ul style="margin:4px 0 0 18px;padding:0;font-size:14px"><li>Pagamento em 30 dias da autuação (art. 32); não paga até o fim do ano, dívida ativa (art. 34). A multa não quitada não impede atestado (art. 33).</li><li>Novo prazo para sanar: até 180 dias, a critério de quem autua (art. 30). Pagar não dispensa a correção (art. 31).</li><li>Recurso ordinário em 5 dias úteis do recebimento (art. 81).</li><li>Reincidência (mesmo tipo, em 5 anos após decisão definitiva): +20% sobre o valor anterior a cada vez, sem teto (arts. 14 e 35, § 1º).</li><li>Não sanado após o AI irrecorrível: cassação do atestado (art. 63, III).</li></ul>';
+ $('mout').innerHTML=H}
+// ---------- Recursos ----------
+const RT=[['ro','Recurso ordinário (contra auto de infração)',5,'u','IN 2, art. 81','do recebimento do auto'],['roj','Julgamento do recurso ordinário',10,'u','IN 2, art. 81, parágrafo único','do recebimento do recurso'],['re','Recurso especial',5,'u','IN 2, art. 82','da decisão do recurso ordinário'],['rej','Julgamento do recurso especial',10,'u','IN 2, art. 83, parágrafo único','do recebimento do recurso'],['rx','Recurso extraordinário (interdição ou gravíssima)',5,'u','IN 2, art. 84','da decisão do recurso especial'],['rxj','Julgamento do recurso extraordinário',10,'u','IN 2, art. 84, § 2º','do recebimento do recurso'],['rs','Recurso de suspensão da interdição',5,'u','IN 2, art. 80','da data do auto de interdição'],['rsj','Julgamento da suspensão da interdição',2,'u','IN 2, art. 80, § 2º','do dia seguinte ao recebimento'],['pag','Pagamento da multa',30,'c','IN 2, art. 32, parágrafo único','da autuação'],['m180','Prazo máximo para sanar após multa',180,'c','IN 2, art. 30','do recebimento do auto de infração'],['rtec','Recurso técnico (decisão desfavorável a requerimento)',30,'c','IN 1 P1, art. 151, § 1º','da decisão técnica'],['par','Parecer, decisão técnica ou resposta a requerimento',10,'u','IN 1 P1, art. 24','do registro no e-SCI'],['func1','Vistoria de funcionamento após o habite-se',1,'a','IN 1 P1, art. 106','da concessão do habite-se'],['atf','Validade do atestado de funcionamento',1,'a','IN 1 P1, art. 119','da emissão'],['rein','Período de reincidência',5,'a','IN 2, art. 14','da decisão definitiva']];
+function recCalc(){const t=RT.find(x=>x[0]===$('rtipo').value),d=D0($('rdata').value),o=$('rout');let H='<h2>'+esc(t[1])+'</h2><div class="rf">'+t[2]+' '+(t[3]==='u'?'dias úteis':t[3]==='c'?'dias corridos':(t[2]>1?'anos':'ano'))+', '+esc(t[5])+' ('+t[4]+').</div>';
+ if(d){const f=t[3]==='u'?addUteis(d,t[2]):t[3]==='c'?addD(d,t[2]):addY(d,t[2]);H+='<div class="res ok"><div class="rf">Início: '+br(d)+'</div><div class="big">'+br(f)+'</div><div class="rf">'+['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'][f.getDay()]+'</div></div>';
+  if(t[3]==='c'&&!util(f))H+='<div class="banner w">O último dia cai em dia sem expediente. A IN não trata da prorrogação para o dia útil seguinte; confirme com a SSCI.</div>'}
+ else H+='<div class="rf">Informe a data de início.</div>';
+ H+='<h2 style="margin-top:16px">Tabela de prazos</h2><table class="nx"><tr><th>Prazo</th><th>Tempo</th><th>Base</th></tr>'+RT.map(x=>'<tr><td>'+esc(x[1])+'</td><td>'+x[2]+' '+(x[3]==='u'?'dias úteis':x[3]==='c'?'dias':(x[2]>1?'anos':'ano'))+'</td><td class="rf">'+esc(x[4])+'</td></tr>').join('')+'</table><div class="rf" style="margin-top:6px">Prazos recursais: não se suspendem, salvo força maior comprovada (IN 2, art. 75, § 2º). Não se admite repetir o mesmo recurso contra a mesma sanção (art. 72, § 1º).</div>';
+ o.innerHTML=H}
+// ---------- init ----------
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main').forEach(m=>m.classList.toggle('on',m.id==='t-'+b.dataset.t));scrollTo(0,0)});
+snInit('.sn[data-k]',ST,calc);snInit('.sn[data-m]',MS,multa);
+IT=[novoIt()];drawIt();$('cien').value=iso(hoje());$('cien').oninput=calc;$('sit').onchange=()=>{drawIt();calc()};
+$('add').onclick=()=>{IT.push(novoIt());drawIt();calc()};
+$('limpar').onclick=()=>{IT=[novoIt()];$('sit').value='nova';drawIt();calc()};
+$('cop').onclick=()=>navigator.clipboard.writeText(window._t||'').then(()=>flash('Resumo copiado.'));
+$('wa').onclick=()=>{if(!window._t){flash('Informe a data da ciência.');return}window.open('https://wa.me/?text='+encodeURIComponent(window._t),'_blank')};
+$('pdf').onclick=()=>window.print();
+$('tsis').innerHTML='<tr><th>Sistema</th><th>Situação</th></tr>'+SIS.map((s,i)=>'<tr><td>'+esc(s[0])+'</td><td><select data-i="'+i+'"><option value="">Regular</option><option value="1">Deficiente ('+String(s[1]).replace('.',',')+')</option><option value="2">Inoperante ('+String(s[2]).replace('.',',')+')</option><option value="3">Inexistente ('+String(s[3]).replace('.',',')+')</option></select></td></tr>').join('');
+$('outra').innerHTML+=OUTRAS.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+' ('+GRAD[x[2]][0].toLowerCase()+')</option>').join('');
+$('fo').innerHTML='<option value="">Escolha…</option>'+Object.entries(FO).flatMap(([v,l])=>l.split(' ').map(d=>[d,v])).sort((a,b)=>a[0].localeCompare(b[0],'pt',{numeric:true})).map(([d,v])=>'<option value="'+v+'">'+d+' (FO '+v.replace('.',',')+')</option>').join('');
+document.querySelectorAll('#t-mu select,#t-mu input').forEach(e=>e.oninput=e.onchange=multa);
+$('rtipo').innerHTML=RT.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+'</option>').join('');$('rdata').value=iso(hoje());$('rtipo').onchange=$('rdata').oninput=recCalc;
+calc();multa();recCalc();
+</script>
+</body>
+</html>
