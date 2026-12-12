@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v133</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v134</div>
   </header>
 
   <main>
@@ -6549,6 +6549,11 @@ function dosMarcarF(edifId, on){
   if(on) e.fNotificado = {em:new Date().toISOString(), protocolo:''}; else delete e.fNotificado;
   e.atualizadoEm = new Date().toISOString(); saveDB(db); dosAposMudar(edifId);
 }
+function dosCobrarTodos(edifId){
+  var db = loadDB(), e = (db.edificacoes||[]).find(function(x){return x.id===edifId;}); if(!e) return;
+  dosPend(e).semCiencia.forEach(function(m){ m.cobrarCiencia = true; });
+  e.atualizadoEm = new Date().toISOString(); saveDB(db); abrirDossie(edifId);
+}
 function dosCobrar(edifId, itemId, on){
   var db = loadDB(), e = (db.edificacoes||[]).find(function(x){return x.id===edifId;}); if(!e) return;
   var m = (e.cartorio||[]).find(function(x){return x.id===itemId;}); if(!m) return;
@@ -6700,7 +6705,7 @@ function abrirDossie(id){
   if(d.resumo) H += '<div style="font-size:13px;background:var(--card2);border-radius:8px;padding:8px 10px;margin-bottom:6px;line-height:1.5">'+dosEsc(d.resumo)+'</div>';
 
   var semCi = p.afs.concat(p.multas).filter(function(m){ return !m.cienciaDadaEm; });
-  if(semCi.length) H += '<div style="font-size:13px;font-weight:700;background:rgba(255,159,10,.18);border-radius:10px;padding:8px 10px;margin:6px 0;line-height:1.45">⚠️ Ciência pendente de verificar no e-SCI em '+semCi.length+' item(ns): '+semCi.map(function(m){ return dosEsc(m.numero||'sem número'); }).join(', ')+'. O BI não informa a ciência.</div>';
+  if(semCi.length) H += '<div style="font-size:13px;font-weight:700;background:rgba(255,159,10,.18);border-radius:10px;padding:8px 10px;margin:6px 0;line-height:1.45">⚠️ Ciência pendente de verificar no e-SCI em '+semCi.length+' item(ns): '+semCi.map(function(m){ return dosEsc(m.numero||'sem número'); }).join(', ')+'. O BI não informa a ciência.<br><button class="btn" style="width:auto;padding:6px 12px;margin-top:6px" onclick="dosCobrarTodos(\''+e.id+'\')">'+(semCi.every(function(m){return m.cobrarCiencia;})?'✅ Todos marcados para pedir a ciência':'☑️ Marcar todos para pedir a ciência na mensagem')+'</button></div>';
   H += sec('Funcionamento (F)');
   if(f.desocupada) H += '<div style="border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px;font-weight:700;background:rgba(142,142,147,.2)">🏚️ Edificação desocupada: o funcionamento não se aplica'+(f.vencido?' (F venceu em '+dosEsc(f.venc||'—')+')':(f.semFunc?' (sem F)':''))+'</div>';
   else H += '<div style="border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:13px;font-weight:700;background:'+((f.vencido||f.semFunc)?(f.estado==='ok'?'rgba(142,142,147,.2)':(f.estado==='ciencia'?'rgba(255,159,10,.18)':'rgba(255,59,48,.15)')):(f.semFunc?'rgba(255,159,10,.15)':'rgba(52,199,89,.12)'))+'">'+
