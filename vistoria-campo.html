@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v131</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v132</div>
   </header>
 
   <main>
@@ -401,15 +401,15 @@
         <div class="sub" style="margin-top:8px">Como usar tudo o que o Vistoria Campo e o Quartel fazem, com busca, sem internet.</div>
       </div>
       <div class="card">
-        <div style="font-weight:700;margin-bottom:6px;font-size:14px">⬆️ Enviar pro Quartel</div>
-        <div class="sub" style="margin-bottom:12px">Trajetórias, vistorias realizadas e edificações atualizadas neste celular.</div>
+        <div style="font-weight:700;margin-bottom:6px;font-size:14px">⬆️ Campo → Quartel: enviar para o computador</div>
+        <div class="sub" style="margin-bottom:12px">Use depois da rua. Leva ao Quartel o que foi feito neste celular: vistorias realizadas, trajetórias, fotos e edificações marcadas ou atualizadas.</div>
         <button class="btn primary" style="width:100%" onclick="exportarParaQuartel()">Exportar pacote (.vst)</button>
         <div class="sub gdrive-status" style="margin-top:8px;font-weight:600"></div>
         <div class="sub" style="margin-top:6px">Também sobe sozinho para o Drive quando houver internet.</div>
       </div>
       <div class="card">
-        <div style="font-weight:700;margin-bottom:6px;font-size:14px">⬇️ Receber do Quartel</div>
-        <div class="sub" style="margin-bottom:12px">Edificações, vistorias planejadas e rotas geradas no computador.</div>
+        <div style="font-weight:700;margin-bottom:6px;font-size:14px">⬇️ Quartel → Campo: receber do computador</div>
+        <div class="sub" style="margin-bottom:12px">Use antes de sair para a rua. Traz do Quartel as edificações, as vistorias planejadas, as rotas e os dossiês. O arquivo vem do Quartel (Dados, Exportar pacote) ou do Drive.</div>
         <input type="file" id="importInputCampo" accept=".vst,.json" style="display:none" onchange="importarArquivoCampo(this)">
         <button class="btn primary" style="width:100%" onclick="document.getElementById('importInputCampo').click()">Importar arquivo do Quartel</button>
         <button class="btn" style="width:100%;margin-top:8px" onclick="receberDoDriveCampo()">☁️ Buscar do Drive (último enviado pelo Quartel)</button>

@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v179</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v180</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -213,15 +213,11 @@
 
   <main>
     <div class="view" id="v-edif">
-      <h2>Edificações</h2><div class="lead">Cadastro completo e manutenção.</div>
+      <h2>Edificações</h2><div class="lead">Cadastro completo e manutenção. Para importar planilhas e arquivos, use a aba Dados.</div>
       <div class="toolbar">
         <input type="text" id="edifBusca" placeholder="Buscar por RE, nome, endereço ou bairro..." oninput="renderEdificacoes()">
         <button class="btn" onclick="abrirCadastroRapido()">⚡ Cadastro rápido (tabela)</button>
         <input type="file" id="xlsxImportInput" accept=".xlsx,.xls" style="display:none" onchange="importarExcelEdificacoes(this)">
-        <button class="btn" onclick="document.getElementById('xlsxImportInput').click()">📊 Importar Excel</button>
-        <button class="btn" style="background:var(--red2)" onclick="abrirImportarESCI()">📥 Importar do e-SCI</button>
-        <button class="btn" style="background:var(--red2)" onclick="abrirImportarNotificacao()">📍 Importar notificação</button>
-        <button class="btn" onclick="document.getElementById('cnpjArquivo').click()">🏷️ Importar CNPJs</button>
         <input type="file" id="cnpjArquivo" accept=".xlsx,.xls,.csv" style="display:none" onchange="cnpjImportar(this)">
         <button class="btn primary" onclick="abrirFormEdif(null)">+ Nova edificação</button>
       </div>
@@ -674,13 +670,12 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
         <div class="sec-title" style="margin:0">Pendentes</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn" style="width:auto;padding:6px 12px;font-size:12px" onclick="abrirCarregarAF()">📥 Carregar AFs (planilha ou PDFs)</button>
           <button class="btn" style="width:auto;padding:6px 12px;font-size:12px" onclick="copiarRelatorioMultas()">📋 Copiar relatório em texto</button>
         </div>
       </div>
       <div class="card2-box" style="margin:10px 0">
         <div class="frow">
-          <div class="fcol"><label class="lbl">Filtrar por RE (ou nome)</label><input type="search" id="mtFiltroRE" placeholder="Ex: 8013000110 ou nome" oninput="renderMultas()"></div>
+          <div class="fcol"><label class="lbl">Buscar por nome, RE ou AF</label><input type="search" id="mtFiltroRE" placeholder="Ex: 8013000110, nome ou AF8013000036A/26" oninput="renderMultas()"></div>
           <div class="fcol"><label class="lbl">Mês de vencimento do prazo</label><select id="mtFiltroMes" onchange="renderMultas()"><option value="">Todos os meses</option></select></div>
         </div>
         <div class="sub" id="mtFiltroInfo" style="margin-top:6px"></div>
@@ -721,7 +716,7 @@
 <details class="mn-sec"><summary>10. Avisos de vencimento (WhatsApp)</summary><div class="mn-corpo"><p>A aba Avisos controla o envio das mensagens de vencimento do funcionamento. Tarefa que não foi enviada fica pendente para o dia seguinte.</p><ul><li>&quot;Tarefas de hoje&quot;: cada item tem &quot;Abrir no WhatsApp e marcar enviado&quot;, &quot;Já enviei&quot; (marca sem abrir) e &quot;Cadastrar telefone do responsável&quot; (se faltar).</li><li>Avisos enviados ficam listados e podem ser desfeitos.</li><li>Pausar/reativar os avisos de funcionamento.</li><li>Dados da OBM: nome da OBM e links dos tutoriais (vistoria para funcionamento, renovação, cadastro/RE, projeto, habite-se).</li><li>Datas de aviso: três avisos configuráveis em dias antes do vencimento (ex.: 45/30/15) e dias após o vencimento para o aviso pós-vencimento (orienta a abrir novo AF, em vez de renovar).</li><li>Modelos de mensagem: antes do vencimento, pós-vencimento, necessidade de Habite-se, necessidade de Funcionamento, AF registrada, multa registrada, resultado da vistoria, mensagem genérica, combinar agendamento e confirmar data e período.</li></ul><p>Variáveis que os modelos aceitam: {OBM}, {NOME}, {RE}, {PROTOCOLO}, {DATA}, {DIAS}, {LINK_VISTORIA}, {LINK_RENOVACAO}, {TIPO}, {PERIODO}, {RESULTADO}, {DETALHE_PENDENCIA}, {MULTA_NUMERO}, {MULTA_MOTIVO}, {MULTA_PRAZO} (cada modelo aceita só as que aparecem sob o seu título). Asteriscos (*texto*) viram negrito no WhatsApp.</p><div class="mn-atencao"><b>Atenção:</b> O app só abre o WhatsApp com o texto pronto. Quem envia é você, tocando em enviar.</div></div></details>
 <details class="mn-sec"><summary>11. Relatórios</summary><div class="mn-corpo"><ul><li>Escolha o(s) ano(s) (toque em mais de um), o tipo (Habite-se ou Funcionamento) e os riscos.</li><li>Resumo: edificações cadastradas, vistoriadas, percentual de cobertura, deferidas e vistorias concluídas por mês.</li><li>Listas: edificações vistoriadas, ainda não vistoriadas (com botão &quot;Pôr em rota&quot;) e em atraso de periodicidade.</li><li>Periodicidade: a cada quantos anos cada grau de risco precisa ser revistoriado; ajuste conforme a norma.</li><li>&quot;Copiar relatório em texto&quot; gera o resumo para colar em ofício ou mensagem.</li></ul></div></details>
 <details class="mn-sec"><summary>12. Campo: triagem do que foi encontrado na rua</summary><div class="mn-corpo"><p>Edificações marcadas no Vistoria Campo (&quot;Marcar edificação&quot;) chegam aqui para triagem. Para cada uma você decide o destino:</p><ul><li>Ver no mapa e ver a foto.</li><li>Mensagem pro responsável: abre o WhatsApp com os dados da edificação e a situação do funcionamento (vigente, vencido ou inexistente) e o tutorial de regularização.</li><li>Completar dados: abre o cadastro para você informar RE, risco, ocupação etc.</li><li>É duplicada: junta com a edificação que já existia (escolha de qual).</li><li>Não vamos fiscalizar: fica no mapa, fora da lista, com o motivo.</li><li>Encerrar: a edificação vira cadastro normal e sai da triagem.</li></ul></div></details>
-<details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, avisos enviados e configurações de Avisos). Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Exportar pacote (.vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Importar arquivo do Campo: traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
+<details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, avisos enviados e configurações de Avisos). Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Quartel → Campo (Exportar pacote .vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Campo → Quartel (Importar arquivo do Campo): traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Importar...: escolha o assunto do arquivo (tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê) e o app abre a importação certa, com prévia. Os mapas ficam na aba Mapa.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
 <details class="mn-sec"><summary>14. Problemas comuns</summary><div class="mn-corpo"><ul><li>A vistoria apareceu sem edificação: Histórico &gt; Vincular edificação.</li><li>Importei do e-SCI e o app não substituiu meu texto: é proposital; o importado só preenche o que estava vazio. Confira o que ficou &quot;a conferir&quot;.</li><li>A rota ficou longa demais: use &quot;Dividir&quot; na rota.</li><li>O Campo não mostra as rotas novas: exporte o pacote de novo (Dados) e importe no celular, ou use Buscar do Drive em Mais.</li><li>Excluí algo sem querer: restaure o último backup completo.</li></ul></div></details>
 </div><div class="mn-vazio" id="mnQVazio" style="display:none">Nada encontrado.</div></div>
     </div>
@@ -738,11 +733,18 @@
       </div>
 
       <div class="card2-box" style="margin-top:16px">
-        <div class="sec-title" style="margin-top:0">Enviar pro Campo</div>
-        <div class="sub" style="margin-bottom:14px">Gera um arquivo com edificações, vistorias planejadas e rotas — leve pro celular e importe lá em "Mais".</div>
+        <div class="sec-title" style="margin-top:0">⬇️ Quartel → Campo: enviar para o celular</div>
+        <div class="sub" style="margin-bottom:14px">Use antes de sair para a rua. Gera um arquivo com edificações, vistorias planejadas, rotas e dossiês. No celular, abra o Vistoria Campo, toque em "Mais" e importe o arquivo (ou use "Buscar do Drive").</div>
         <button class="btn primary" onclick="exportarParaCampo()">⬇️ Exportar pacote (.vst)</button>
         <div class="sub gdrive-status" style="margin-top:8px;font-weight:600"></div>
         <div class="sub" style="margin-top:8px">Os dossiês do e-SCI vão juntos no mesmo arquivo, dentro de cada edificação. Ele também sobe sozinho para a pasta "Vistoria Claude" do Drive; no celular, use "Buscar do Drive" em Mais.</div>
+      </div>
+
+      <div class="card2-box" style="margin-top:16px">
+        <div class="sec-title" style="margin-top:0">📥 Importar dados para alimentar o sistema</div>
+        <div class="sub" style="margin-bottom:14px">Planilhas e arquivos de apoio: tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e dossiês. Você escolhe o assunto do arquivo e o app abre a importação certa, com prévia antes de gravar. Mapas são importados na aba Mapa.</div>
+        <button class="btn primary" onclick="abrirImportarTipos()">📥 Importar...</button>
+        <input type="file" id="importDossieInput" accept=".json" style="display:none" onchange="importarArquivo(this)">
       </div>
 
       <div class="card2-box" style="margin-top:16px">
@@ -755,8 +757,8 @@
       </div>
 
       <div class="card2-box" style="margin-top:16px">
-        <div class="sec-title" style="margin-top:0">Receber do Campo</div>
-        <div class="sub" style="margin-bottom:14px">Importa trajetórias, vistorias realizadas e edificações atualizadas vindas do celular.</div>
+        <div class="sec-title" style="margin-top:0">⬆️ Campo → Quartel: receber do celular</div>
+        <div class="sub" style="margin-bottom:14px">Use depois da rua. Traz o que foi feito no celular: vistorias realizadas, trajetórias, fotos e edificações marcadas ou atualizadas. O arquivo vem do Campo (Mais, Enviar pro Quartel) ou do Drive.</div>
         <input type="file" id="importInput" accept=".vst,.json" style="display:none" onchange="importarArquivo(this)">
         <button class="btn primary" onclick="document.getElementById('importInput').click()">⬆️ Importar arquivo do Campo</button>
         <button class="btn" style="margin-top:8px" onclick="receberDoDriveQuartel()">☁️ Buscar do Drive (último enviado pelo Campo)</button>
@@ -773,6 +775,16 @@
   .card2-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;}
   .resumo-item{padding:6px 0;font-size:13px;}
 </style>
+
+<!-- MODAL: escolher o assunto do arquivo a importar -->
+<div id="modalImportarTipos" class="modal-overlay" style="display:none">
+  <div class="modal" style="max-width:560px">
+    <h3>📥 Qual é o assunto do arquivo?</h3>
+    <div class="sub" style="margin-bottom:10px">Escolha o tipo. O app abre a importação certa e mostra uma prévia antes de gravar qualquer coisa.</div>
+    <div id="impTiposLista"></div>
+    <div class="modal-actions"><button class="btn" onclick="document.getElementById('modalImportarTipos').style.display='none'">Cancelar</button></div>
+  </div>
+</div>
 
 <!-- MODAL: cadastrar edificação a partir do ponto -->
 <div id="modalCadastro" class="modal-overlay" style="display:none">
@@ -3236,6 +3248,27 @@ function abrirFormEdif(id){
 
   renderInquilinos(); renderProjetos(); renderPreventivosForm(); renderBlocosForm();
   document.getElementById('modalEdif').style.display='flex';
+}
+// Importar: o usuário escolhe o assunto e o app abre o fluxo já existente daquele tipo
+var IMP_TIPOS = [
+  {ic:'📍', t:'Tabela do BI (edificações e vencimentos)', d:'Planilha .xlsx/.csv do CBMSC Analytics: endereço, localização, ocupação e vencimento do funcionamento por bloco.', f:function(){ abrirImportarNotificacao(); }},
+  {ic:'📥', t:'Planilhas do e-SCI', d:'Funcionamento vigente e dados das edificações exportados do e-SCI (.xlsx, pode escolher vários).', f:function(){ abrirImportarESCI(); }},
+  {ic:'📊', t:'Excel de cadastro de edificações', d:'Planilha com RE, nome, área, responsável e funcionamento. Quem já tem RE é atualizado, não duplicado.', f:function(){ document.getElementById('xlsxImportInput').click(); }},
+  {ic:'🏷️', t:'CNPJs das edificações', d:'Planilha .xlsx/.csv com CNPJ e razão social.', f:function(){ document.getElementById('cnpjArquivo').click(); }},
+  {ic:'📋', t:'AFs e multas (planilha ou PDFs)', d:'Carrega Autos de Fiscalização e multas para o Cartório.', f:function(){ abrirCarregarAF(); }},
+  {ic:'📂', t:'Dossiê de notificações (.json)', d:'Levantamento de protocolos, AFs, multas e ciências por edificação.', f:function(){ document.getElementById('importDossieInput').click(); }},
+  {ic:'🗺️', t:'Mapas (SC .pmtiles ou offline .mvd)', d:'Os arquivos de mapa são importados na aba Mapa.', f:function(){ navTo('mapa'); }}
+];
+function abrirImportarTipos(){
+  document.getElementById('impTiposLista').innerHTML = IMP_TIPOS.map(function(x, i){
+    return '<div class="elist-item" style="cursor:pointer" onclick="escolherImportarTipo('+i+')"><div class="elist-row"><div style="font-size:22px;margin-right:12px">'+x.ic+'</div>'+
+      '<div style="flex:1;min-width:0"><div class="elist-t">'+x.t+'</div><div class="elist-s">'+x.d+'</div></div></div></div>';
+  }).join('');
+  document.getElementById('modalImportarTipos').style.display = 'flex';
+}
+function escolherImportarTipo(i){
+  document.getElementById('modalImportarTipos').style.display = 'none';
+  IMP_TIPOS[i].f();
 }
 function fecharFormEdif(){ document.getElementById('modalEdif').style.display='none'; edifEmEdicaoId=null; }
 
@@ -9343,6 +9376,10 @@ function diasAteOuDesde(dataStr){
   return Math.round((d-hoje)/(86400*1000));
 }
 
+// texto pesquisável de um item do Cartório: RE, nome, número da AF/multa e protocolo F (sem pontuação, maiúsculas)
+function cartorioTextoBusca(e, m){
+  return ((e.re||'')+' '+(e.nome||'')+' '+(m.numero||'')+' '+(m.protocolo||'')+' '+(m.processo||'')).toUpperCase().replace(/[^A-Z0-9 ]/g,'');
+}
 function renderMultas(){
   aplicarCartorioPendentes();
   renderCalendarioCartorio();
@@ -9387,7 +9424,7 @@ function renderMultas(){
     if(q || mes){
       ativas = ativas.filter(function(x){
         if(q){
-          var alvo = ((x.e.re||'')+' '+(x.e.nome||'')).toUpperCase().replace(/[^A-Z0-9 ]/g,'');
+          var alvo = cartorioTextoBusca(x.e, x.m);
           if(alvo.indexOf(q)<0) return false;
         }
         if(mes){
@@ -9397,6 +9434,10 @@ function renderMultas(){
         }
         return true;
       });
+    }
+    if(q){
+      suspensas = suspensas.filter(function(x){ return cartorioTextoBusca(x.e, x.m).indexOf(q)>=0; });
+      resolvidas = resolvidas.filter(function(x){ return cartorioTextoBusca(x.e, x.m).indexOf(q)>=0; });
     }
     var info = document.getElementById('mtFiltroInfo');
     if(info) info.textContent = (q||mes) ? 'Mostrando '+ativas.length+' de '+totalAtivas+' pendentes.' : totalAtivas+' pendentes.';
