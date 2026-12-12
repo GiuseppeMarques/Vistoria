@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v130</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v131</div>
   </header>
 
   <main>
@@ -1058,7 +1058,7 @@ function vistCardHtmlCampo(v, db){
     return '<div class="vist-card" onclick="abrirExecucao(\''+v.edificacaoId+'\',\''+v.id+'\')">'+
       '<div class="vtop">'+
         '<div><div class="vnome">'+(e?e.nome:'Edificação removida')+'</div>'+
-        '<div class="vsub">'+(multaAbertaCampo(e)?'<span style="display:inline-block;background:var(--red2);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:8px;margin-right:6px">💰 MULTA EM ABERTO ('+multaAbertaCampo(e)+')</span>':'')+(e?e.re:'')+' · '+(v.tipo ? rotuloVistoria(v) : 'Sem tipo escolhido')+(v.motivo?' · '+v.motivo:'')+rotaTag+(e&&e.endereco?'<br>'+e.endereco+(e.bairro?' — '+e.bairro:''):'')+'</div></div>'+
+        '<div class="vsub">'+(multaAbertaCampo(e)?'<span style="display:inline-block;background:var(--red2);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:8px;margin-right:6px">💰 MULTA EM ABERTO ('+multaAbertaCampo(e)+')</span>':'')+(e?e.re:'')+' · '+(v.tipo ? rotuloVistoria(v) : 'Sem tipo escolhido')+rotaTag+(e&&e.endereco?'<br>'+e.endereco+(e.bairro?' — '+e.bairro:''):'')+(v.motivo?'<br>🎯 '+escHtmlCart(v.motivo):'')+(v.prazoLimite&&!v.concluida?'<br>⏰ Fazer até '+escHtmlCart(v.prazoLimite):'')+'</div></div>'+
         '<span class="vist-status '+statusCls+'">'+statusTxt+'</span>'+badgeEsci(v)+
       '</div>'+
       ocupLinhaCard(ocupListaVist(v,e))+
@@ -1846,6 +1846,20 @@ function aplicarCampoCartorioCampo(st, campo, valor){
   }
 }
 function escHtmlCart(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Motivo da vistoria + prazo limite, em destaque (abaixo do dossiê)
+function motivoVistoriaHtml(v, comRotulo){
+  if(!v || v.concluida) return '';
+  var m = String(v.motivo||'').trim(), p = String(v.prazoLimite||'').trim();
+  return '<div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(10,132,255,.14);border:1px solid rgba(10,132,255,.5);font-size:13px;line-height:1.5">'+
+    '🎯 <b>Motivo'+(comRotulo?' ('+escHtmlCart(rotuloVistoria(v))+')':' da vistoria')+':</b> '+(m?escHtmlCart(m):'<span style="opacity:.7">não informado</span>')+
+    (p?'<br>⏰ <b>Fazer até '+escHtmlCart(p)+'</b>':'')+'</div>';
+}
+function motivosPendentesEdifHtml(db, e){
+  if(!e) return '';
+  var pend = (db.vistorias||[]).filter(function(v){ return v.edificacaoId===e.id && !v.concluida && (v.motivo||v.prazoLimite); });
+  return pend.map(function(v){ return motivoVistoriaHtml(v, pend.length>1); }).join('');
+}
 function itemCartorioPorId(db, id){
   var achou = null;
   (db.edificacoes||[]).some(function(e){ var m = (e.cartorio||[]).find(function(x){return x.id===id;}); if(m){ achou = {e:e, m:m}; return true; } return false; });
@@ -2452,6 +2466,7 @@ function renderExecucao(){
   '</div>';
   html += htmlAFDaParada(db, vAtualBanner);
   html += dosBotaoHtml(e); // dossiê à mão durante a vistoria, com o resumo (F, AFs, multas, ciências)
+  html += motivoVistoriaHtml(vAtualBanner);
 
   if(execModoAtu){ html += encTopHtml(e, db) + execHtmlModoAtu(e, db); body.innerHTML = html; return; }
   html += encTopHtml(e, db);
@@ -5980,6 +5995,7 @@ function abrirCartaoEdificacao(e){
       '<div style="font-size:12px;color:var(--sub)">'+e.nome+(e.desocupada?' · Desocupada':'')+'</div></div>'+
     '</div>'+
     dossieBannerHtml(e)+
+    motivosPendentesEdifHtml(db, e)+
     fotoCartaoHtml(db, e)+
     (e.competencia==='fora' ? '<div style="margin:12px 0;background:rgba(107,107,112,.22);border:1px solid #6b6b70;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5"><b>🚫 Fora de competência: não fiscalizamos</b><br>Motivo: '+(e.competenciaMotivo ? ocupEsc(e.competenciaMotivo) : '<i>não registrado (toque em Detalhes e depois em Editar para informar)</i>')+(e.competenciaData ? '<br><span style="color:var(--sub);font-size:11px">Marcada em '+new Date(e.competenciaData).toLocaleDateString('pt-BR')+'</span>' : '')+'</div>' : '')+
     '<div class="hs-banner '+hs.classe+'" style="margin:12px 0">'+hs.icone+' Habite-se: '+hs.texto+(hs.protocolo?' · '+hs.protocolo:'')+'</div>'+

@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v177</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v178</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -3878,7 +3878,9 @@ function renderVistoriaCard(v, db){
     '<div class="vtop">'+
       '<div style="flex:1;min-width:0">'+
         '<div class="vnome">'+(e?e.nome:'⚠️ Edificação sem vínculo')+'</div>'+
-        '<div class="vsub">'+(e?e.re:'esta vistoria não está ligada a nenhuma edificação')+' · '+rotuloVistoria(v)+(v.motivo?' · '+v.motivo:'')+'</div>'+
+        '<div class="vsub">'+(e?e.re:'esta vistoria não está ligada a nenhuma edificação')+' · '+rotuloVistoria(v)+'</div>'+
+        (v.motivo?'<div class="vsub" style="margin-top:2px">🎯 '+escHtmlCart(v.motivo)+'</div>':'')+
+        (v.prazoLimite&&!v.concluida?'<div class="vsub" style="margin-top:2px">⏰ Fazer até '+escHtmlCart(v.prazoLimite)+'</div>':'')+
         ocupLinhaCard(ocupListaVist(v,e))+
         (v.obs ? '<div class="vsub" style="margin-top:4px;font-style:italic">📝 '+v.obs+'</div>' : '')+
         (v.correcoesQuartel && v.correcoesQuartel.length ? '<div class="vsub" style="margin-top:4px;color:var(--amar)">✏️ Corrigida no Quartel em '+new Date(v.corrigidaEm||v.correcoesQuartel[v.correcoesQuartel.length-1].em).toLocaleDateString('pt-BR')+' ('+v.correcoesQuartel[v.correcoesQuartel.length-1].resumo+')'+(v.correcoesQuartel.length>1?' · '+v.correcoesQuartel.length+' correções':'')+(v.alteradaAposEsci?' · ⚠️ já estava no e-SCI':'')+'</div>' : '')+
@@ -4258,6 +4260,20 @@ function textoRecebidaPor(m){
   return p ? ' · por '+String(p).replace(/</g,'&lt;') : '';
 }
 function escHtmlCart(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Motivo da vistoria + prazo limite, em destaque (abaixo do dossiê)
+function motivoVistoriaHtml(v, comRotulo){
+  if(!v || v.concluida) return '';
+  var m = String(v.motivo||'').trim(), p = String(v.prazoLimite||'').trim();
+  return '<div style="margin:8px 0;padding:10px 12px;border-radius:10px;background:rgba(10,132,255,.14);border:1px solid rgba(10,132,255,.5);font-size:13px;line-height:1.5">'+
+    '🎯 <b>Motivo'+(comRotulo?' ('+escHtmlCart(rotuloVistoria(v))+')':' da vistoria')+':</b> '+(m?escHtmlCart(m):'<span style="opacity:.7">não informado</span>')+
+    (p?'<br>⏰ <b>Fazer até '+escHtmlCart(p)+'</b>':'')+'</div>';
+}
+function motivosPendentesEdifHtml(db, e){
+  if(!e) return '';
+  var pend = (db.vistorias||[]).filter(function(v){ return v.edificacaoId===e.id && !v.concluida && (v.motivo||v.prazoLimite); });
+  return pend.map(function(v){ return motivoVistoriaHtml(v, pend.length>1); }).join('');
+}
 function itemCartorioPorId(db, id){
   var achou = null;
   (db.edificacoes||[]).some(function(e){ var m = (e.cartorio||[]).find(function(x){return x.id===id;}); if(m){ achou = {e:e, m:m}; return true; } return false; });
@@ -5431,6 +5447,7 @@ function renderExecucaoQuartel(){
   if(v.origemCartorioId) html += '<div style="margin:8px 0"><button class="btn" onclick="quVoltarAoCartorio()">← Voltar à visita de Cartório</button></div>';
   if(v.corrigindoEm) html += '<div style="margin:10px 0;padding:8px 10px;border-radius:8px;background:rgba(255,159,10,.15);border:1px solid var(--amar);font-size:12px">✏️ <b>Modo correção.</b> Altere o que for preciso; ao fechar, a correção fica registrada e o resultado é recalculado. A versão original (de campo) fica guardada.<br><button class="btn primary" style="margin-top:8px;width:100%" onclick="fecharExecucaoQuartel()">💾 Registrar correção e fechar</button></div>';
   html += dosBotaoHtml(e); // dossiê à mão durante a vistoria
+  html += motivoVistoriaHtml(v);
   if(e.notificacaoColhida){ var nc = e.notificacaoColhida, rp = nc.recebidaPor||{}; html += '<div style="background:rgba(255,159,10,.15);border:1px solid rgba(255,159,10,.5);border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;line-height:1.5">🔔 <b>Notificação colhida em campo</b> em '+new Date(nc.em).toLocaleString('pt-BR')+(rp.nome?' · '+rp.nome:'')+(rp.cpf?' · CPF '+rp.cpf:'')+(rp.tel?' · '+rp.tel:'')+(nc.obs?'<br>Apurado: '+String(nc.obs).replace(/</g,'&lt;'):'')+'<br>Falta gerar a vistoria e a F.</div>'; }
   html += encTopHtml(e, db);
 
