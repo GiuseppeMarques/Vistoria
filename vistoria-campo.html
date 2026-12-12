@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v134</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v135</div>
   </header>
 
   <main>
@@ -1778,8 +1778,18 @@ function htmlEscopoCartorio(db, v, P){
     // mesmo depois de concluir o Cartório dá pra fazer (ou abrir) a vistoria completa daquele dia
     h += '<div class="sub" style="margin-bottom:8px">'+(comp ? '✅ Cartório + vistoria completa ('+rotuloVistoria(comp)+')'+(comp.concluida?' — concluída':' — ainda pendente') : 'Só o Cartório')+'</div>';
     if(comp && P.abrir) h += '<button type="button" class="btn primary" style="width:100%" onclick="'+P.abrir+'()">'+(comp.concluida?'Ver':'Fazer')+' a vistoria completa →</button>';
-    else if(!comp && P.set) h += '<button type="button" class="btn primary" style="width:100%" onclick="'+P.set+'(\'completa\')">📋 Fazer também a vistoria completa agora</button>'+
-      '<div class="sub" style="margin-top:6px">Registra o que você encontrou na edificação hoje (Funcionamento; dá pra trocar o tipo antes de começar).</div>';
+    else if(!comp && P.set){
+      if(v.ampliarRecusadoEm){
+        h += '<div class="sub">Missão do Cartório encerrada. Você escolheu não ampliar.</div>'+
+          '<button type="button" class="btn" style="width:100%;margin-top:6px" onclick="'+P.set+'(\'completa\')">📋 Mudei de ideia: fazer a vistoria completa</button>';
+      } else {
+        h += '<div style="background:rgba(255,159,10,.14);border-radius:12px;padding:12px;margin-top:8px">'+
+          '<div style="font-weight:800;margin-bottom:4px">✅ Missão do Cartório concluída</div>'+
+          '<div class="sub" style="margin-bottom:8px">'+(v.msgEnviadaEm ? '✔ Mensagem ao responsável já aberta.' : 'Falta enviar a mensagem ao responsável (bloco acima).')+' Depois de resolver a missão, quer ampliar e fazer a vistoria completa agora?</div>'+
+          '<div class="btnrow" style="gap:6px"><button type="button" class="btn primary" style="flex:1" onclick="ampliarMissaoCampo(true)">📋 Sim, vistoria completa</button>'+
+          '<button type="button" class="btn" style="flex:1" onclick="ampliarMissaoCampo(false)">Não, encerrar</button></div></div>';
+      }
+    }
     return h;
   }
   function b(modo, rot, ativo){ return '<button type="button" class="btn" style="flex:1;padding:10px 8px;'+(ativo?'background:var(--red2);color:#fff':'')+'" onclick="'+P.set+'(\''+modo+'\')">'+rot+'</button>'; }
@@ -1798,6 +1808,19 @@ function htmlEscopoCartorio(db, v, P){
 }
 
 
+function ampliarMissaoCampo(sim){
+  var db = loadDB();
+  var v = db.vistorias.find(function(x){return x.id===execVistoriaId;});
+  if(!v) return;
+  if(sim){
+    if(!v.vistoriaCompletaId) vcCriar(db, v, 'funcionamento');
+    saveDB(db);
+    abrirExecucao(v.edificacaoId, v.vistoriaCompletaId);
+    return;
+  }
+  v.ampliarRecusadoEm = new Date().toISOString(); v.atualizadoEm = v.ampliarRecusadoEm;
+  saveDB(db); renderExecucao();
+}
 function vcSetCampo(modo){
   var db = loadDB();
   var v = db.vistorias.find(function(x){return x.id===execVistoriaId;});
