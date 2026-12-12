@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v186</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v187</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -726,8 +726,8 @@
       <div class="card2-box" style="border:1px solid var(--red2)">
         <div class="sec-title" style="margin-top:0">📱 Celular (Vistoria Campo)</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-          <button class="btn primary" style="padding:16px 12px;font-size:15px" onclick="exportarParaCampo()">⬇️ Enviar pro Campo</button>
-          <button class="btn primary" style="padding:16px 12px;font-size:15px" onclick="receberDoDriveQuartel()">⬆️ Receber do Campo</button>
+          <button class="btn primary" style="padding:16px 12px;font-size:15px" onclick="exportarParaCampo()">⬆️ Enviar pro Campo</button>
+          <button class="btn primary" style="padding:16px 12px;font-size:15px" onclick="receberDoDriveQuartel()">⬇️ Receber do Campo</button>
         </div>
         <div class="sub gdrive-status" style="margin-top:8px;font-weight:600"></div>
         <input type="file" id="importInput" accept=".vst,.json" style="display:none" onchange="importarArquivo(this)">
@@ -748,12 +748,7 @@
       <details style="margin-top:16px">
         <summary style="cursor:pointer;font-weight:700;padding:6px 0">ℹ️ Como funciona</summary>
         <div class="sub" style="margin-top:8px;line-height:1.55">
-          <b>Enviar pro Campo:</b> gera o arquivo com edificações, vistorias planejadas, rotas e dossiês, baixa neste computador e sobe para a pasta "Vistoria Claude" do Drive. No celular: Mais, Buscar do Drive.<br>
-          <b>Receber do Campo:</b> traz vistorias realizadas, trajetórias, fotos e edificações marcadas ou atualizadas. No celular, antes: Mais, Enviar pro Quartel.<br>
-          <b>Importar dados:</b> tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê (.json) e as instruções para a sua IA. Mostra prévia antes de gravar. Mapas ficam na aba Mapa.<br>
-          <b>Resumo pro Claude:</b> arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo.<br>
-          <b>Backup completo:</b> salva tudo deste computador (edificações, vistorias, rotas, avisos e configurações). Para voltar: <a style="color:var(--red2)" href="#" onclick="document.getElementById('importBackupInput').click();return false">restaurar backup</a>.<br>
-          O envio ao Drive precisa de internet, de abrir o app por giuseppemarques.github.io/Vistoria e, de vez em quando, de um toque na conta Google (conta SSCI).
+          <div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Enviar pro Campo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">gera o arquivo com edificações, vistorias planejadas, rotas e dossiês, baixa neste computador e sobe para a pasta "Vistoria Claude" do Drive. No celular: Mais, Buscar do Drive.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Receber do Campo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">traz vistorias realizadas, trajetórias, fotos e edificações marcadas ou atualizadas. No celular, antes: Mais, Enviar pro Quartel.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Importar dados</div><div style="font-size:13px;font-weight:400;color:var(--sub)">tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê (.json) e as instruções para a sua IA. Mostra prévia antes de gravar. Mapas ficam na aba Mapa.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Resumo pro Claude</div><div style="font-size:13px;font-weight:400;color:var(--sub)">arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Backup completo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">salva tudo deste computador (edificações, vistorias, rotas, avisos e configurações). Para voltar: <a style="color:var(--red2)" href="#" onclick="document.getElementById('importBackupInput').click();return false">restaurar backup</a>.</div></div><div style="border-top:1px solid var(--border);padding-top:12px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Drive</div><div style="font-size:13px;font-weight:400;color:var(--sub)">O envio precisa de internet, de abrir o app por giuseppemarques.github.io/Vistoria e, de vez em quando, de um toque na conta Google (conta SSCI).</div></div>
         </div>
       </details>
 
