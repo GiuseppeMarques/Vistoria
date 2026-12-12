@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v184</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v185</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -3264,8 +3264,28 @@ var IMP_TIPOS = [
   {ic:'🏷️', t:'CNPJs das edificações', d:'Planilha .xlsx/.csv com CNPJ e razão social.', f:function(){ document.getElementById('cnpjArquivo').click(); }},
   {ic:'📋', t:'AFs e multas (planilha ou PDFs)', d:'Carrega Autos de Fiscalização e multas para o Cartório.', f:function(){ abrirCarregarAF(); }},
   {ic:'📂', t:'Dossiê de notificações (.json)', d:'Levantamento de protocolos, AFs, multas e ciências por edificação.', f:function(){ document.getElementById('importDossieInput').click(); }},
+  {ic:'🤖', t:'Como montar isso na minha IA', d:'Instruções prontas para copiar e dar à sua IA: de onde tirar os dados no BI e o formato do arquivo de dossiê.', f:function(){ abrirInstrucoesIA(); }},
   {ic:'🗺️', t:'Mapas (SC .pmtiles ou offline .mvd)', d:'Os arquivos de mapa são importados na aba Mapa.', f:function(){ navTo('mapa'); }}
 ];
+var INSTRUCOES_IA = "INSTRUÇÕES PARA A IA: ATUALIZAR O DOSSIÊ DAS EDIFICAÇÕES PELO BI DO CBMSC\n\nObjetivo: gerar um arquivo .json de dossiê (protocolos F/A/H com área, AFs e multas pendentes, vencimento do funcionamento), ligado à RE de cada edificação, para importar no Vistoria Quartel em Dados > Importar > \"Dossiê de notificações (.json)\".\n\n1) Fonte dos dados\nO BI do CBMSC (CBMSC Analytics). Se a sua IA tem acesso ao BI, ela consulta direto. Se não tem, exporte as tabelas abaixo em .xlsx/.csv e entregue à IA.\n- mapa_edificacoes (filtro: cidade): RE, nome, endereço, coordenadas, ocupação, área.\n- esci.processos (filtro: cidade): protocolo F/A/H, tipo, data, área, situação.\n- esci.detalhamento_agg: liga protocolo à RE (registro_edificacao).\n- esci.autuados: AFs e multas (codg_auto, tipo, status_exigencia, prazo, prorrogação, natureza, descrição, valor, numg_processo).\n- esci.atestados_recentes e esci.controle_funcionamento: vencimento do funcionamento.\n\n2) Como ligar AF e multa à RE\nautuados.numg_processo > processos (traz o protocolo) > detalhamento_agg.protocolo > registro_edificacao (a RE). Multas muito antigas podem não ligar a nenhuma RE: manter fora e avisar quantas ficaram.\n\n3) Regras\n- Protocolos: só deferido e indeferimento sumário; área 0 fica fora.\n- Funcionamento: só o de bloco.\n- AF: entra só Pendente ou Cumprimento informado. Cumprido sai. Multa: só vigente. Advertência não é multa.\n- Prazo: usar o prazo prorrogado quando existir (o BI traz o original e a prorrogação separados).\n- Toda AF e multa leva prazo e motivo. Na multa, o motivo e a AF de origem saem da descrição.\n- A ciência (data em que o interessado tomou ciência) NÃO vem do BI: deixar vazia. O app avisa \"ciência pendente\" ao abrir a edificação.\n- Nunca inventar dado. O que não achar no BI fica em branco.\n\n4) Formato do arquivo (.json)\n{\"tipo\":\"dossie-notificacoes\",\"geradoEm\":\"AAAA-MM-DDTHH:MM:SSZ\",\"rota\":\"descrição\",\"fonte\":\"CBMSC Analytics (BI)\",\"edificacoes\":[\n {\"re\":\"RE8013000550A\",\n  \"protocolos\":[{\"p\":\"F8013003304A\",\"t\":\"F\",\"data\":\"DD/MM/AAAA\",\"area\":\"1089.2\",\"sit\":\"deferido\",\"tipo\":\"Renovação de Funcionamento\"}],\n  \"afs\":[{\"numero\":\"AF8013000036A/26\",\"protocolo\":\"F8013003304A\",\"prazo\":\"13/11/2026\",\"status\":\"pendente\",\"exigencias\":[{\"texto\":\"Solicitar RPCI\",\"prazo\":\"13/11/2026\"}],\"cienciaEm\":\"\"}],\n  \"multas\":[{\"numero\":\"MUL8013000016A/21\",\"infracao\":\"Multa por descumprimento de prazo\",\"motivo\":\"Solicitar vistoria para funcionamento\",\"origem\":\"AF8013000010A/21\",\"valor\":\"1000\",\"status\":\"Vigente (conferido no BI)\",\"cienciaEm\":\"\"}],\n  \"cienciasPendentes\":[]}\n]}\nStatus da AF: \"pendente\" ou \"cumprimento informado\". Uma edificação por item, sempre com o campo \"re\".\n\n5) Entrega\nSalvar o arquivo e importar no Vistoria Quartel. O app mostra uma prévia antes de gravar. Confira por amostragem algumas edificações no dossiê antes de usar em campo.";
+function abrirInstrucoesIA(){
+  var m = document.getElementById('modalInstrIA');
+  if(!m){
+    m = document.createElement('div'); m.id = 'modalInstrIA'; m.className = 'modal-overlay';
+    m.innerHTML = '<div class="modal" style="max-width:640px"><h3>🤖 Como montar isso na minha IA</h3>'+
+      '<div class="sub" style="margin-bottom:8px">Copie o texto e cole na sua IA (ChatGPT, Claude ou outra). Ela precisa de acesso ao BI do CBMSC, ou você entrega a ela as tabelas exportadas.</div>'+
+      '<textarea id="instrIAtxt" readonly style="width:100%;height:46vh;font-size:12px;font-family:monospace"></textarea>'+
+      '<div class="modal-actions"><button class="btn primary" onclick="copiarInstrucoesIA()">📋 Copiar instruções</button><button class="btn" onclick="document.getElementById(\'modalInstrIA\').style.display=\'none\'">Fechar</button></div></div>';
+    document.body.appendChild(m);
+  }
+  document.getElementById('instrIAtxt').value = INSTRUCOES_IA;
+  m.style.display = 'flex';
+}
+function copiarInstrucoesIA(){
+  var t = document.getElementById('instrIAtxt'); t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).catch(function(){ document.execCommand('copy'); }); } else { document.execCommand('copy'); }
+  alert('Instruções copiadas.');
+}
 function abrirImportarTipos(){
   document.getElementById('impTiposLista').innerHTML = IMP_TIPOS.map(function(x, i){
     return '<div class="elist-item" style="cursor:pointer" onclick="escolherImportarTipo('+i+')"><div class="elist-row"><div style="font-size:22px;margin-right:12px">'+x.ic+'</div>'+
