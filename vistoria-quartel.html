@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v178</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v179</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -942,6 +942,7 @@
 
     <div class="modal-actions">
       <button class="btn" onclick="fecharFormEdif()">Cancelar</button>
+      <button class="btn" id="ef-btn-mesclar" onclick="edifAbrirMesclar()" title="Cadastro duplicado (mesmo com RE): esta some e a escolhida fica com as vistorias e os dados">🔗 Mesclar com outra</button>
       <button class="btn" style="background:var(--red2)" id="ef-btn-excluir" onclick="excluirEdificacao()">Excluir</button>
       <button class="btn primary" onclick="salvarFormEdif()">Salvar</button>
     </div>
@@ -3148,6 +3149,7 @@ function abrirFormEdif(id){
   }
   document.getElementById('edifFormTitulo').textContent = e ? 'Editar edificação' : 'Nova edificação';
   document.getElementById('ef-btn-excluir').style.display = e ? 'inline-block' : 'none';
+  document.getElementById('ef-btn-mesclar').style.display = e ? 'inline-block' : 'none';
   document.getElementById('ef-origem').innerHTML = e ? htmlBannerConferir(e, 'conferirEdifQuartel') : '';
 
   document.getElementById('ef-re').value = e ? (e.re||'') : '';
@@ -3246,6 +3248,11 @@ function salvarFormEdif(){
   var linhaHSAtual = efProjetos.filter(function(p){return p.tipo==='habite-se';}).pop();
   var linhaFuncAtual = efProjetos.filter(function(p){return p.tipo==='funcionamento';}).pop();
   var edifAntes = edifEmEdicaoId ? db.edificacoes.find(function(x){return x.id===edifEmEdicaoId;}) : null;
+  var _reNovo = document.getElementById('ef-re').value.trim();
+  if(_reNovo && (!edifAntes || (edifAntes.re||'').trim()!==_reNovo)){
+    var _rep = db.edificacoes.find(function(x){ return x.id!==edifEmEdicaoId && (x.re||'').trim()===_reNovo; });
+    if(_rep && !confirm('Já existe uma edificação com o RE '+_reNovo+': "'+(_rep.nome||'Sem nome')+'"'+(_rep.bairro?' ('+_rep.bairro+')':'')+'.\n\nSalvar mesmo assim vai duplicar o cadastro. Para juntar as duas, cancele e use "Mesclar com outra" na edificação duplicada.\n\nSalvar mesmo assim?')) return;
+  }
 
   var dados = {
     re: document.getElementById('ef-re').value.trim(),
@@ -3622,12 +3629,13 @@ function triagemEnviarMsg(){
 
 // ── Duplicada: escolhe a edificação que já existia e junta (a marcada em campo some; foto e localização vão se faltarem)
 var triagemOrigemId = null;
-function triagemAbrirMescla(id){
-  triagemOrigemId = id;
+var triagemMescGeral = false;
+function triagemAbrirMescla(id, geral){
+  triagemOrigemId = id; triagemMescGeral = !!geral;
   var ov = document.getElementById('modalTriagemMescla');
   if(!ov){
     ov = document.createElement('div'); ov.id = 'modalTriagemMescla'; ov.className = 'modal-overlay';
-    ov.innerHTML = '<div class="modal" style="max-width:640px"><h3>🔗 É duplicada de qual edificação?</h3>'+
+    ov.innerHTML = '<div class="modal" style="max-width:640px"><h3 id="trg-titulo">🔗 É duplicada de qual edificação?</h3>'+
       '<div class="sub" id="trg-sub"></div>'+
       '<input type="text" id="trg-busca" placeholder="Buscar por nome, RE, endereço ou bairro" oninput="triagemRenderLista()" style="margin:10px 0">'+
       '<div id="trg-lista" style="max-height:50vh;overflow:auto"></div>'+
@@ -3636,7 +3644,10 @@ function triagemAbrirMescla(id){
   }
   var db = loadDB();
   var a = db.edificacoes.find(function(x){return x.id===id;});
-  document.getElementById('trg-sub').textContent = 'Marcada em campo: '+(a&&a.nome||'Sem nome')+(a&&a.lat?' (as mais próximas aparecem primeiro)':'');
+  document.getElementById('trg-titulo').textContent = triagemMescGeral ? '🔗 Juntar em qual edificação?' : '🔗 É duplicada de qual edificação?';
+  document.getElementById('trg-sub').textContent = triagemMescGeral
+    ? 'Esta some: '+(a&&a.nome||'Sem nome')+(a&&a.re?' · '+a.re:'')+'. A escolhida fica com as vistorias e os dados (as de mesmo RE aparecem primeiro).'
+    : 'Marcada em campo: '+(a&&a.nome||'Sem nome')+(a&&a.lat?' (as mais próximas aparecem primeiro)':'');
   document.getElementById('trg-busca').value = '';
   ov.style.display = 'flex';
   triagemRenderLista();
@@ -3647,19 +3658,20 @@ function triagemRenderLista(){
   if(!a) return;
   var q = (document.getElementById('trg-busca').value||'').toLowerCase();
   var itens = db.edificacoes.filter(function(e){
-    if(e.id===a.id || e.competencia==='fora') return false;
+    if(e.id===a.id || (!triagemMescGeral && e.competencia==='fora')) return false;
     if(!q) return true;
     return ((e.nome||'')+' '+(e.re||'')+' '+(e.endereco||'')+' '+(e.bairro||'')).toLowerCase().indexOf(q)>=0;
   }).map(function(e){
     var d = (a.lat&&a.lng&&e.lat&&e.lng) ? haversineKm(a.lat,a.lng,e.lat,e.lng)*1000 : 1e12;
-    return {e:e, d:d};
-  }).sort(function(x,y){ return x.d-y.d; }).slice(0,40);
+    var mesmoRe = triagemMescGeral && a.re && (e.re||'').trim()===(a.re||'').trim();
+    return {e:e, d:d, mesmoRe:mesmoRe};
+  }).sort(function(x,y){ return (y.mesmoRe?1:0)-(x.mesmoRe?1:0) || x.d-y.d; }).slice(0,40);
   document.getElementById('trg-lista').innerHTML = itens.length ? itens.map(function(it){
     var e = it.e, f = fotoSrc(e.foto);
     var dist = it.d<1e12 ? (it.d<1000 ? Math.round(it.d)+' m' : (it.d/1000).toFixed(1)+' km') : 'sem localização';
     return '<div class="elist-item" style="cursor:pointer" onclick="triagemConfirmarMescla(\''+e.id+'\')">'+
       '<div class="elist-row">'+(f?'<img src="'+f+'" style="width:44px;height:44px;object-fit:cover;border-radius:8px;margin-right:10px">':'')+
-      '<div style="flex:1;min-width:0"><div class="elist-t">'+escHtmlCampo(e.nome||'Sem nome')+(e.re?' · '+escHtmlCampo(e.re):'')+'</div>'+
+      '<div style="flex:1;min-width:0"><div class="elist-t">'+escHtmlCampo(e.nome||'Sem nome')+(e.re?' · '+escHtmlCampo(e.re):'')+(it.mesmoRe?' · ⚠️ mesmo RE':'')+'</div>'+
       '<div class="elist-s">'+escHtmlCampo([e.endereco,e.bairro].filter(Boolean).join(' · '))+' · '+dist+'</div></div></div></div>';
   }).join('') : '<div class="sub">Nenhuma edificação encontrada.</div>';
 }
@@ -3678,15 +3690,25 @@ function triagemJuntar(destId){
   triagemOrigemId = null;
   return true;
 }
+// Botão "Mesclar com outra" no formulário da edificação (cadastro duplicado, inclusive com RE): esta some, a escolhida fica
+function edifAbrirMesclar(){
+  if(!edifEmEdicaoId) return;
+  var id = edifEmEdicaoId;
+  fecharFormEdif();
+  triagemAbrirMescla(id, true);
+}
 function triagemConfirmarMescla(destId){
   var db = loadDB();
   var a = db.edificacoes.find(function(x){return x.id===triagemOrigemId;});
   var d = db.edificacoes.find(function(x){return x.id===destId;});
   if(!a || !d) return;
-  if(!confirm('Juntar "'+(a.nome||'Sem nome')+'" (marcada em campo) em "'+(d.nome||'Sem nome')+(d.re?' · '+d.re:'')+'"?\n\nA marcada em campo some; a foto, a localização e o telefone passam para a antiga se ela não tiver.')) return;
+  var msg = triagemMescGeral
+    ? 'Juntar "'+(a.nome||'Sem nome')+(a.re?' · '+a.re:'')+'" em "'+(d.nome||'Sem nome')+(d.re?' · '+d.re:'')+'"?\n\nA primeira some. As vistorias e os dados dela passam para a segunda (o que a segunda já tem não é trocado).'
+    : 'Juntar "'+(a.nome||'Sem nome')+'" (marcada em campo) em "'+(d.nome||'Sem nome')+(d.re?' · '+d.re:'')+'"?\n\nA marcada em campo some; a foto, a localização e o telefone passam para a antiga se ela não tiver.';
+  if(!confirm(msg)) return;
   if(!triagemJuntar(destId)) return;
   document.getElementById('modalTriagemMescla').style.display = 'none';
-  triagemAtualizar();
+  if(triagemMescGeral){ triagemMescGeral = false; renderEdificacoes(); } else triagemAtualizar();
 }
 
 // ════════════════════════════════════════
