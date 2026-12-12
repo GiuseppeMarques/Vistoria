@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v181</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v182</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -3422,7 +3422,30 @@ function renderCampo(){
     h += '<div class="empty"><div class="ico">📍</div>Nenhuma edificação levantada em campo aguardando triagem.<br>'+
       'Marque uma no Vistoria Campo ("Marcar edificação") pra ela aparecer aqui.</div>';
   } else {
-    h += '<div class="grid-campo">'+pendentes.map(function(e){ return htmlCardEdifCampo(e); }).join('')+'</div>';
+    var fm = window._campoFiltro || 'todas';
+    var diaDe = function(e){ var q = e.criadoEm || (e.aConferir && e.aConferir.em); if(!q) return ''; var d = new Date(q); if(isNaN(d)) return ''; return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
+    var dias = {}; pendentes.forEach(function(e){ var k = diaDe(e)||'sem'; dias[k] = (dias[k]||0)+1; });
+    var listaDias = Object.keys(dias).sort().reverse();
+    if(fm==='dia' && !window._campoDia) window._campoDia = listaDias[0];
+    var lista = pendentes.slice(), refTxt = '';
+    if(fm==='dia'){ lista = lista.filter(function(e){ return (diaDe(e)||'sem')===window._campoDia; }); }
+    if(fm==='prox'){
+      var ref = window._campoRef || {lat:-27.7003, lng:-49.3306, nome:'quartel de Alfredo Wagner'};
+      refTxt = 'Distância a partir de: '+ref.nome+'.';
+      lista.forEach(function(e){ e._distKm = (e.lat&&e.lng) ? haversineKm(ref.lat, ref.lng, Number(e.lat), Number(e.lng)) : 1e9; });
+      lista.sort(function(a,b){ return a._distKm-b._distKm; });
+    }
+    var chip = function(k, rot){ return '<button class="btn'+(fm===k?' primary':'')+'" style="width:auto;padding:7px 14px" onclick="campoFiltrar(\''+k+'\')">'+rot+'</button>'; };
+    h += '<div class="toolbar" style="margin:10px 0;flex-wrap:wrap;gap:8px">'+chip('todas','Todas ('+pendentes.length+')')+chip('dia','Por dia')+chip('prox','Por proximidade');
+    if(fm==='dia'){
+      h += '<select onchange="window._campoDia=this.value;renderCampo()" style="width:auto">'+listaDias.map(function(k){ var rot = k==='sem' ? 'Sem data' : k.split('-').reverse().join('/'); return '<option value="'+k+'"'+(k===window._campoDia?' selected':'')+'>'+rot+' ('+dias[k]+')</option>'; }).join('')+'</select>';
+    }
+    if(fm==='prox'){
+      h += '<button class="btn" style="width:auto;padding:7px 14px" onclick="campoUsarMinhaLocalizacao()">📍 Usar minha localização</button>';
+    }
+    h += '</div>';
+    if(refTxt) h += '<div class="sub" style="margin-bottom:8px">'+refTxt+' Mais perto primeiro.</div>';
+    h += lista.length ? '<div class="grid-campo">'+lista.map(function(e){ return htmlCardEdifCampo(e); }).join('')+'</div>' : '<div class="empty">Nenhuma edificação neste filtro.</div>';
   }
   var fora = (db.edificacoes||[]).filter(function(e){ return e.origem==='campo' && e.competencia==='fora'; });
   if(fora.length){
@@ -3434,6 +3457,12 @@ function renderCampo(){
   grid.innerHTML = h;
 }
 
+function campoFiltrar(k){ window._campoFiltro = k; renderCampo(); }
+function campoUsarMinhaLocalizacao(){
+  if(!navigator.geolocation){ alert('Este navegador não informa a localização.'); return; }
+  navigator.geolocation.getCurrentPosition(function(p){ window._campoRef = {lat:p.coords.latitude, lng:p.coords.longitude, nome:'sua localização atual'}; renderCampo(); },
+    function(){ alert('Não consegui pegar sua localização. Mantive a distância a partir do quartel.'); }, {enableHighAccuracy:false, timeout:10000});
+}
 function escHtmlCampo(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function htmlCardEdifCampo(e){
@@ -3447,6 +3476,7 @@ function htmlCardEdifCampo(e){
     '<div class="meta">'+
       (data ? '📅 '+data+'<br>' : '')+
       (end ? '🏠 '+escHtmlCampo(end)+'<br>' : '')+
+      ((window._campoFiltro==='prox' && e._distKm<1e8) ? '🧭 '+e._distKm.toFixed(1).replace('.',',')+' km<br>' : '')+
       ((e.lat&&e.lng) ? '📌 '+Number(e.lat).toFixed(6)+', '+Number(e.lng).toFixed(6)+'<br>' : '<span style="color:var(--amar)">⚠️ sem localização</span><br>')+
     '</div>'+
     (e.responsavel && (e.responsavel.nome||e.responsavel.tel) ? '<div class="meta">👤 '+escHtmlCampo(e.responsavel.nome||'')+(e.responsavel.tel?' · 📞 '+escHtmlCampo(e.responsavel.tel):'')+'</div>' : '')+
