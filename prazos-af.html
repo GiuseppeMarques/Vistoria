@@ -49,7 +49,7 @@ table.nx select{padding:5px;font-size:13px;border:1px solid #cfc7bf;border-radiu
 <body>
 <header>
 <svg viewBox="0 0 64 64"><path d="M32 3 7 12v18c0 15 10 26 25 31 15-5 25-16 25-31V12Z" fill="#fff"/><path d="M32 8 12 15v15c0 12 8 21 20 26 12-5 20-14 20-26V15Z" fill="#8f1d1d"/><circle cx="32" cy="31" r="12" fill="none" stroke="#ffb43a" stroke-width="3.5"/><path d="M32 23v8l6 4" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
-<div><h1>Prazos de AF · CBMSC</h1><small>IN 1 Parte 1 e IN 2 (2024) · versão 1 · estimativa para conferência</small></div>
+<div><h1>Prazos de AF · CBMSC</h1><small>IN 1 Parte 1 e IN 2 (2024) · versão 1.1 · estimativa para conferência</small></div>
 </header>
 <nav><button data-t="af" class="on">Prazo da AF</button><button data-t="mu">Multa</button><button data-t="rc">Recursos e outros prazos</button><button data-t="man">Manual</button></nav>
 
@@ -106,7 +106,7 @@ table.nx select{padding:5px;font-size:13px;border:1px solid #cfc7bf;border-radiu
 
 <!-- ===== MANUAL ===== -->
 <main id="t-man" class="one"><section class="card man"><h2>Manual do app Prazos de AF</h2>
-<p class="rf">Versão 1 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: IN 1 Parte 1 e IN 2 do CBMSC (2024)</p>
+<p class="rf">Versão 1.1 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: IN 1 Parte 1 e IN 2 do CBMSC (2024)</p>
 <h3>1. Finalidade</h3>
 <p>O app indica os prazos máximos que podem constar no cronograma do auto de fiscalização (AF), até quando cabem prorrogações, o que acontece se o prazo vencer, a gravidade e a estimativa do valor da multa e os prazos de recurso. Não depende dos dados da edificação, exceto três informações: situação (nova, recente ou existente), se o sistema é vital e se o imóvel é público. O resultado é estimativa para conferência; a decisão do prazo é do SSCI.</p>
 <h3>2. Aba Prazo da AF</h3>
@@ -136,6 +136,7 @@ table.nx select{padding:5px;font-size:13px;border:1px solid #cfc7bf;border-radiu
 <li>O prazo máximo é teto, não direito: o SSCI define o prazo pela complexidade, risco, custo e licitação (IN 1 P1, art. 135, § 5º).</li>
 <li>Prorrogação só com pedido fundamentado no e-SCI antes do vencimento; negada, não cabe novo pedido para o mesmo item.</li>
 <li>Pontos em que a IN não é clara aparecem em faixa amarela.</li>
+<li>A cassação de atestado não se aplica mais (ADI STF 7546; Notas Técnicas 01/2026 e 02/2026). Sem corrigir a irregularidade da multa, não se concede novo atestado depois do vencimento do atual.</li>
 <li>O app não guarda dados: ao fechar, o preenchimento se perde. Use PDF ou Copiar resumo para registrar.</li>
 </ul>
 <div class="btns noprint"><button class="btn" onclick="window.print()">Imprimir / PDF do manual</button></div></section></main>
@@ -211,7 +212,7 @@ function calc(){const out=$('out'),c=D0($('cien').value);if(!c){out.innerHTML='<
  '<li>O máximo é teto, não direito: o SSCI define o prazo pela complexidade, risco, custo e licitação (IN 1 P1, art. 135, § 5º). O responsável e o RT podem propor cronograma justificado (§ 6º).</li>'+
  '<li>Prorrogação: pedido fundamentado no e-SCI antes do vencimento; decide o chefe do SSCI ou BM delegado; o prazo fica suspenso até a decisão; negada, não cabe novo pedido para o mesmo item (art. 138, §§ 1º, 6º e 7º).</li>'+
  '<li>Sem PPCI: a AF pede o projeto e os sistemas vitais; os demais sistemas só depois da aprovação, com prazo por sistema (art. 135, nota 14).</li>'+
- '<li>Descumprido o prazo: multa (IN 2, art. 20, I), com novo prazo de até 180 dias para sanar (art. 30). Vencido o prazo da multa sem sanar, não cabe novo atestado de regularização (IN 1 P1, art. 130, § 2º) e pode haver cassação (IN 2, art. 63, III). Vitais não sanados no PAI caracterizam grave risco e permitem interdição (IN 2, art. 56, V).</li></ul>';
+ '<li>Descumprido o prazo: multa (IN 2, art. 20, I), com novo prazo de até 180 dias para sanar (art. 30). Sem sanar a irregularidade da multa, não se concede novo atestado depois que o atual vencer (IN 1 P1, art. 130, § 2º; NT 01/2026). A cassação de atestado deixou de existir (ADI STF 7546; NT 01/2026 e 02/2026); o atestado só pode ser anulado se houver vício que comprometa os sistemas. Vitais não sanados no PAI caracterizam grave risco e permitem interdição (IN 2, art. 56, V).</li></ul>';
  H+='<p class="rf" style="margin-top:12px">Estimativa para conferência. A decisão do prazo é do SSCI. Textos das INs do CBMSC vigentes (2024).</p>';
  out.innerHTML=H;T.push('','_Estimativa para conferência. GBM Alfredo Wagner._');window._t=T.join('\n')}
 // ---------- Multa ----------
@@ -236,7 +237,7 @@ function multa(){let coef=0;const sel=[];document.querySelectorAll('#tsis select
   H+='<div class="res"><div class="big">R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'</div><div class="dl"><b>FRI</b><span>'+FRI.toFixed(2).replace('.',',')+'</span><b>FIC</b><span>'+String(G[1]).replace('.',',')+'</span><b>FO</b><span>'+String(fo).replace('.',',')+'</span><b>FAA</b><span>'+String(FAA).replace('.',',')+'</span><b>FRA</b><span>'+String(fra).replace('.',',')+'</span><b>Fórmula</b><span>R$ '+bruto.toLocaleString('pt-BR',{maximumFractionDigits:2})+(bruto!==v?', ajustado à faixa':'')+'</span></div><div class="rf">Valor = FRI × FIC × FO × FAA × FRA (IN 2, Anexo B, equações 1 a 3).</div></div>';
   if(MS.bom&&ag)H+='<div class="rf">Agravantes somados e multiplicados pelo atenuante (equação 3).</div>';if(fra===1)H+='<div class="banner w">FRA igual a 1: o valor real é maior. Informe o fator vigente.</div>'}
  else H+='<div class="rf">Preencha área total e ocupação para estimar o valor.</div>';
- H+='<h2 style="margin-top:14px">Depois da multa</h2><ul style="margin:4px 0 0 18px;padding:0;font-size:14px"><li>Pagamento em 30 dias da autuação (art. 32); não paga até o fim do ano, dívida ativa (art. 34). A multa não quitada não impede atestado (art. 33).</li><li>Novo prazo para sanar: até 180 dias, a critério de quem autua (art. 30). Pagar não dispensa a correção (art. 31).</li><li>Recurso ordinário em 5 dias úteis do recebimento (art. 81).</li><li>Reincidência (mesmo tipo, em 5 anos após decisão definitiva): +20% sobre o valor anterior a cada vez, sem teto (arts. 14 e 35, § 1º).</li><li>Não sanado após o AI irrecorrível: cassação do atestado (art. 63, III).</li></ul>';
+ H+='<h2 style="margin-top:14px">Depois da multa</h2><ul style="margin:4px 0 0 18px;padding:0;font-size:14px"><li>Pagamento em 30 dias da autuação (art. 32); não paga até o fim do ano, dívida ativa (art. 34). A multa não quitada não impede atestado (art. 33).</li><li>Novo prazo para sanar: até 180 dias, a critério de quem autua (art. 30). Pagar não dispensa a correção (art. 31).</li><li>Recurso ordinário em 5 dias úteis do recebimento (art. 81).</li><li>Reincidência (mesmo tipo, em 5 anos após decisão definitiva): +20% sobre o valor anterior a cada vez, sem teto (arts. 14 e 35, § 1º).</li><li>Não sanado: sem novo atestado depois do vencimento do atual, enquanto não corrigir (NT 01/2026, item 3.3). A cassação (arts. 63 a 65) não se aplica mais (NT 02/2026).</li></ul>';
  $('mout').innerHTML=H}
 // ---------- Recursos ----------
 const RT=[['ro','Recurso ordinário (contra auto de infração)',5,'u','IN 2, art. 81','do recebimento do auto'],['roj','Julgamento do recurso ordinário',10,'u','IN 2, art. 81, parágrafo único','do recebimento do recurso'],['re','Recurso especial',5,'u','IN 2, art. 82','da decisão do recurso ordinário'],['rej','Julgamento do recurso especial',10,'u','IN 2, art. 83, parágrafo único','do recebimento do recurso'],['rx','Recurso extraordinário (interdição ou gravíssima)',5,'u','IN 2, art. 84','da decisão do recurso especial'],['rxj','Julgamento do recurso extraordinário',10,'u','IN 2, art. 84, § 2º','do recebimento do recurso'],['rs','Recurso de suspensão da interdição',5,'u','IN 2, art. 80','da data do auto de interdição'],['rsj','Julgamento da suspensão da interdição',2,'u','IN 2, art. 80, § 2º','do dia seguinte ao recebimento'],['pag','Pagamento da multa',30,'c','IN 2, art. 32, parágrafo único','da autuação'],['m180','Prazo máximo para sanar após multa',180,'c','IN 2, art. 30','do recebimento do auto de infração'],['rtec','Recurso técnico (decisão desfavorável a requerimento)',30,'c','IN 1 P1, art. 151, § 1º','da decisão técnica'],['par','Parecer, decisão técnica ou resposta a requerimento',10,'u','IN 1 P1, art. 24','do registro no e-SCI'],['func1','Vistoria de funcionamento após o habite-se',1,'a','IN 1 P1, art. 106','da concessão do habite-se'],['atf','Validade do atestado de funcionamento',1,'a','IN 1 P1, art. 119','da emissão'],['rein','Período de reincidência',5,'a','IN 2, art. 14','da decisão definitiva']];

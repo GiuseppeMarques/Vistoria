@@ -60,12 +60,13 @@ nav button.on{color:#fff;border-bottom-color:#ffb43a;font-weight:600}
 .res .btn{padding:7px 12px;font-size:13px;margin-top:6px}
 @media print{body.pman #t-calc,body.pman #t-enq,body.pman #t-ris,body.pman #t-sal,body.pman #t-glo{display:none!important}header,nav,.form,.btns,.noprint,#flash{display:none!important}main{display:block;padding:0}.pb{display:block!important}.card{border:0}.prev{break-inside:avoid}}
 .man p,.man li,.man td{text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.5}.man h3{margin:18px 0 6px;color:var(--red)}.man ol,.man ul{padding-left:20px}.man table{width:100%}.man td:first-child{text-align:left;width:30%}
+.isen li.alon{background:#fde7e5;color:#6b1010;font-weight:600;border-radius:6px;padding:2px 6px}
 </style>
 </head>
 <body>
 <header>
 <svg viewBox="0 0 64 64" id="logo"><path d="M32 3 7 12v18c0 15 10 26 25 31 15-5 25-16 25-31V12Z" fill="#fff"/><path d="M32 8 12 15v15c0 12 8 21 20 26 12-5 20-14 20-26V15Z" fill="#8f1d1d"/><path d="M33 17c1 6-5 8-5 15 0 4 2 7 5 8-1-3 0-5 3-7 0 3 2 4 2 7 3-2 4-5 4-8 0-7-6-9-9-15Z" fill="#ffb43a"/><rect x="20" y="42" width="24" height="3" rx="1.5" fill="#fff"/><rect x="20" y="47" width="16" height="3" rx="1.5" fill="#fff"/></svg>
-<div><h1>Preventivos exigidos · CBMSC</h1><small>IN 1 Parte 2 (2024) · versão 10 · conferida · estimativa para conferência</small></div>
+<div><h1>Preventivos exigidos · CBMSC</h1><small>IN 1 Parte 2 (2024) · versão 11 · conferida · estimativa para conferência</small></div>
 </header>
 <nav><button data-t="calc" class="on">Cálculo</button><button data-t="enq">Enquadramento (mista, secundária, subsidiária)</button><button data-t="ris">Subsolos e riscos específicos</button><button data-t="sal">Salvas</button><button data-t="glo">Glossário</button><button data-t="man">Manual</button></nav>
 <main class="tab on" id="t-calc">
@@ -115,7 +116,7 @@ nav button.on{color:#fff;border-bottom-color:#ffb43a;font-weight:600}
 <div id="impbox" style="position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:21;padding:16px"><div class="box" style="background:#fff;border-radius:12px;max-width:560px;width:100%;padding:18px"><h3 style="margin:0 0 8px">Importar dados da edificação</h3><p class="hint">Cole a mensagem que o solicitante enviou pelo formulário "Dados da edificação" da triagem.</p><textarea id="imptxt" style="width:100%;height:220px;font-size:14px"></textarea><div class="btns"><button class="btn" id="impok">Importar</button><button class="btn sec" id="impx">Cancelar</button></div></div></div>
 <main class="tab" id="t-man" style="grid-template-columns:1fr"><section class="card"><div class="man">
 <h2>Manual do app Preventivos CBMSC</h2>
-<p class="rf">Versão 10 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: INs do CBMSC vigentes (2024)</p>
+<p class="rf">Versão 11 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: INs do CBMSC vigentes (2024)</p>
 
 <h3>1. Finalidade</h3>
 <p>O app estima quais sistemas e medidas de segurança contra incêndio (preventivos) uma edificação precisa, com base na IN 1 Parte 2 (Anexo B) e nas INs de cada sistema. Mostra também as isenções possíveis, o dimensionamento básico, os documentos que o responsável técnico (RT) apresenta em cada fase e a periodicidade dos laudos no funcionamento. O resultado é uma estimativa para conferência: não substitui a análise do PPCI nem o dimensionamento feito pelo RT.</p>
@@ -202,6 +203,8 @@ nav button.on{color:#fff;border-bottom-color:#ffb43a;font-weight:600}
 <li>O resultado é estimativa; a exigência final é a do PPCI analisado.</li>
 <li>Divisões do grupo L acima de 750 m² ou 12 m seguem a IN 30 e não são calculadas.</li>
 <li>Pontos em que a IN é ambígua aparecem sinalizados; o app adota a leitura a favor da segurança.</li>
+<li>Na lista de isenções, item em vermelho é uma ressalva que vale para o caso informado (ex.: isenções de iluminação e sinalização não valem para F-6 e F-11).</li>
+<li>No controle de fumaça, o app mostra pelo Anexo A da IN 10 em que locais o sistema é exigido para a divisão, ou se ela é dispensada.</li>
 <li>Valores digitados errados geram resultado errado: confira área, altura e divisão.</li>
 <li>Os dados das edificações não saem do aparelho, exceto quando o usuário envia ou faz backup.</li>
 </ul>
@@ -437,9 +440,11 @@ function v3Render(d,list,pv){
   (c==null?'<li>Informe a <b>carga de incêndio</b> para definir o tipo do sistema e a reserva técnica.</li>':'')+
   '<li>Tipo: '+(c==null?'até 1.200 MJ/m²: <b>tipo I</b> (hidrante, mangueira 40 mm, saída simples, 70 L/min) ou <b>tipo II</b> (mangotinho, 25 mm = 80 L/min ou 32 mm = 100 L/min); acima de 1.200 MJ/m²: <b>tipo III</b> (hidrante 40 mm, saída dupla, 300 L/min)':hi?'<b>tipo III</b>: hidrante, mangueira 40 mm, saída dupla, esguicho regulável, <b>300 L/min</b> no esguicho; mangotinho não admitido (art. 7º, § 1º)':'<b>tipo I</b>: hidrante, mangueira 40 mm, saída simples, <b>70 L/min</b>; ou <b>tipo II</b>: mangotinho, 25 mm (80 L/min) ou 32 mm (100 L/min), no todo ou em parte (art. 7º)')+' (art. 72, Tabela 3).</li>'+
   '<li>Saídas simultâneas no cálculo: '+(hi?'2, qualquer que seja o número de hidrantes':'1 hidrante → 1; 2 a 4 → 2; 5 a 6 → 3; mais de 6 → 4')+' (art. 74, Tabela 3).</li>'+
+  '<li>Reserva: lago, lagoa, rio ou açude perene pode ser reservatório inferior; cisterna ou água de reuso sem ligação ao consumo exige renovação periódica e teste com DRT a cada 5 anos (arts. 80 e 88). Reservatório dispensa proteção ao fogo afastado 6 m de parede cega, 12 m de fachada com aberturas ou 6 m da divisa (art. 88, § 3º).</li>'+
+  '<li>Bombas: reforço 1 com fonte reserva; recalque 2 (principal e reserva). Bomba a combustão UL/FM dispensa reserva; elétrica UL/FM dispensa bomba reserva, mantendo fonte reserva (art. 90).</li>'+
   '<li>Reserva técnica (RTI): '+(vol==null?'depende da carga; de 5 m³ (até 1.200 MJ/m² e 2.500 m²) para cima':'<b>'+vol+' m³</b> para '+d.area.toLocaleString('pt-BR')+' m² e '+c+' MJ/m²')+'. Mista: média ponderada da carga; blocos isolados: RTI por bloco (art. 79, Tabela 4).</li>'+
   '<li>Quantidade: qualquer ponto alcançado pelo esguicho com a mangueira no trajeto real e jato de 4 m, com visão direta; no mínimo 1 por pavimento (art. 62). Mangueira até 30 m em qualquer situação (15+15); acima só nos casos da Tabela 2 (art. 38).</li>'+
-  '<li>Local: circulação ou área comum, até 5 m das portas externas, escadas ou acessos; nunca em escada, rampa, antecâmara ou patamar (arts. 58 e 60). Depósito, garagem e grupos G, I, J: quadrado vermelho de 1 m com borda amarela no piso (art. 61).</li>'+
+  '<li>Local: circulação ou área comum, até 5 m das portas externas, escadas ou acessos; nunca em escada, rampa, antecâmara ou patamar, salvo adequação de existente ou recente (arts. 58 e 60, parágrafo único). Depósito, garagem e grupos G, I, J: quadrado vermelho de 1 m com borda amarela no piso (art. 61).</li>'+
   '<li>Pressão máxima de 100 mca no esguicho, com redutora em by-pass se passar (art. 75). Hidrante de recalque tipo coluna, 65 mm, engate a 45° para baixo, entre 60 e 150 cm do piso; registro adicional acima de 1.000 L/min (arts. 63 a 65).</li></ul></div>'}
  const S=sdai(d.div,d.area,d.h);
  if(has(/Alarme/)){H+='<div class="res"><b>Alarme de incêndio</b> <span class="rf">(IN 12)</span><ul>'+
@@ -526,7 +531,7 @@ function v4Render(d,list,tot){
   '<li>Cobre toda a área, inclusive escada comum, rampa de pessoas e entreforro com forro ou carga combustível (art. 9º).</li>'+
   '<li>RTI pelo tempo de operação da NBR; pode ser única com o hidrante se somar os dois volumes (art. 11). Mista: vazão do maior risco e tempo do predominante (art. 12).</li>'+
   '<li>2 bombas (principal e reserva) com fonte reserva; dispensa a reserva com bomba a combustão UL/FM (art. 15). Tubulação aparente vermelha (art. 14).</li>'+
-  '<li>Risco leve admite compartimentar com chuveiro de janela (cortina d\'água) (art. 17).</li></ul></div>';
+  '<li>Risco leve admite compartimentar com chuveiro de janela (cortina d’água) (art. 17).</li></ul></div>';
  if(has(/Brigada/)){const b=brig3(d.div);let t='';
   if(b==='naoaplica')t='Brigadista orgânico não se aplica a '+d.div+' (recomenda-se a capacitação EaD do CBMSC).';
   else if(b==='isento')t=d.div+' é isento de brigadistas orgânicos.';
@@ -584,7 +589,7 @@ function v5Render(d,list,tot){
  if(has(/Instalações elétricas/))H+='<div class="res"><b>Instalações elétricas</b> <span class="rf">(IN 19)</span><ul><li>Circuito exclusivo e protegido para cada sistema (iluminação e sinalização podem dividir); fora do disjuntor geral, exceto iluminação e sinalização (arts. 6º e 7º).</li><li>Quadros com motores de SCI identificados "SISTEMAS DE SEGURANÇA CONTRA INCÊNDIO" (art. 8º). Sem DR nos circuitos de SCI (art. 11). Até 30 V em iluminação, sinalização e alarme (art. 12).</li><li>Motogerador interno: acesso restrito, porta P-30 ou metálica, paredes TRRF 2 h, iluminação, detector de temperatura, extintor externo e contenção (art. 15).</li><li>Habite-se: DRT de execução, aterramento e verificação final (art. 18). Funcionamento: DRT de manutenção a cada 10 anos (risco III), 5 (risco IV) ou 3 (risco V) (art. 19).</li></ul></div>';
  if(has(/Hidrantes urbanos/))H+='<div class="res"><b>Hidrante urbano</b> <span class="rf">(IN 25)</span><ul><li>Raio de ação de até 2.500 m; vazão mínima de 1.000 L/min no mais desfavorável; rede de 150 mm (100 mm em municípios até 100 mil habitantes com redes existentes) (arts. 6º a 8º).</li><li>Tipo coluna, todo amarelo, nas esquinas e no meio das quadras grandes (arts. 10 e 13). Condomínio horizontal A-1 com mais de 350 lotes: obrigatório (art. 11).</li></ul></div>';
  if(has(/Plano de emergência/))H+='<div class="res"><b>Plano de emergência</b> <span class="rf">(IN 31)</span><ul><li>Mínimo: procedimentos básicos (alerta, análise, apoio externo, abandono etc.), simulados com registro, plantas de emergência e de risco, programa de manutenção dos sistemas e divulgação e treinamento (arts. 9º a 13).</li><li>Divulgar o PE a todos os ocupantes; manutenção dos sistemas conforme IN 4 (arts. 22 a 24).</li>'+(['F-5','F-6','F-7','F-11','F-3'].includes(d.div)?'<li>Locais de espetáculo, dança, cinema e arenas: anunciar os procedimentos antes do evento, repetindo a cada 3 horas (IN 1 Parte 2, art. 13, §§ 3º e 4º).</li>':'')+'</ul></div>';
- if(has(/Controle de fumaça/))H+='<div class="res"><b>Controle de fumaça</b> <span class="rf">(IN 10)</span><ul><li>Projeto preferencialmente pela NBR 16983 (aceitas NFPA 92, BS EN 12101 e IT 246), de competência do RT (art. 7º).</li><li>Isenções no card do preventivo (art. 6º: rotas curtas e unidades pequenas compartimentadas, ou chuveiros ESFR).</li></ul></div>';
+ if(has(/Controle de fumaça/))H+='<div class="res"><b>Controle de fumaça</b> <span class="rf">(IN 10)</span><ul><li>Projeto preferencialmente pela NBR 16983 (aceitas NFPA 92, BS EN 12101 e IT 246), de competência do RT (art. 7º).</li><li>Isenções no card do preventivo (art. 6º: rotas curtas e unidades pequenas compartimentadas, ou chuveiros ESFR).</li></ul>'+scfAnexo(d)+'</div>';
  return H}
 // seletor de destinação (IN 3)
 function destHtml(div){const L=IN3.filter(x=>x[0]===div);if(!L.length)return'';return'<label>Destinação (IN 3, Anexo A)</label><select id="dest"><option value="">Escolha para preencher a carga…</option>'+L.map((x,i)=>'<option value="'+i+'">'+esc(x[1])+' · '+esc(x[2])+(/\d/.test(x[2][0])?' MJ/m²':'')+'</option>').join('')+'</select><div class="hint" id="desthint"></div>'}
@@ -703,6 +708,57 @@ function riscosOut(){const o=$('rout');let h='';const row=window._sub;
   h+='<div class="res"><b>Subsolo: '+esc(row[0])+', '+esc(row[1])+' m², '+esc(row[2])+'</b><div style="margin-top:4px">'+esc(row[3]).replace(/ OU /g,'<br><b>OU</b> ')+'</div>'+(ns.length?'<ul>'+ns.map(n=>{const x=T30.notes.find(y=>y[0]===n);return x?'<li><b>'+n+':</b> '+esc(x[1])+'</li>':''}).join('')+'</ul>':'')+'<div class="rf">Medidas adicionais às da ocupação (nota geral b). Compartimentar o subsolo dos demais pisos (nota 7). Até 500 m² compartimentados entre si pela IN 14, cada ambiente pode ser avaliado sozinho (nota geral c). IN 1 Parte 2, Anexo B, Tabela 30.</div></div>'}
  RISCOS.filter(r=>RS[r.k]).forEach(r=>h+='<div class="res"><b>'+esc(r.t)+'</b> <span class="rf">('+r.in+')</span>'+r.html+'</div>');
  o.innerHTML=h||'<div class="empty">Informe o subsolo ou marque um risco específico.</div>'}
+
+// ===== v11: achados da leitura detalhada das INs (12/12/2026) =====
+const C3='corredores de circulação até a escada de segurança, área de refúgio ou área externa',AT6='átrios com altura superior a 6 m e corredores ligados ao átrio usados como rota de fuga',S300='salas ou compartimentos maiores que 300 m² (com permanência de pessoas)';
+function scfAnexo(d){const v=d.div,g=v[0],h=d.h,ar=d.area,L=d.lot;let loc=null,dis=false,cond='';
+ const all=[C3,AT6,S300];
+ if(['A-2','A-3'].includes(v))loc=[AT6];
+ else if(g==='B'){if(h>90)loc=[C3,S300];else{cond='até 90 m';loc=h>30?['átrios com altura superior a 6 m e corredores ligados, em edificação acima de 30 m (só nesses locais)']:[];}}
+ else if(g==='C'){if(h>90)loc=all;else if(v==='C-3'&&h>12)loc=['átrios com altura superior a 12 m e corredores ligados usados como rota de fuga (dispensa chuveiros nesses locais se a carga for inferior a 300 MJ/m²)'];else loc=[]}
+ else if(g==='D'||g==='E')loc=all;
+ else if(v==='F-1')loc=h>90?all:[];else if(v==='F-2')loc=h>12?[C3]:[];
+ else if(['F-3','F-9'].includes(v))dis=true;
+ else if(v==='F-4')loc=(h>6&&L>2000)?[C3,AT6,'subsolos, salvo sem permanência prolongada de pessoas (aí opcional)']:(L==null&&h>6?null:[]);
+ else if(['F-5','F-6','F-10'].includes(v))loc=(h>6&&L>2000)?[C3,AT6]:(L==null&&h>6?null:[]);
+ else if(v==='F-8')loc=h>60?[C3,AT6]:[];else if(v==='F-11')loc=L>500?(h>6?[C3,AT6]:[]):(L==null?null:[]);
+ else if(['G-1','G-2'].includes(v))loc=h>90?[C3]:[];else if(['G-3','G-4','G-5','H-1','I-1','I-2','J-1','J-2','J-3'].includes(v)||/^[KLM]/.test(g))dis=true;
+ else if(['H-2','H-3'].includes(v))loc=h>30?all:[];else if(['H-4','H-6'].includes(v))loc=h>90?all:[];
+ else if(v==='H-5')loc=h>30?all:[],cond='instituição penal segue a IN 26';
+ else if(['I-3','J-4'].includes(v))loc=ar>20000?all:[];
+ let H='<div class="blk"><div class="lbl">Onde o controle de fumaça é exigido (IN 10, Anexo A)</div>';
+ if(dis)H+='<div><b>'+v+': dispensada de controle de fumaça</b> pelo Anexo A da IN 10, mesmo que a tabela da IN 1 Parte 2 indique o sistema.</div>';
+ else if(loc===null)H+='<div>Depende da lotação: informe a lotação total para saber se o controle de fumaça entra.</div>';
+ else if(!loc.length)H+='<div><b>Nenhum local exigido</b> para '+v+' com '+(h!=null?h+' m':'essa altura')+(ar?' e '+ar.toLocaleString('pt-BR')+' m²':'')+' pelo Anexo A da IN 10'+(cond?' ('+cond+')':'')+'. Confira se a tabela da IN 1 Parte 2 exige por outro motivo (subsolo, átrio).</div>';
+ else H+='<ul>'+loc.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(cond?'<div class="rf">'+esc(cond)+'</div>':'');
+ H+='<div class="rf">Subsolo: quando a IN 1 exigir, em todo o subsolo, salvo sem permanência prolongada de pessoas (opcional). Subsolo só de estacionamento: não exige extração, só renovação de ar (art. 21, parágrafo único).</div></div>';return H}
+// ---- isenções e dispensas adicionais ----
+(function(){const P=(k,a)=>{ISEN[k]=(ISEN[k]||[]).concat(a)};
+ const DET={t:'Carga de incêndio pode ser reclassificada pelo método determinístico (IN 3, Anexo C), com planilha assinada pelo RT e pelo proprietário; é o caminho para usar as isenções por carga quando o valor da tabela não reflete o imóvel.',r:'IN 3, art. 6º, §§ 3º e 4º'};
+ const QA={t:'Para pedir isenção, o PPCI deve destacar em planta as áreas desconsideradas e trazer quadro de áreas próprio.',r:'IN 1 Parte 2, art. 20, § 1º, IV'};
+ P('Hidráulico preventivo',[DET,QA,{t:'Leiaute indefinido: prever ramais (pontos de ligação) com vazão e pressão; o ambiente só pode ser ocupado depois do projeto complementar e da instalação.',r:'IN 7, art. 8º, §§ 1º e 2º',alerta:true},{t:'Hidrante dispensado de cobertura nos locais do art. 9º (exceto estacionamento), sem precisar do alcance da mangueira vizinha.',r:'IN 7, art. 10, III, e § 2º'}]);
+ P('SDAI',[DET,QA]);
+ P('Proteção estrutural',[DET]);
+ P('Iluminação de emergência',[{t:'As isenções acima NÃO valem para F-6 e F-11, salvo ambientes com acesso único e menos de 8 m².',r:'IN 11, art. 5º, § 3º',alerta:true,f:d=>['F-6','F-11'].includes(d.div)},{t:'Mais de dois ambientes antes da circulação ou da saída: exige iluminação no ambiente que dá acesso à circulação.',r:'IN 11, art. 5º, § 2º'}]);
+ P('Sinalização',[{t:'As isenções acima NÃO valem para F-6 e F-11, salvo ambientes com acesso único e menos de 8 m².',r:'IN 13, art. 5º, § 3º',alerta:true,f:d=>['F-6','F-11'].includes(d.div)},{t:'Placas aprovadas por versões anteriores da IN continuam válidas até a troca por deterioração; trocar pelos modelos novos não exige alterar PPCI/RPCI.',r:'IN 13, art. 33'}]);
+ P('CMAR',[{t:'Imóvel com área inferior a 750 m² e altura até 12 m: CMAR exigido só nas rotas de fuga e saídas de emergência (não vale para os grupos F e L).',r:'IN 18, art. 5º, §§ 1º e 2º',p:true,f:d=>d.area<750&&d.h<=12&&!/^[FL]-/.test(d.div)},{t:'Evento temporário em imóvel já regularizado: isento de DRT e laudo de CMAR se mantidas as características originais.',r:'IN 18, art. 16, parágrafo único'}]);
+ P('Compartimentação',[
+  {t:'Horizontal: dispensada nas áreas destinadas exclusivamente a estacionamento de veículos.',r:'IN 14, art. 12, § 2º'},
+  {t:'Vertical: não quebra a compartimentação a ligação de até 3 pavimentos consecutivos acima da descarga (átrio, escada, rampa, escada rolante) se a soma das áreas couber na Tabela 2; pavimentos de garagem interligados também não quebram.',r:'IN 14, art. 29, §§ 1º e 2º'},
+  {t:'Entre unidades autônomas: com chuveiros automáticos, dispensadas as paredes TRRF 60 min e as portas de 30 min.',r:'IN 14, art. 21, § 1º'},
+  {t:'Vertical, dispensa alternativa à IN 1 Parte 2: grupos A e B até 60 m com detecção e distância máxima reduzida em 60% (de 60 a 120 m: detecção, chuveiros, unidades compartimentadas e envoltória ou redução de 35%); C-1, D, H-1, H-4 e H-6 até 50 m com detecção e redução de 30% (de 50 a 75 m: detecção, chuveiros, unidades compartimentadas e envoltória ou redução de 20%); C-2, C-3, H-2, H-5 e H-6 até 45 m com detecção, chuveiros ou envoltória e redução de 25% (de 45 a 70 m: detecção, chuveiros e redução de 30%).',r:'IN 14, art. 41'},
+  {t:'Portas e cortinas de enrolar corta-fogo na compartimentação vertical só em edificação com chuveiros automáticos (até 2 pavimentos acima da descarga, entre estacionamento e demais pavimentos, ou entre área existente e ampliada).',r:'IN 14, art. 42, § 1º'}]);
+ P('Saídas de emergência',[
+  {t:'Área de refúgio dispensada em pavimento com até 750 m² e chuveiros automáticos; em H-2 e H-3 dispensada no térreo e no 1º pavimento sem internação; a altura considerada é a do último pavimento com internação (H) ou sala de aula/refeitório (E-5, E-6).',r:'IN 9, art. 147, §§ 1º a 4º'},
+  {t:'Área de resgate para PcD dispensada em escadas de edificação existente, recente (se impraticável, com justificativa), escada comum, pavimento de descarga e locais sem ocupação permanente.',r:'IN 9, art. 75, parágrafo único'},
+  {t:'Duas rotas exigidas: alternativa de saída única (ou não independentes) com 1,5 vez a largura necessária; salão de festas F-6 e F-8 subsidiários a A-2 podem limitar o público pela largura das saídas.',r:'IN 9, art. 21, §§ 4º e 5º'},
+  {t:'Portas no sentido do fluxo exigidas acima de 100 pessoas (grupo F) ou 200 (demais) e em escadas; dispensado onde as portas ficam abertas durante todo o funcionamento (lojas); porta de correr automática pode substituir, exceto F-11 acima de 100 pessoas.',r:'IN 9, art. 38, §§ 5º e 6º'},
+  {t:'Grupo A: caminhamento dentro da unidade residencial é ilimitado.',r:'IN 9, art. 31, § 2º'}]);
+ P('Chuveiros automáticos',[{t:'Risco leve admite compartimentação por sprinkler de janela (cortina d’água), somando volume de RTI.',r:'IN 15, art. 17'},{t:'RTI única para hidrante e chuveiros, com a soma dos volumes e tomadas separadas.',r:'IN 15, art. 11'},{t:'Bomba a combustão com certificação UL/FM dispensa bomba e fonte reservas.',r:'IN 15, art. 15, § 2º'}]);
+ P('Gás combustível',[{t:'Edificação existente sem possibilidade técnica: central em nicho no térreo, na fachada, com 1 m², paredes TRRF 2 h e porta ventilada (até 6 P-13, 4 P-45 ou 2 P-190).',r:'IN 8, art. 21'},{t:'Edificação existente com justificativa: central no teto ou laje até 9 m, com estrutura, linha de abastecimento externa e acesso por escada fixa.',r:'IN 8, art. 22'},{t:'Válvula de corte por bloco dispensada em bloco único com o conjunto de manobra a menos de 10 m da porta principal; não se aplica a cabine de até 90 kg com válvula junto.',r:'IN 8, art. 48, §§ 2º e 3º'},{t:'Medidores em abrigo externo quando até 5 pavimentos usam gás, com válvula geral a até 5 m do acesso e prumadas individuais.',r:'IN 8, art. 70'}]);
+ P('Hidrantes urbanos',[{t:'Dispensado quando a concessionária atestar inviabilidade, com o documento anexado no e-SCI.',r:'IN 25, art. 11, § 2º'}]);
+ P('Brigada de incêndio',[{t:'Não se aplica a eventos em via pública ou área sem delimitação nem controle de acesso.',r:'IN 28, art. 5º, parágrafo único'}]);
+})();
 
 // ===== Importação da mensagem "Dados da edificação" (triagem) =====
 let IMP=null;
@@ -875,9 +931,10 @@ function dimRender(d,list){dimHint(d.div);
  H+='<div class="res"><b>Lotação total</b>: '+tot+' pessoas'+(rows.some(r=>r.P==null)?' (faltam dados em algum pavimento)':'')+'. Largura mínima de corredor/acesso: '+minH.toFixed(2).replace('.',',')+' m. <span class="rf">(IN 9, art. 19)</span>';
  const two=(['F-6','F-11'].includes(d.div)&&tot>100)||(/^F-/.test(d.div)&&tot>300);
  if(two)H+='<div><b>Exige pelo menos 2 rotas de saída</b> (lotação '+tot+'). <span class="rf">(IN 9, art. 21)</span></div>';
- if((d.div==='F-11'&&tot>200)||(/^F-/.test(d.div)&&tot>500))H+='<div><b>Barra antipânico obrigatória</b> nas portas de saída. <span class="rf">(IN 9, art. 37)</span></div>';
- {const rf=[];pv.forEach(p=>{let ok=false;if(d.div==='H-3')ok=(p.area>=750&&d.h>9)||(p.area>=500&&d.h>30)||(p.area>=300&&d.h>60);else if(['H-2','E-5','E-6'].includes(d.div))ok=(p.area>=750&&d.h>12)||(p.area>=500&&d.h>30)||(p.area>=300&&d.h>75);if(ok)rf.push(p.nome+': '+Math.ceil(p.area*0.3)+' m²')});
-  if(rf.length)H+='<div><b>Área de refúgio em todos os pavimentos</b>, mínimo 30% do pavimento ('+rf.join('; ')+'); compartimentação com acesso direto às saídas conta como refúgio (IN 9, arts. 148 a 150).</div>'}
+ if((d.div==='F-11'&&tot>200)||(/^F-/.test(d.div)&&d.div!=='F-4'&&tot>500))H+='<div><b>Barra antipânico obrigatória</b> nas portas de saída'+(d.div==='F-2'&&d.terrea&&d.area<=1500?'; F-2 térrea até 1.500 m² pode dispensar mantendo as portas abertas durante os cultos, com termo de responsabilidade anexado no e-SCI (art. 37, § 2º)':'')+'. <span class="rf">(IN 9, art. 37)</span></div>';else if(d.div==='F-4'&&tot>500)H+='<div class="rf">F-4: barra antipânico dispensada (IN 9, art. 37, § 1º).</div>';
+ if(tot>(/^F-/.test(d.div)?100:200))H+='<div>Portas da rota de saída abrindo no sentido do fluxo (lotação acima de '+(/^F-/.test(d.div)?100:200)+'); dispensado onde ficam abertas todo o funcionamento; porta de correr automática admitida'+(d.div==='F-11'?' só até 100 pessoas':'')+'. <span class="rf">(IN 9, art. 38)</span></div>';
+ {const rf=[];pv.forEach(p=>{let ok=false;if(DS.spk&&p.area<=750)return;if(d.div==='H-3')ok=(p.area>=750&&d.h>9)||(p.area>=500&&d.h>30)||(p.area>=300&&d.h>60);else if(['H-2','E-5','E-6'].includes(d.div))ok=(p.area>=750&&d.h>12)||(p.area>=500&&d.h>30)||(p.area>=300&&d.h>75);if(ok)rf.push(p.nome+': '+Math.ceil(p.area*0.3)+' m²')});
+  if(rf.length)H+='<div><b>Área de refúgio em todos os pavimentos</b>, mínimo 30% do pavimento ('+rf.join('; ')+'); compartimentação com acesso direto às saídas conta como refúgio (IN 9, arts. 148 a 150). Dispensada em pavimento até 750 m² com chuveiros e, em H-2/H-3, no térreo e 1º pavimento sem internação (art. 147, §§ 3º e 4º).</div>'}
  H+='<div class="rf">Rampa obrigatória para desnível menor que 48 cm na rota de saída (art. 61).'+(d.div==='F-11'?' F-11 coberto: proibidas catracas ou dispositivos que dificultem a saída (art. 35, § 2º).':'')+'</div>';
  H+='<div class="rf">Distância máxima pela Tabela 8 (grupo '+g+', '+(DS.spk?'com':'sem')+' chuveiros, '+(DS.multi?'mais de uma saída':'saída única')+', '+(DS.dai?'com':'sem')+' DAI)'+(inc?', +'+inc+'% pelo pé-direito (máx. +25 m, teto 140 m, art. 33)':'')+(DS.layout?', −30% por leiaute indefinido (art. 34)':'')+'. Com controle de fumaça admite +50% (nota i).</div></div>';
  // extintores
@@ -888,7 +945,7 @@ function dimRender(d,list){dimHint(d.div);
   '<li>Proporção 2 da classe predominante para 1 da secundária; dispensada quando só 2 extintores são exigidos (art. 6º).</li>'+
   '<li>Um extintor até 5 m da entrada principal; na circulação e área comum; alça até 1,60 m do piso; proibido em escadas, rampas, antecâmaras e patamares (arts. 11, 16 e 17).</li>'+
   '<li>Riscos específicos (casa de máquinas, quadros elétricos, cozinha profissional, inflamáveis) têm extintor próprio (art. 6º, § 2º).</li>'+
-  '<li>Sobre rodas obrigatório, em imóvel sem hidrantes, com explosivos ou mais de 10 m³ de inflamáveis/combustíveis (art. 15).</li></ul><div class="rf">A coluna "Extintores (mín.)" usa uma estimativa de área por caminhamento ('+dmaxExt+' m × '+dmaxExt+' m por extintor). O que vale é o caminhamento real na planta.</div></div>';
+  '<li>Sobre rodas obrigatório, em imóvel sem hidrantes, com explosivos ou mais de 10 m³ de inflamáveis/combustíveis (art. 15); cobre no máximo metade da área, alternado com portáteis, só conta com livre acesso e vale só no pavimento (arts. 12 a 14).</li>'+(d.div==='G-3'||RS.liq?'<li>Posto de combustível: no mínimo 1 extintor de pó BC por bomba (art. 10).</li>':'')+'<li>Sinalização de piso (quadrado vermelho de 1 m com borda amarela) em depósitos, garagens e estacionamentos de qualquer ocupação'+(/^(G|I|J)-/.test(d.div)||['M-2','M-4','M-5','M-7','M-8','M-9'].includes(d.div)?' e em toda a ocupação '+d.div:'')+' (art. 21). Sinalização aprovada por norma anterior continua válida até a troca (art. 22).</li></ul><div class="rf">A coluna "Extintores (mín.)" usa uma estimativa de área por caminhamento ('+dmaxExt+' m × '+dmaxExt+' m por extintor). O que vale é o caminhamento real na planta.</div></div>';
  // iluminação
  if(has(/Ilumina/)){const h3=d.h>60||(['H-2','H-3'].includes(d.div)&&d.area>1500)||(['F-6','F-11'].includes(d.div))||(d.div==='F-7'&&tot>1000);const lux5=['F-6','F-11'].includes(d.div);
   H+='<div class="res"><b>Iluminação de emergência</b> <span class="rf">(IN 11)</span><ul>'+
@@ -1083,7 +1140,7 @@ function compute(d,colIdx){
   const vit=pc.vit||r.v,ns=[...new Set([...pc.ns,...r.tn])];
   const notes=ns.map(n=>({n,tx:t.notes[n]||'(texto da nota não localizado; conferir na tabela)'}));
   let cond='';notes.forEach(x=>{const a=autoNote(x.tx,d);if(a==='nao')cond='nao';else if(a==='falta'&&cond!=='nao')cond='falta'});
-  const IS=ISEN[isenKey(r.s)]||[],hits=IS.filter(x=>x.f&&x.f(d));
+  const IS=ISEN[isenKey(r.s)]||[],hits=IS.filter(x=>x.f&&!x.alerta&&x.f(d));
   list.push({r,pc,vit,ns,notes,cond,IS,hits});});
  list.sort((a,b)=>b.vit-a.vit);
  return {k,t,ci,list};
@@ -1120,7 +1177,7 @@ function run(){
   if(cond==='nao')tags+='<span class="tag tc">não exigido pela nota</span>';else if(cond==='falta')tags+='<span class="tag tc">depende de dado</span>';else if(notes.length)tags+='<span class="tag tc">com nota</span>';
   L+='<div class="'+cls+'"><div class="ph" onclick="if(!event.target.classList.contains(\'gl\'))this.parentNode.classList.toggle(\'open\')"><h3>'+esc(r.s)+'</h3>'+tags+'<span class="tag tin">'+esc(r.in)+'</span></div><div class="pb">';
   if(notes.length)L+='<div class="blk"><div class="lbl">Notas da tabela</div><ul>'+notes.map(x=>'<li><b>'+x.n+'.</b> '+esc(x.tx)+'</li>').join('')+'</ul></div>';
-  if(IS.length)L+='<div class="blk isen"><div class="lbl">Isenções e dispensas previstas'+gl('adaptacoes')+'</div><ul>'+IS.map(x=>{const h=x.f&&x.f(d);return '<li class="'+(h?'hit':'')+(x.alerta?' al':'')+'">'+(h?'✔ ':'')+esc(x.t)+' <span class="rf">('+esc(x.r)+')</span>'+(h&&x.p?' <span class="rf">[dispensa parcial]</span>':'')+'</li>'}).join('')+'</ul></div>';
+  if(IS.length)L+='<div class="blk isen"><div class="lbl">Isenções e dispensas previstas'+gl('adaptacoes')+'</div><ul>'+IS.map(x=>{const h=x.f&&!x.alerta&&x.f(d),ha=x.alerta&&x.f&&x.f(d);return '<li class="'+(h?'hit':'')+(ha?' alon':'')+(x.alerta?' al':'')+'">'+(h?'✔ ':'')+esc(x.t)+' <span class="rf">('+esc(x.r)+')</span>'+(h&&x.p?' <span class="rf">[dispensa parcial]</span>':'')+'</li>'}).join('')+'</ul></div>';
   else L+='<div class="blk"><div class="lbl">Isenções</div><div class="rf">Nenhuma isenção geral localizada na IN do sistema; só as substituições das notas da tabela.</div></div>';
   if(vit&&tot.length)L+='<div class="banner w">Sistema vital: confira se a isenção da IN específica se aplica antes de dispensar (arts. 25 a 27 da IN 1 Parte 2).'+gl('vital')+'</div>';
   if(d.exist)L+=in5Block(d,r);
