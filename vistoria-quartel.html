@@ -191,7 +191,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v187</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v188</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -726,8 +726,8 @@
       <div class="card2-box" style="border:1px solid var(--red2)">
         <div class="sec-title" style="margin-top:0">📱 Celular (Vistoria Campo)</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-          <button class="btn primary" style="padding:16px 12px;font-size:15px" onclick="exportarParaCampo()">⬆️ Enviar pro Campo</button>
-          <button class="btn primary" style="padding:16px 12px;font-size:15px" onclick="receberDoDriveQuartel()">⬇️ Receber do Campo</button>
+          <button title="Leva edificações, vistorias planejadas, rotas e dossiês para o celular (baixa o arquivo e sobe ao Drive)." class="btn primary" style="padding:16px 12px;font-size:15px" onclick="exportarParaCampo()">⬆️ Enviar pro Campo</button>
+          <button title="Traz do celular as vistorias feitas, trajetos, fotos e edificações marcadas (último arquivo do Drive)." class="btn primary" style="padding:16px 12px;font-size:15px" onclick="receberDoDriveQuartel()">⬇️ Receber do Campo</button>
         </div>
         <div class="sub gdrive-status" style="margin-top:8px;font-weight:600"></div>
         <input type="file" id="importInput" accept=".vst,.json" style="display:none" onchange="importarArquivo(this)">
@@ -735,9 +735,9 @@
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px">
-        <button class="btn" style="padding:14px 10px" onclick="abrirImportarTipos()">📥 Importar dados...</button>
-        <button class="btn" style="padding:14px 10px" onclick="exportarResumoClaude()">📤 Resumo pro Claude</button>
-        <button class="btn" style="padding:14px 10px" onclick="exportarBackupCompleto()">💾 Backup completo</button>
+        <button title="Importa tabela do BI, e-SCI, Excel, CNPJs, AFs e multas ou dossiê, com prévia antes de gravar." class="btn" style="padding:14px 10px" onclick="abrirImportarTipos()">📥 Importar dados...</button>
+        <button title="Gera um arquivo pequeno com o que está aberto no Cartório, para o Claude conferir." class="btn" style="padding:14px 10px" onclick="exportarResumoClaude()">📤 Resumo pro Claude</button>
+        <button title="Salva tudo deste computador em um arquivo (e no Drive)." class="btn" style="padding:14px 10px" onclick="exportarBackupCompleto()">💾 Backup completo</button>
       </div>
       <input type="file" id="importDossieInput" accept=".json" style="display:none" onchange="importarArquivo(this)">
       <input type="file" id="importBackupInput" accept=".vst,.json" style="display:none" onchange="restaurarBackupCompleto(this)">
