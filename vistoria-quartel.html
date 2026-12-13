@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v191</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v192</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -726,7 +726,7 @@
 <details class="mn-sec"><summary>7. Cartório: AFs e multas</summary><div class="mn-corpo"><p>O Cartório controla Auto de Fiscalização (AF) e multas. Uma edificação pode ter vários registros ao mesmo tempo. AFs e multas do Cartório são os mesmos registros do Dossiê: baixar em um lugar baixa no outro.</p><p>Registrar uma AF ou multa:</p><ol><li>Escolha o tipo: AF (Auto de Fiscalização) ou Multa.</li><li>Selecione a edificação (busca por RE ou nome).</li><li>Informe o Número da AF (ou da multa) e o Prazo para regularizar.</li><li>Em &quot;Exigências da AF&quot;, cadastre cada exigência com seu motivo e prazo (&quot;+ Adicionar exigência&quot;).</li><li>Marque &quot;Ciência já foi dada&quot; (e a data da ciência) quando for o caso.</li><li>Toque em &quot;Registrar AF&quot; (ou &quot;Registrar multa&quot;).</li></ol><ul><li>Gerar AF a partir de uma vistoria: as pendências já vêm puxadas do checklist; edite o motivo, o prazo e, se já criou a AF no e-SCI, o número (se não, deixe em branco e informe depois com &quot;Informar número&quot;).</li><li>Gerar multa a partir da AF: marque os itens da AF que geraram a multa e informe o número.</li><li>Carregar AFs (planilha ou PDFs): sobe a planilha Controle de AFs ou Controle SCI e/ou PDFs com nome no padrão &quot;RE... - AF... - Prazo AAAA-MM-DD.pdf&quot; (ou uma pasta inteira). Completa rascunhos sem número e cadastra AFs que o app não conhecia. Há uma prévia antes de &quot;Aplicar&quot;.</li><li>Calendário de prazos: por mês, cidade e bairro, pelo prazo de cada AF ou multa em aberto. Marque e confirme para gerar a rota.</li><li>Filtros: por RE ou nome e por mês de vencimento do prazo.</li><li>Em cada registro: Dar ciência, Avisar via WhatsApp (e &quot;Reenviar&quot;), Gerar multa, Informar número, Editar, Suspender, Resolvido, Excluir. Suspensos saem da fila e podem ser reativados.</li><li>Relatório em texto: &quot;Copiar relatório em texto&quot; gera a lista do que está aberto.</li></ul><div class="mn-dica"><b>Dica:</b> O número em vermelho &quot;prazo venceu há X dias&quot; ou &quot;prazo vence HOJE&quot; mostra a urgência. O selo no menu lateral conta o que está pendente.</div></div></details>
 <details class="mn-sec"><summary>8. Lançar no e-SCI</summary><div class="mn-corpo"><p>Esta aba mostra o que foi feito em campo e ainda precisa ser cadastrado no e-SCI. Você faz o lançamento no e-SCI e volta aqui para dar o OK: o item sai da lista e fica marcado no app.</p><ol><li>Abra o item da lista e siga os passos sugeridos para o tipo: vistoria (lançar o resultado, cadastrar a AF da vistoria, notificar se faltou funcionamento de bloco), notificação (gerar a F, registrar a ciência, avisar o responsável), ciência (registrar a ciência, certificar os itens regularizados) ou conferência.</li><li>Quando a AF ou multa foi cadastrada, informe o número e as exigências com prazos exatamente como estão no e-SCI.</li><li>Toque em &quot;Lancei no e-SCI&quot; (ou &quot;Cadastrei a AF&quot;, &quot;Cadastrei a multa&quot;).</li></ol><ul><li>Mensagem: botão WhatsApp envia o resultado ao responsável.</li><li>Copiar: copia o texto do item para colar no e-SCI.</li><li>Suspender: tira o item da fila (fica em &quot;Suspensos&quot;).</li><li>Pendente do mês: marca como pendente do mês com motivo.</li><li>Desfazer: no bloco &quot;Lançados&quot;, volta o item à lista.</li></ul></div></details>
 <details class="mn-sec"><summary>9. Dossiês</summary><div class="mn-corpo"><p>O Dossiê reúne, por edificação, o levantamento feito no e-SCI: funcionamento (F), AFs pendentes, multas pendentes e protocolos aprovados (Projeto A e Habite-se H), sempre com prazo e motivo. Só entra o que está pendente; o resolvido fica em &quot;Baixadas&quot;.</p><ul><li>Abra pelo botão Dossiê da edificação ou pela aba Dossiês (lista com filtros).</li><li>O topo mostra a data do levantamento; levantamento com mais de 14 dias recebe aviso de desatualizado.</li><li>Funcionamento: situação e vigência (vigente, vencido, sem funcionamento, desocupada), último F e se há F em andamento. Marque &quot;Já notificado com F&quot; quando não houver mais nada a fazer.</li><li>Baixar uma AF ou multa no Dossiê baixa também no Cartório.</li><li>O Dossiê vai junto no pacote que segue para o Campo, para consulta sem internet.</li></ul></div></details>
-<details class="mn-sec"><summary>10. Avisos de vencimento (WhatsApp)</summary><div class="mn-corpo"><div class="mn-dica"><b>Novo:</b> todo botão de WhatsApp abre antes uma janela com o texto pronto. Você pode alterá-lo; o app registra o texto final (e o original, se foi alterado) no histórico da edificação e na caixa "Histórico de mensagens" desta aba. O registro é de mensagem preparada e aberta no WhatsApp: o app não sabe se você tocou em enviar.</div><p>A aba Avisos controla o envio das mensagens de vencimento do funcionamento. Tarefa que não foi enviada fica pendente para o dia seguinte.</p><ul><li>&quot;Tarefas de hoje&quot;: cada item tem &quot;Abrir no WhatsApp e marcar enviado&quot;, &quot;Já enviei&quot; (marca sem abrir) e &quot;Cadastrar telefone do responsável&quot; (se faltar).</li><li>Avisos enviados ficam listados e podem ser desfeitos.</li><li>Pausar/reativar os avisos de funcionamento.</li><li>Dados da OBM: nome da OBM e links dos tutoriais (vistoria para funcionamento, renovação, cadastro/RE, projeto, habite-se).</li><li>Datas de aviso: três avisos configuráveis em dias antes do vencimento (ex.: 45/30/15) e dias após o vencimento para o aviso pós-vencimento (orienta a abrir novo AF, em vez de renovar).</li><li>Modelos de mensagem: antes do vencimento, pós-vencimento, necessidade de Habite-se, necessidade de Funcionamento, AF registrada, multa registrada, resultado da vistoria, mensagem genérica, combinar agendamento e confirmar data e período.</li></ul><p>Variáveis que os modelos aceitam: {OBM}, {NOME}, {RE}, {PROTOCOLO}, {DATA}, {DIAS}, {LINK_VISTORIA}, {LINK_RENOVACAO}, {TIPO}, {PERIODO}, {RESULTADO}, {DETALHE_PENDENCIA}, {MULTA_NUMERO}, {MULTA_MOTIVO}, {MULTA_PRAZO} (cada modelo aceita só as que aparecem sob o seu título). Asteriscos (*texto*) viram negrito no WhatsApp.</p><div class="mn-atencao"><b>Atenção:</b> O app só abre o WhatsApp com o texto pronto. Quem envia é você, tocando em enviar.</div></div></details>
+<details class="mn-sec"><summary>10. Avisos de vencimento (WhatsApp)</summary><div class="mn-corpo"><div class="mn-dica"><b>Vários contatos:</b> na ficha da edificação (e na parada da campanha) você cadastra mais de uma pessoa, com vínculo. Na janela de envio, escolha para quem mandar; envie a um e depois a outro. Quando descobrir quem responde, use "⭐ Marcar como principal" (ou "Fixar contato"): ele vira o contato fixo e as próximas mensagens vão primeiro para ele. Os demais continuam na lista para quando precisar.</div><div class="mn-dica"><b>Novo:</b> todo botão de WhatsApp abre antes uma janela com o texto pronto. Você pode alterá-lo; o app registra o texto final (e o original, se foi alterado) no histórico da edificação e na caixa "Histórico de mensagens" desta aba. O registro é de mensagem preparada e aberta no WhatsApp: o app não sabe se você tocou em enviar.</div><p>A aba Avisos controla o envio das mensagens de vencimento do funcionamento. Tarefa que não foi enviada fica pendente para o dia seguinte.</p><ul><li>&quot;Tarefas de hoje&quot;: cada item tem &quot;Abrir no WhatsApp e marcar enviado&quot;, &quot;Já enviei&quot; (marca sem abrir) e &quot;Cadastrar telefone do responsável&quot; (se faltar).</li><li>Avisos enviados ficam listados e podem ser desfeitos.</li><li>Pausar/reativar os avisos de funcionamento.</li><li>Dados da OBM: nome da OBM e links dos tutoriais (vistoria para funcionamento, renovação, cadastro/RE, projeto, habite-se).</li><li>Datas de aviso: três avisos configuráveis em dias antes do vencimento (ex.: 45/30/15) e dias após o vencimento para o aviso pós-vencimento (orienta a abrir novo AF, em vez de renovar).</li><li>Modelos de mensagem: antes do vencimento, pós-vencimento, necessidade de Habite-se, necessidade de Funcionamento, AF registrada, multa registrada, resultado da vistoria, mensagem genérica, combinar agendamento e confirmar data e período.</li></ul><p>Variáveis que os modelos aceitam: {OBM}, {NOME}, {RE}, {PROTOCOLO}, {DATA}, {DIAS}, {LINK_VISTORIA}, {LINK_RENOVACAO}, {TIPO}, {PERIODO}, {RESULTADO}, {DETALHE_PENDENCIA}, {MULTA_NUMERO}, {MULTA_MOTIVO}, {MULTA_PRAZO} (cada modelo aceita só as que aparecem sob o seu título). Asteriscos (*texto*) viram negrito no WhatsApp.</p><div class="mn-atencao"><b>Atenção:</b> O app só abre o WhatsApp com o texto pronto. Quem envia é você, tocando em enviar.</div></div></details>
 <details class="mn-sec"><summary>11. Relatórios</summary><div class="mn-corpo"><ul><li>Escolha o(s) ano(s) (toque em mais de um), o tipo (Habite-se ou Funcionamento) e os riscos.</li><li>Resumo: edificações cadastradas, vistoriadas, percentual de cobertura, deferidas e vistorias concluídas por mês.</li><li>Listas: edificações vistoriadas, ainda não vistoriadas (com botão &quot;Pôr em rota&quot;) e em atraso de periodicidade.</li><li>Periodicidade: a cada quantos anos cada grau de risco precisa ser revistoriado; ajuste conforme a norma.</li><li>&quot;Copiar relatório em texto&quot; gera o resumo para colar em ofício ou mensagem.</li></ul></div></details>
 <details class="mn-sec"><summary>12. Campo: triagem do que foi encontrado na rua</summary><div class="mn-corpo"><p>Edificações marcadas no Vistoria Campo (&quot;Marcar edificação&quot;) chegam aqui para triagem. Para cada uma você decide o destino:</p><ul><li>Ver no mapa e ver a foto.</li><li>Mensagem pro responsável: abre o WhatsApp com os dados da edificação e a situação do funcionamento (vigente, vencido ou inexistente) e o tutorial de regularização.</li><li>Completar dados: abre o cadastro para você informar RE, risco, ocupação etc.</li><li>É duplicada: junta com a edificação que já existia (escolha de qual).</li><li>Não vamos fiscalizar: fica no mapa, fora da lista, com o motivo.</li><li>Encerrar: a edificação vira cadastro normal e sai da triagem.</li></ul></div></details>
 <details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, campanhas com as imagens das provas, avisos enviados e todas as configurações). Se as imagens passarem de 90 MB, saem em arquivos extras _PROVAS_n; restaure todos no mesmo botão. Os mapas offline (aba Mapa) não entram no backup. Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Quartel → Campo (Exportar pacote .vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Campo → Quartel (Importar arquivo do Campo): traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Importar...: escolha o assunto do arquivo (tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê) e o app abre a importação certa, com prévia. Os mapas ficam na aba Mapa.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
@@ -926,6 +926,10 @@
       <div class="fcol"><label class="lbl">Vínculo</label><select id="ef-resp-vinculo"><option value="">Não informado</option><option value="proprietario">Proprietário</option><option value="inquilino">Inquilino</option><option value="responsavel_empresa">Responsável pela empresa</option><option value="advogado">Advogado</option><option value="contador">Contador</option></select></div>
     </div>
 
+    <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 10px"><input type="checkbox" id="ef-resp-fixo" style="width:auto"> ⭐ Contato fixo (já confirmado que é com ele que se fala; as mensagens vão primeiro para ele)</label>
+    <div class="sub" style="margin:6px 0 4px">Outros possíveis responsáveis (quando ainda não se sabe quem responde)</div>
+    <div id="ef-contatos"></div>
+    <button type="button" class="btn" style="margin-bottom:12px" onclick="efContatoAdd()">+ Adicionar outro contato</button>
     <div style="margin:0 0 14px"><button class="btn" onclick="waHistorico(edifEmEdicaoId)">✉️ Mensagens enviadas a esta edificação</button></div>
     <div class="sec-title">Protocolos</div>
     <div class="sub" style="margin:-4px 0 8px">Cadastre aqui cada protocolo (Projeto, Habite-se ou Funcionamento) — os dados de cada um ficam na própria linha.</div>
@@ -3183,6 +3187,7 @@ function abrirFormEdif(id){
   document.getElementById('ef-lng').value = e ? (e.lng||'') : '';
   document.getElementById('ef-obs-campo').value = e ? (e.obsCampo||'') : '';
   (function(){ var bx = document.getElementById('ef-foto-box'); var f = e ? encFotoDe(loadDB(), e) : ''; bx.innerHTML = (f ? '<img src="'+f+'" style="max-width:100%;max-height:200px;border-radius:8px;cursor:zoom-in;display:block;margin-bottom:6px" onclick="verFotoEdif(\''+e.id+'\')">' : '')+(e ? '<button type="button" class="btn" style="width:100%" onclick="verFotoEdif(\''+e.id+'\')">📷 Ver foto</button>' : ''); bx.style.display = e ? 'block' : 'none'; })();
+  efCarregarContatos(e);
   document.getElementById('ef-resp-nome').value = e ? ((e.responsavel&&e.responsavel.nome)||'') : '';
   document.getElementById('ef-resp-tel').value = e ? ((e.responsavel&&e.responsavel.tel)||'') : '';
   document.getElementById('ef-resp-vinculo').value = e ? ((e.responsavel&&e.responsavel.vinculo)||'') : '';
@@ -3326,8 +3331,11 @@ function salvarFormEdif(){
     responsavel: {
       nome: document.getElementById('ef-resp-nome').value.trim(),
       tel: document.getElementById('ef-resp-tel').value.trim(),
-      vinculo: document.getElementById('ef-resp-vinculo').value || ''
+      vinculo: document.getElementById('ef-resp-vinculo').value || '',
+      fixo: document.getElementById('ef-resp-fixo').checked,
+      fixoEm: (edifAntes && edifAntes.responsavel && edifAntes.responsavel.fixoEm) || ''
     },
+    contatos: efContatos.filter(function(c){ return (c.nome||'').trim() || (c.tel||'').trim(); }).map(function(c){ return {id:c.id, nome:(c.nome||'').trim(), tel:(c.tel||'').trim(), vinculo:c.vinculo||''}; }),
     habiteSe: {
       situacao: linhaHSAtual ? 'possui' : 'nao_possui',
       protocolo: linhaHSAtual ? (linhaHSAtual.num||'') : '',
@@ -11026,13 +11034,13 @@ function campLinhas(c, d){
   });
   return out.join('\n');
 }
-function campMontarMensagem(c, d, e){
+function campMontarMensagem(c, d, e, ct){
   if(d.msg) return d.msg;
-  return campMensagemAuto(c, d, e);
+  return campMensagemAuto(c, d, e, ct);
 }
-function campMensagemAuto(c, d, e){
+function campMensagemAuto(c, d, e, ct){
   var obm = carregarDadosObm();
-  var nome = ((e.responsavel && e.responsavel.nome)||'').trim().split(/\s+/)[0] || '';
+  var nome = ct ? ctPrimeiroNome(ct) : (((e.responsavel && e.responsavel.nome)||'').trim().split(/\s+/)[0] || '');
   var ender = [e.endereco, e.bairro, e.municipio].filter(Boolean).join(', ');
   var v = {SAUDACAO:campSaudacao(), NOME:nome, ESTABELECIMENTO:e.nome||'', ENDERECO:ender, MOTIVO:(d.motivo||'').trim().replace(/[.]+$/,''), PRAZO:(d.prazo||'').trim(), LINHAS:campLinhas(c, d), OBM:obm.nome||'', RE:reMsg(e.re)};
   var txt = String(c.texto||CAMP_TEXTO_PADRAO).replace(/,\s*\{NOME\}/g, nome ? ', {NOME}' : '').replace(/,\s*\{ENDERECO\}/g, ender ? ', {ENDERECO}' : '');
@@ -11395,19 +11403,45 @@ function campMarcar(cid, did, tid, sid, on){
   else set(tid);
   saveDB(db); campRender();
 }
-function campRegistrarTentativa(db, c, d, via){
+function campRegistrarTentativa(db, c, d, via, ct){
   d.tentativas = d.tentativas || [];
-  d.tentativas.push({em:new Date().toISOString(), por:campOperador(), via:via||'wa'});
+  var t = {em:new Date().toISOString(), por:campOperador(), via:via||'wa'};
+  if(ct){ t.para = ct.nome||ct.tel; t.paraTel = ctDigitos(ct.tel); }
+  d.tentativas.push(t);
   if(d.retornarEm && d.retornarEm <= campHoje()) d.retornarEm = '';
+}
+function campContatoEscolhido(e, did){
+  var el = document.getElementById('campPara_'+did), lista = ctComTel(e);
+  return lista.filter(function(x){ return el && x.id===el.value; })[0] || lista[0] || null;
 }
 function campEnviarWa(cid, did){
   var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
-  var tel = telefoneParaWhatsapp(e.responsavel && e.responsavel.tel);
-  if(!tel){ alert('Esta edificação não tem telefone. Preencha o campo Telefone na parada.'); return; }
-  var txt = campMontarMensagem(c, d, e);
-  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(txt), '_blank');
-  waRegistrar(db, e.id, 'Campanha: '+c.nome, campMensagemAuto(c, d, e), txt);
-  campRegistrarTentativa(db, c, d, 'wa'); saveDB(db); campRender();
+  var ct = campContatoEscolhido(e, did);
+  if(!ct){ alert('Esta edificação não tem telefone. Preencha em Dados da mensagem.'); return; }
+  var txt = campMontarMensagem(c, d, e, ct);
+  window.open('https://wa.me/'+telefoneParaWhatsapp(ct.tel)+'?text='+encodeURIComponent(txt), '_blank');
+  waRegistrar(db, e.id, 'Campanha: '+c.nome, campMensagemAuto(c, d, e, ct), txt, ctSimples(ct));
+  campRegistrarTentativa(db, c, d, 'wa', ct); saveDB(db); campRender();
+}
+function campMarcarPrincipal(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+  var ct = campContatoEscolhido(e, did); if(!ct) return;
+  if(ct.principal && ct.fixo){ alert('Este já é o contato fixo.'); return; }
+  if(!confirm('Marcar "'+(ct.nome||ct.tel)+'" como contato principal (fixo) desta edificação? As próximas mensagens vão primeiro para ele.')) return;
+  if(ctPromover(db, e, ct.id)){ saveDB(db); campRender(); campStatus('⭐ '+(ct.nome||ct.tel)+' agora é o contato fixo.'); }
+}
+function campContatoAdd(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+  var n = (document.getElementById('campCtN_'+did).value||'').trim(), t = (document.getElementById('campCtT_'+did).value||'').trim(), v = document.getElementById('campCtV_'+did).value||'';
+  if(!n && !t){ alert('Informe o nome ou o telefone do contato.'); return; }
+  if(!(e.responsavel && (e.responsavel.nome || e.responsavel.tel))){ e.responsavel = {nome:n, tel:t, vinculo:v}; }
+  else { e.contatos = e.contatos || []; e.contatos.push({id:novoId('ctt'), nome:n, tel:t, vinculo:v}); }
+  e.atualizadoEm = new Date().toISOString(); saveDB(db); campRender();
+}
+function campContatoDel(cid, did, ctid){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!e) return;
+  if(!confirm('Remover este contato da edificação?')) return;
+  e.contatos = (e.contatos||[]).filter(function(x){ return x.id!==ctid; }); e.atualizadoEm = new Date().toISOString(); saveDB(db); campRender();
 }
 function campJaEnviei(cid, did){
   var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
@@ -11612,7 +11646,7 @@ function campSubNovoCriar(cid, tid){
 function campHtmlParada(c, d, db, i){
   var e = campEdif(db, d); if(!e) return '';
   var s = campSituacao(c, d), cor = CAMP_SIT[s], aberto = !!CAMP_UI.ab[d.id], hoje = campHoje();
-  var tel = telefoneParaWhatsapp(e.responsavel && e.responsavel.tel);
+  var tel = ctComTel(e).length ? '1' : null;
   var falta = campTopFalta(c, d);
   var ultima = (d.tentativas||[]).length ? d.tentativas[d.tentativas.length-1] : null;
   var retAtras = d.retornarEm && d.retornarEm<=hoje && s!=='presencial' && s!=='lancada';
@@ -11638,6 +11672,7 @@ function campHtmlParada(c, d, db, i){
     '<div><div class="sub">Prazo (DD/MM/AAAA)</div><input type="text" inputmode="numeric" value="'+campH(d.prazo||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'prazo\',this.value)"></div>'+
     '<div><div class="sub">Protocolo F (entra no nome do arquivo)</div><input type="text" value="'+campH(d.f||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'f\',this.value)"></div>'+
     '<div style="grid-column:1/-1"><div class="sub">AFs (separe por vírgula; ex.: AF8309000045A/26)</div><input type="text" value="'+campH((d.afs||[]).join(', '))+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'afs\',this.value)"></div>'+
+    '<div style="grid-column:1/-1">'+campHtmlContatos(c, d, e)+'</div>'+
     '<div style="grid-column:1/-1"><div class="sub">Multas (separe por vírgula)</div><input type="text" value="'+campH((d.multas||[]).join(', '))+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'multas\',this.value)"></div>'+
     '</div></details>';
   // tópicos
@@ -11698,6 +11733,7 @@ function campHtmlParada(c, d, db, i){
   h += '</details>';
   if(!bloq){
     h += '<div class="btnrow" style="gap:8px;flex-wrap:wrap;align-items:center">'+
+      (tel ? campHtmlPara(c, d, e) : '')+
       (tel ? '<button class="btn" style="width:auto;background:#25D366;color:#fff" onclick="campEnviarWa(\''+c.id+'\',\''+d.id+'\')">💬 '+(d.tentativas&&d.tentativas.length?'Enviar de novo':'Abrir no WhatsApp e marcar enviada')+'</button>' : '<button class="btn" style="width:auto;opacity:.6" onclick="alert(\'Preencha o telefone em Dados da mensagem.\')">💬 Sem telefone</button>')+
       '<button class="btn" style="width:auto" onclick="campJaEnviei(\''+c.id+'\',\''+d.id+'\')">✓ Já enviei</button>'+
       '<button class="btn" style="width:auto" onclick="campCopiarMsg(\''+c.id+'\',\''+d.id+'\')">📋 Copiar</button>'+
@@ -11705,7 +11741,7 @@ function campHtmlParada(c, d, db, i){
       '<span class="sub" style="margin-left:4px">Novo contato em:</span><input type="date" value="'+(d.retornarEm||'')+'" style="width:auto;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--txt);padding:6px" onchange="campRetorno(\''+c.id+'\',\''+d.id+'\',this.value)">'+
       '<button class="btn" style="width:auto;border:1px solid #BF5AF2" onclick="campPassarPresencial(\''+c.id+'\',[\''+d.id+'\'])">🚗 Passar para Presencial</button>'+
       '<button class="btn" style="width:auto;opacity:.7" onclick="campRemoverDest(\''+c.id+'\',\''+d.id+'\')">Tirar da campanha</button></div>';
-    if((d.tentativas||[]).length) h += '<div class="sub" style="margin-top:6px">Envios: '+d.tentativas.map(function(t){ return campFmtDataHora(t.em)+(t.por?' ('+campH(t.por)+')':''); }).join(' · ')+'</div>';
+    if((d.tentativas||[]).length) h += '<div class="sub" style="margin-top:6px">Envios: '+d.tentativas.map(function(t){ return campFmtDataHora(t.em)+(t.para?' para '+campH(t.para):'')+(t.por?' ('+campH(t.por)+')':''); }).join(' · ')+'</div>';
   }
   return h+'</div>';
 }
@@ -11840,10 +11876,11 @@ function campCopiarLancar(i){
 // não informa se a pessoa tocou em enviar.
 // ════════════════════════════════════════════════════════════════════════════
 var WA_ST = null;
-function waRegistrar(db, edifId, tipo, original, final){
+function waRegistrar(db, edifId, tipo, original, final, para){
   db.mensagens = db.mensagens || [];
   var ed = original!=null && String(original).trim() !== String(final).trim();
   var r = {id:novoId('msg'), edificacaoId:edifId, em:new Date().toISOString(), tipo:tipo, texto:final, editada:ed, por:(typeof campOperador==='function'?campOperador():'')};
+  if(para) r.para = para;
   if(ed) r.original = original;
   db.mensagens.push(r);
   return r;
@@ -11852,23 +11889,52 @@ function waGarantirModal(){
   var m = document.getElementById('waModal');
   if(m) return m;
   m = document.createElement('div'); m.id = 'waModal'; m.className = 'modal-overlay'; m.style.cssText = 'display:none;z-index:3000';
-  m.innerHTML = '<div class="modal" style="width:680px"><h3 id="waTitulo" style="margin-top:0">Mensagem</h3><div id="waSub" style="margin-bottom:10px;font-size:13px;color:var(--sub)"></div>'+
-    '<textarea id="waTexto" rows="14" style="width:100%;font-size:13px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--txt)" oninput="waAtualizarAviso()"></textarea>'+
+  m.innerHTML = '<div class="modal" style="width:680px;max-height:92vh;overflow:auto"><h3 id="waTitulo" style="margin-top:0">Mensagem</h3><div id="waSub" style="margin-bottom:10px;font-size:13px;color:var(--sub)"></div>'+
+    '<div id="waParaBox" style="margin-bottom:10px"></div>'+
+    '<textarea id="waTexto" rows="13" style="width:100%;font-size:13px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--txt)" oninput="waAtualizarAviso()"></textarea>'+
     '<div id="waAviso" style="min-height:18px;font-size:12px;margin:6px 0 12px"></div>'+
-    '<div class="modal-actions"><button class="btn" onclick="waFechar()">Cancelar</button><button class="btn" onclick="waRestaurar()">↩ Texto original</button><button class="btn" onclick="waCopiar()">📋 Copiar</button><button class="btn primary" onclick="waConfirmarEnvio()">💬 Abrir no WhatsApp e registrar</button></div></div>';
+    '<div class="modal-actions"><button class="btn" id="waBtnFechar" onclick="waFechar()">Cancelar</button><button class="btn" onclick="waRestaurar()">↩ Texto original</button><button class="btn" onclick="waCopiar()">📋 Copiar</button><button class="btn primary" onclick="waConfirmarEnvio()">💬 Abrir no WhatsApp e registrar</button></div></div>';
   document.body.appendChild(m);
   return m;
 }
+function waEdifAtual(){ var db = loadDB(); return (db.edificacoes||[]).find(function(x){ return x.id===WA_ST.o.edifId; }); }
+function waRenderPara(){
+  if(!WA_ST) return;
+  var e = waEdifAtual(); if(!e) return;
+  var lista = ctComTel(e), box = document.getElementById('waParaBox');
+  var fixoOk = ctListar(e).some(function(c){ return c.principal && c.fixo; });
+  var enviados = WA_ST.enviados || {};
+  var sel = WA_ST.sel;
+  if(!lista.some(function(c){ return c.id===sel; })){
+    var naoEnv = lista.filter(function(c){ return !enviados[ctDigitos(c.tel)]; });
+    sel = (naoEnv[0] || lista[0] || {}).id; WA_ST.sel = sel;
+  }
+  var atual = lista.filter(function(c){ return c.id===sel; })[0];
+  var multi = ctListar(e).length > 1;
+  box.innerHTML = '<div style="font-size:12px;color:var(--sub);margin-bottom:4px">Enviar para:</div>'+
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="waPara" style="flex:1;min-width:240px" onchange="WA_ST.sel=this.value;waRenderPara()">'+lista.map(function(c){ return '<option value="'+c.id+'"'+(c.id===sel?' selected':'')+'>'+(enviados[ctDigitos(c.tel)]?'✓ ':'')+campH(ctRotulo(c))+'</option>'; }).join('')+'</select>'+
+    (atual && !(atual.principal && atual.fixo) ? '<button class="btn" style="width:auto;padding:7px 10px;font-size:12px" title="Esta é a pessoa certa: as próximas mensagens vão primeiro para ela" onclick="waMarcarPrincipal()">⭐ Marcar como principal</button>' : '')+'</div>'+
+    (multi && !fixoOk ? '<div style="font-size:12px;color:var(--amar);margin-top:4px">Responsável ainda não definido: envie a um por vez; quando confirmar quem responde, marque como principal.</div>' : '')+
+    (Object.keys(enviados).length ? '<div style="font-size:12px;color:var(--verde);margin-top:4px">✓ já aberto nesta janela: '+lista.filter(function(c){ return enviados[ctDigitos(c.tel)]; }).map(function(c){ return campH(c.nome||c.tel); }).join(', ')+'</div>' : '');
+}
+function waMarcarPrincipal(){
+  if(!WA_ST) return;
+  var db = loadDB(), e = db.edificacoes.find(function(x){ return x.id===WA_ST.o.edifId; }); if(!e) return;
+  var c = ctComTel(e).filter(function(x){ return x.id===WA_ST.sel; })[0]; if(!c) return;
+  if(!confirm('Marcar "'+(c.nome||c.tel)+'" como contato principal (fixo) desta edificação? As próximas mensagens vão primeiro para ele.')) return;
+  var dig = ctDigitos(c.tel);
+  if(ctPromover(db, e, c.id)){ saveDB(db); WA_ST.sel = 'p'; waRenderPara(); document.getElementById('waAviso').textContent = '⭐ '+(c.nome||c.tel)+' agora é o contato fixo desta edificação.'; document.getElementById('waAviso').style.color = 'var(--verde)'; try{ campRender(); }catch(_){} }
+}
 function waEditarEEnviar(o){
   var db = loadDB(), e = (db.edificacoes||[]).find(function(x){ return x.id===o.edifId; });
-  var tel = telefoneParaWhatsapp(e && e.responsavel && e.responsavel.tel);
-  if(!tel){ alert('Esta edificação não tem telefone cadastrado.'); return; }
-  WA_ST = {o:o, tel:tel};
+  if(!e || !ctComTel(e).length){ alert('Esta edificação não tem telefone cadastrado.'); return; }
+  WA_ST = {o:o, sel:'p', enviados:{}, jaEnviou:false};
   var m = waGarantirModal();
   document.getElementById('waTitulo').textContent = o.tipo;
-  document.getElementById('waSub').textContent = (e.re||'Sem RE')+' — '+(e.nome||'')+' · '+((e.responsavel&&e.responsavel.nome)||'responsável')+' · '+(e.responsavel.tel||'');
+  document.getElementById('waSub').textContent = (e.re||'Sem RE')+' — '+(e.nome||'');
   document.getElementById('waTexto').value = o.texto;
-  waAtualizarAviso();
+  document.getElementById('waBtnFechar').textContent = 'Cancelar';
+  waRenderPara(); waAtualizarAviso();
   m.style.display = 'flex';
 }
 function waAtualizarAviso(){
@@ -11887,12 +11953,19 @@ function waCopiar(){
 }
 function waConfirmarEnvio(){
   if(!WA_ST) return;
-  var o = WA_ST.o, tel = WA_ST.tel, final = document.getElementById('waTexto').value.trim();
+  var o = WA_ST.o, final = document.getElementById('waTexto').value.trim();
   if(!final){ alert('A mensagem está vazia.'); return; }
-  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(final), '_blank');
-  var db = loadDB(); waRegistrar(db, o.edifId, o.tipo, o.texto, final); saveDB(db);
-  waFechar();
-  if(o.aoEnviar){ try{ o.aoEnviar(final); }catch(err){ console.error(err); } }
+  var db = loadDB(), e = db.edificacoes.find(function(x){ return x.id===o.edifId; }); if(!e) return;
+  var c = ctComTel(e).filter(function(x){ return x.id===WA_ST.sel; })[0]; if(!c){ alert('Escolha um contato com telefone.'); return; }
+  window.open('https://wa.me/'+telefoneParaWhatsapp(c.tel)+'?text='+encodeURIComponent(final), '_blank');
+  waRegistrar(db, o.edifId, o.tipo, o.texto, final, ctSimples(c)); saveDB(db);
+  WA_ST.enviados[ctDigitos(c.tel)] = true;
+  var prox = ctComTel(e).filter(function(x){ return !WA_ST.enviados[ctDigitos(x.tel)]; })[0]; if(prox) WA_ST.sel = prox.id;
+  var primeiro = !WA_ST.jaEnviou; WA_ST.jaEnviou = true;
+  document.getElementById('waBtnFechar').textContent = 'Fechar';
+  waRenderPara();
+  var av = document.getElementById('waAviso'); av.textContent = '✓ Aberto no WhatsApp para '+(c.nome||c.tel)+' e registrado. Se quiser, escolha outro contato acima e envie de novo, ou feche.'; av.style.color = 'var(--verde)';
+  if(primeiro && o.aoEnviar){ try{ o.aoEnviar(final); }catch(err){ console.error(err); } }
   try{ waRenderHistoricoBox(); }catch(_){}
 }
 
@@ -11901,7 +11974,7 @@ var WA_HIST = {q:'', lim:30};
 function waItemHtml(db, r, comEdif){
   var e = (db.edificacoes||[]).find(function(x){ return x.id===r.edificacaoId; }) || {};
   return '<details class="elist-item" style="margin-bottom:6px"><summary style="cursor:pointer"><b>'+campH(r.tipo)+'</b>'+(r.editada?' <span style="color:var(--amar)">✏️ editada</span>':'')+
-    ' <span style="color:var(--sub);font-size:12px">· '+campFmtDataHora(r.em)+(r.por?' · '+campH(r.por):'')+(comEdif?' · '+campH(e.re||'')+' '+campH(e.nome||''):'')+'</span></summary>'+
+    ' <span style="color:var(--sub);font-size:12px">· '+campFmtDataHora(r.em)+(r.por?' · '+campH(r.por):'')+(r.para?' · para '+campH(r.para):'')+(comEdif?' · '+campH(e.re||'')+' '+campH(e.nome||''):'')+'</span></summary>'+
     '<div style="font-size:12px;color:var(--sub);margin:8px 0 2px">Texto enviado para o WhatsApp:</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:0;padding:8px;background:var(--card2);border-radius:8px">'+campH(r.texto)+'</pre>'+
     (r.editada ? '<div style="font-size:12px;color:var(--amar);margin:8px 0 2px">Texto original (antes da alteração):</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:0;padding:8px;background:var(--card2);border-radius:8px">'+campH(r.original||'')+'</pre>' : '')+'</details>';
 }
@@ -11932,6 +12005,91 @@ function waRenderHistoricoBox(){
     '<input type="text" id="waHistQ" placeholder="Buscar por edificação, RE, tipo ou trecho do texto" value="'+campH(WA_HIST.q)+'" onchange="waHistBuscar(this.value)" style="margin-bottom:8px">'+
     (lista.slice(0, WA_HIST.lim).map(function(r){ return waItemHtml(db, r, true); }).join('') || '<div class="sub">Nenhuma mensagem registrada.</div>')+
     (lista.length>WA_HIST.lim ? '<button class="btn" style="width:100%" onclick="waHistMais()">Mostrar mais</button>' : '')+'</details>';
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// VÁRIOS CONTATOS POR EDIFICAÇÃO (Quartel v192)
+// e.responsavel = contato principal (campos de sempre; todo o app continua usando ele);
+// e.responsavel.fixo = true quando você confirmou que é com ele que se fala.
+// e.contatos = outros possíveis responsáveis [{id, nome, tel, vinculo}].
+// Marcar outro como principal troca os dois de lugar.
+// ════════════════════════════════════════════════════════════════════════════
+var CT_VINC = {proprietario:'Proprietário', inquilino:'Inquilino', responsavel_empresa:'Responsável pela empresa', advogado:'Advogado', contador:'Contador', sindico:'Síndico', gerente:'Gerente', funcionario:'Funcionário', outro:'Outro'};
+function ctDigitos(t){ return String(t||'').replace(/\D/g,''); }
+function ctListar(e){
+  var out = [], r = (e && e.responsavel) || {};
+  if(r.nome || r.tel) out.push({id:'p', nome:r.nome||'', tel:r.tel||'', vinculo:r.vinculo||'', principal:true, fixo:!!r.fixo});
+  ((e && e.contatos)||[]).forEach(function(c){ out.push({id:c.id, nome:c.nome||'', tel:c.tel||'', vinculo:c.vinculo||'', principal:false, fixo:false}); });
+  return out;
+}
+function ctComTel(e){ return ctListar(e).filter(function(c){ return telefoneParaWhatsapp(c.tel); }); }
+function ctSimples(c){ return (c.nome||'(sem nome)')+(c.vinculo && CT_VINC[c.vinculo] ? ' ('+CT_VINC[c.vinculo]+')' : '')+(c.tel ? ' · '+c.tel : ''); }
+function ctRotulo(c){ return (c.principal && c.fixo ? '⭐ ' : '')+ctSimples(c)+(c.principal && c.fixo ? ' · contato fixo' : (c.principal ? ' · principal provisório' : '')); }
+function ctPrimeiroNome(c){ return String((c && c.nome)||'').trim().split(/\s+/)[0] || ''; }
+// troca o contato escolhido com o principal e marca como fixo; id 'p' = confirma o principal atual
+function ctPromover(db, e, id){
+  var agora = new Date().toISOString();
+  e.responsavel = e.responsavel || {nome:'', tel:'', vinculo:''};
+  if(id!=='p'){
+    e.contatos = e.contatos || [];
+    var i = e.contatos.findIndex(function(c){ return c.id===id; }); if(i<0) return false;
+    var novo = e.contatos.splice(i, 1)[0], velho = e.responsavel;
+    if(velho.nome || velho.tel) e.contatos.unshift({id:novoId('ctt'), nome:velho.nome||'', tel:velho.tel||'', vinculo:velho.vinculo||''});
+    e.responsavel = {nome:novo.nome||'', tel:novo.tel||'', vinculo:novo.vinculo||''};
+  }
+  e.responsavel.fixo = true; e.responsavel.fixoEm = agora; e.atualizadoEm = agora;
+  return true;
+}
+// ── formulário da edificação ──────────────────────────────────────────────────────
+var efContatos = [];
+function ctOpcoesVinculo(sel){ return '<option value="">Vínculo</option>'+Object.keys(CT_VINC).map(function(k){ return '<option value="'+k+'"'+(sel===k?' selected':'')+'>'+CT_VINC[k]+'</option>'; }).join(''); }
+function efRenderContatos(){
+  var el = document.getElementById('ef-contatos'); if(!el) return;
+  el.innerHTML = efContatos.map(function(c, i){
+    return '<div style="display:grid;grid-template-columns:1.4fr 1fr 1fr auto auto;gap:6px;margin-bottom:6px;align-items:center">'+
+      '<input type="text" placeholder="Nome" value="'+campH(c.nome||'')+'" onchange="efContatos['+i+'].nome=this.value">'+
+      '<input type="text" placeholder="Telefone" value="'+campH(c.tel||'')+'" onchange="efContatos['+i+'].tel=this.value">'+
+      '<select onchange="efContatos['+i+'].vinculo=this.value">'+ctOpcoesVinculo(c.vinculo||'')+'</select>'+
+      '<button type="button" class="btn" style="width:auto;padding:6px 9px;font-size:12px" title="Passa este para principal e confirma como contato fixo" onclick="efContatoPrincipal('+i+')">⭐ Principal</button>'+
+      '<button type="button" class="rowlist-del" onclick="efContatoDel('+i+')">✕</button></div>';
+  }).join('') || '<div class="sub" style="margin-bottom:8px">Nenhum outro contato. Use quando houver mais de uma pessoa que pode responder.</div>';
+}
+function efContatoAdd(){ efContatos.push({id:novoId('ctt'), nome:'', tel:'', vinculo:''}); efRenderContatos(); }
+function efContatoDel(i){ efContatos.splice(i, 1); efRenderContatos(); }
+function efContatoPrincipal(i){
+  var c = efContatos[i]; if(!c) return;
+  var nome = document.getElementById('ef-resp-nome'), tel = document.getElementById('ef-resp-tel'), vin = document.getElementById('ef-resp-vinculo');
+  var velho = {id:novoId('ctt'), nome:nome.value.trim(), tel:tel.value.trim(), vinculo:vin.value};
+  nome.value = c.nome||''; tel.value = c.tel||''; vin.value = c.vinculo||'';
+  efContatos.splice(i, 1);
+  if(velho.nome || velho.tel) efContatos.unshift(velho);
+  document.getElementById('ef-resp-fixo').checked = true;
+  efRenderContatos();
+}
+function efCarregarContatos(e){
+  efContatos = e && e.contatos ? JSON.parse(JSON.stringify(e.contatos)).map(function(c){ c.id = c.id || novoId('ctt'); return c; }) : [];
+  var f = document.getElementById('ef-resp-fixo'); if(f) f.checked = !!(e && e.responsavel && e.responsavel.fixo);
+  var sel = document.getElementById('ef-resp-vinculo');
+  if(sel && !sel.getAttribute('data-ct')){ sel.innerHTML = ctOpcoesVinculo('').replace('Vínculo','Não informado'); sel.setAttribute('data-ct','1'); }
+  efRenderContatos();
+}
+
+function campHtmlPara(c, d, e){
+  var lista = ctComTel(e), env = {};
+  (d.tentativas||[]).forEach(function(t){ if(t.paraTel) env[t.paraTel] = true; });
+  var multi = ctListar(e).length > 1, fixoOk = ctListar(e).some(function(x){ return x.principal && x.fixo; });
+  var naoEnv = lista.filter(function(x){ return !env[ctDigitos(x.tel)]; })[0];
+  var sel = multi && !fixoOk && naoEnv && (d.tentativas||[]).length ? naoEnv.id : 'p';
+  if(!lista.some(function(x){ return x.id===sel; })) sel = lista[0].id;
+  return '<select id="campPara_'+d.id+'" style="width:auto;max-width:300px;font-size:12px;padding:6px" title="Para quem enviar">'+lista.map(function(x){ return '<option value="'+x.id+'"'+(x.id===sel?' selected':'')+'>'+(env[ctDigitos(x.tel)]?'✓ ':'')+campH(ctRotulo(x))+'</option>'; }).join('')+'</select>'+
+    (multi ? '<button class="btn" style="width:auto;padding:6px 9px;font-size:12px" title="Esta é a pessoa certa: as próximas mensagens vão primeiro para ela" onclick="campMarcarPrincipal(\''+c.id+'\',\''+d.id+'\')">⭐ Fixar contato</button>' : '');
+}
+function campHtmlContatos(c, d, e){
+  var lista = ctListar(e), h = '<div class="sub" style="margin-bottom:4px">👥 Contatos desta edificação ('+lista.length+')'+(lista.length>1 && !lista.some(function(x){ return x.principal && x.fixo; }) ? ' · <span style="color:var(--amar)">responsável ainda não definido</span>' : '')+'</div>';
+  h += lista.map(function(x){ return '<div style="display:flex;gap:6px;align-items:center;font-size:12px;padding:2px 0"><span style="flex:1">'+campH(ctRotulo(x))+'</span>'+(x.principal ? '' : '<button class="btn" style="width:auto;padding:2px 8px;font-size:11px" onclick="campContatoDel(\''+c.id+'\',\''+d.id+'\',\''+x.id+'\')">✕</button>')+'</div>'; }).join('');
+  h += '<div style="display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:6px;margin-top:6px"><input type="text" id="campCtN_'+d.id+'" placeholder="Nome"><input type="text" id="campCtT_'+d.id+'" placeholder="Telefone"><select id="campCtV_'+d.id+'">'+ctOpcoesVinculo('')+'</select><button class="btn" style="width:auto" onclick="campContatoAdd(\''+c.id+'\',\''+d.id+'\')">＋</button></div>';
+  return h;
 }
 
 </script>
