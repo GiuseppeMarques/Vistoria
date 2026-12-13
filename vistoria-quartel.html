@@ -185,13 +185,17 @@
 .mn-dica{background:rgba(52,199,89,.12);border-left:3px solid var(--verde)}
 .mn-atencao{background:rgba(255,159,10,.12);border-left:3px solid var(--amar)}
 .mn-vazio{color:var(--sub);font-size:13px;padding:10px}
+
+  #campBox .sub, #esciEscritorio .sub, #esciEscritorioFeitos .sub{font-size:12px;color:var(--sub);font-weight:400;}
+  #campBox details > summary{list-style:revert;}
+  #campBox input[type=date], #campBox input[type=text]{font-size:13px;}
 </style>
 </head>
 <body>
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v188</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v189</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -543,6 +547,8 @@
 
       <div class="card2-box" id="avisosPausaBox" style="margin-bottom:16px"></div>
 
+      <div id="campBox"></div>
+
       <div class="sec-title" style="margin-top:0">Dados da OBM (usados na mensagem)</div>
       <div class="frow">
         <div class="fcol"><label class="lbl">Nome da OBM (ex: 1º/3º/2ª/10º BATALHÃO – RANCHO QUEIMADO)</label>
@@ -692,10 +698,16 @@
     <div class="view" id="v-esci">
       <h2>Lançar no e-SCI</h2>
       <div class="lead">O que foi feito em campo e ainda precisa ser cadastrado no e-SCI. Depois de lançar lá, dê o OK aqui: o item sai da lista e fica marcado no app (vistoria, Cartório).</div>
+      <div class="sec-title">📍 Lançar do campo</div>
       <div id="esciBarra" class="btnrow" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"></div>
       <div id="esciLista"></div>
-      <div class="sec-title" style="margin-top:22px">Lançados recentemente</div>
+      <div class="sec-title" style="margin-top:22px">🖥️ Lançar do escritório (campanhas de mensagem)</div>
+      <div style="margin-bottom:8px;font-size:12px;color:var(--sub)">Paradas de campanha com todos os tópicos recebidos. Baixe as imagens (já com o nome padrão), anexe no e-SCI e dê o OK.</div>
+      <div id="esciEscritorio"></div>
+      <div class="sec-title" style="margin-top:22px">Lançados recentemente (campo)</div>
       <div id="esciFeitos"></div>
+      <div class="sec-title" style="margin-top:22px">Lançados recentemente (escritório)</div>
+      <div id="esciEscritorioFeitos"></div>
       <div class="sec-title" style="margin-top:22px">⏸ Suspensos (fora da fila)</div>
       <div id="esciSuspensos"></div>
     </div>
@@ -717,6 +729,7 @@
 <details class="mn-sec"><summary>11. Relatórios</summary><div class="mn-corpo"><ul><li>Escolha o(s) ano(s) (toque em mais de um), o tipo (Habite-se ou Funcionamento) e os riscos.</li><li>Resumo: edificações cadastradas, vistoriadas, percentual de cobertura, deferidas e vistorias concluídas por mês.</li><li>Listas: edificações vistoriadas, ainda não vistoriadas (com botão &quot;Pôr em rota&quot;) e em atraso de periodicidade.</li><li>Periodicidade: a cada quantos anos cada grau de risco precisa ser revistoriado; ajuste conforme a norma.</li><li>&quot;Copiar relatório em texto&quot; gera o resumo para colar em ofício ou mensagem.</li></ul></div></details>
 <details class="mn-sec"><summary>12. Campo: triagem do que foi encontrado na rua</summary><div class="mn-corpo"><p>Edificações marcadas no Vistoria Campo (&quot;Marcar edificação&quot;) chegam aqui para triagem. Para cada uma você decide o destino:</p><ul><li>Ver no mapa e ver a foto.</li><li>Mensagem pro responsável: abre o WhatsApp com os dados da edificação e a situação do funcionamento (vigente, vencido ou inexistente) e o tutorial de regularização.</li><li>Completar dados: abre o cadastro para você informar RE, risco, ocupação etc.</li><li>É duplicada: junta com a edificação que já existia (escolha de qual).</li><li>Não vamos fiscalizar: fica no mapa, fora da lista, com o motivo.</li><li>Encerrar: a edificação vira cadastro normal e sai da triagem.</li></ul></div></details>
 <details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, avisos enviados e configurações de Avisos). Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Quartel → Campo (Exportar pacote .vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Campo → Quartel (Importar arquivo do Campo): traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Importar...: escolha o assunto do arquivo (tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê) e o app abre a importação certa, com prévia. Os mapas ficam na aba Mapa.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
+<details class="mn-sec"><summary>14. Campanhas de mensagem (aba Avisos)</summary><div class="mn-corpo"><p>Para falar com muitas edificações de uma vez (ex.: colher ciência de AF por WhatsApp), crie uma campanha no topo da aba Avisos.</p><ol><li>Nova campanha: dê o nome (vira a pasta no Drive, em Vistoria Claude / Campanhas) e a data de encerramento.</li><li>Tópicos: marque o que será pedido (ciência da AF, ciência na F, solicitar funcionamento, instalar preventivos com subtópicos, localização, foto da fachada). Dá para editar o texto, criar tópicos e subtópicos novos e guardá-los na lista padrão.</li><li>Puxar rotas: marque as rotas (ex.: Escritório A1, A2, A3) ou um bloco inteiro; cada edificação vira uma parada com motivo, prazo, F e AFs. Também dá para adicionar edificação avulsa.</li><li>Em cada parada: abra o WhatsApp (o app só abre a conversa com o texto pronto; quem envia é você), marque o que a pessoa respondeu e anexe o print ou as fotos. Cada imagem é reduzida e salva com o nome RE - F - AF - tipo - NOME, e sobe sozinha ao Drive quando houver internet.</li><li>Tópico com subtópicos (ex.: preventivos): anexe várias fotos de uma vez em cada subtópico; o app numera (Extintor 1, 2, 3...).</li><li>Sem resposta: defina "Novo contato em" (a parada aparece no filtro "retornar hoje/atrasado") ou marque as paradas e use "Passar para Presencial". Elas vão para a rota "Presencial · A organizar"; quando reunir todas, use "Dividir em rotas" (5 por rota, blocos de 3 por proximidade).</li><li>Parada com todos os tópicos marcados fica Completa e aparece em Lançar no e-SCI, bloco "Lançar do escritório", com as imagens para baixar e anexar. Dê o OK depois de lançar.</li></ol><div class="mn-atencao"><b>Atenção:</b> O app nunca envia mensagem sozinho e nunca altera o e-SCI. As imagens ficam neste computador e no Drive; o backup completo leva a campanha, mas não as imagens. Para ver as imagens em outro aparelho, elas são buscadas do Drive.</div></div></details>
 <details class="mn-sec"><summary>14. Problemas comuns</summary><div class="mn-corpo"><ul><li>A vistoria apareceu sem edificação: Histórico &gt; Vincular edificação.</li><li>Importei do e-SCI e o app não substituiu meu texto: é proposital; o importado só preenche o que estava vazio. Confira o que ficou &quot;a conferir&quot;.</li><li>A rota ficou longa demais: use &quot;Dividir&quot; na rota.</li><li>O Campo não mostra as rotas novas: exporte o pacote de novo (Dados) e importe no celular, ou use Buscar do Drive em Mais.</li><li>Excluí algo sem querer: restaure o último backup completo.</li></ul></div></details>
 </div><div class="mn-vazio" id="mnQVazio" style="display:none">Nada encontrado.</div></div>
     </div>
@@ -6704,6 +6717,7 @@ function calcularTarefasAvisos(){
 }
 
 function renderAvisos(){
+  try{ renderCampanhas(); }catch(errCamp){ console.error(errCamp); }
   document.getElementById('avisoModelo').value = carregarModeloAviso();
   document.getElementById('avisoModeloPos').value = carregarModeloAvisoPos();
   document.getElementById('avisoModeloHabiteSe').value = carregarModeloAvisoHabiteSe();
@@ -9001,7 +9015,7 @@ function baixarPacote(pacote, prefixoDrive){
 // ════════════════════════════════════════
 var CHAVES_CONFIG_AVISOS = [
   'vistoria_janelas_aviso','vistoria_dias_pos_vencimento','vistoria_modelo_aviso',
-  'vistoria_modelo_aviso_pos','vistoria_obm_nome','vistoria_obm_link_vistoria','vistoria_obm_link_renovacao','vistoria_obm_link_cadastro','vistoria_obm_link_projeto','vistoria_obm_link_habitese'
+  'vistoria_modelo_aviso_pos','vistoria_obm_nome','vistoria_obm_link_vistoria','vistoria_obm_link_renovacao','vistoria_obm_link_cadastro','vistoria_obm_link_projeto','vistoria_obm_link_habitese','vistoria_camp_topicos'
 ];
 
 // ════════════════════════════════════════
@@ -10544,6 +10558,7 @@ function atualizarBadgeESCI(db){
   var badge = document.getElementById('badgeESCI');
   if(!badge) return;
   var n = listarPendenciasESCI(db||loadDB()).length;
+  try{ n += campEscritorioPendentes(db||loadDB()).length; }catch(errB){}
   badge.style.display = n ? 'inline-block' : 'none'; badge.textContent = n;
 }
 function textoPendenciaESCI(p){
@@ -10639,6 +10654,7 @@ function renderESCI(){
       '<button class="btn" style="width:auto;padding:6px 10px;font-size:12px" onclick="desfazerESCI('+i+')">Desfazer</button></div></div>';
   }).join('') : '<div class="sub">Nada lançado ainda.</div>';
   var elS = document.getElementById('esciSuspensos'); if(elS) elS.innerHTML = esciHtmlSuspensos(db);
+  try{ renderEsciEscritorio(); }catch(errEsc){ console.error(errEsc); }
   atualizarBadgeESCI(db);
 }
 function esciAddItem(i, txt, prazo){
@@ -10833,6 +10849,868 @@ if('serviceWorker' in navigator){
 try{ var _d0 = loadDB(), _raw = JSON.parse(localStorage.getItem(DB_KEY)||'{}'); if(_raw.pontos && _raw.pontos.length){ saveDB(_d0); } }catch(_){}
 renderCampo();
 try{ atualizarBadgeESCI(loadDB()); }catch(err){}
+
+// ════════════════════════════════════════════════════════════════════════════
+// CAMPANHA DE MENSAGENS (Quartel v189)
+// Mensagem padrão temporária por WhatsApp (wa.me, quem envia é o usuário) para muitas edificações:
+// destinatários vêm das rotas (Escritório A1, A2...), tópicos e subtópicos viram caixas de marcação,
+// provas (prints e fotos) ficam no IndexedDB deste computador e sobem ao Drive com o nome padrão
+// "RE - F - AF - tipo - NOME". Parada completa vai para "Lançar do escritório" na aba Lançar no e-SCI.
+// Dados da campanha ficam em db.campanhas (viajam no backup/.vst como o resto do banco).
+// ════════════════════════════════════════════════════════════════════════════
+var CAMP_UI = {id:null, f:{sit:'', top:'', rota:'', mun:'', ret:false, q:''}, sel:{}, ab:{}, lim:40, pull:false, add:false, tops:false, addQ:'', pullSel:{}};
+var CAMP_TOPICOS_DEF = [
+  {id:'ciencia_af', rotulo:'Dar ciência da AF', linha:'Nome completo, função e CNPJ, confirmando a ciência da AF {AF}.', nomeArq:'Ciência', ativo:true},
+  {id:'ciencia_f', rotulo:'Dar ciência na F', linha:'Nome completo, função e CNPJ, confirmando a ciência do protocolo {F}.', nomeArq:'Ciência F', ativo:false},
+  {id:'func', rotulo:'Solicitar funcionamento', linha:'Solicitar o funcionamento da edificação no e-SCI (se precisar de orientação, é só responder aqui).', nomeArq:'Funcionamento', ativo:false},
+  {id:'prev', rotulo:'Instalar os preventivos', linha:'Instalar os preventivos exigidos e enviar uma foto de cada um depois de instalado', nomeArq:'Preventivos', ativo:false, subs:[
+    {id:'ext', rotulo:'Extintores', nomeArq:'Extintor'},
+    {id:'ilu', rotulo:'Iluminação de emergência', nomeArq:'Iluminação'},
+    {id:'sal', rotulo:'Sinalização de abandono', nomeArq:'Sinalização'},
+    {id:'sai', rotulo:'Saída de emergência', nomeArq:'Saída'},
+    {id:'glp', rotulo:'Instalações de GLP', nomeArq:'GLP'}]},
+  {id:'loc', rotulo:'Enviar localização', linha:'Sua localização pelo WhatsApp (clipe, depois Localização, depois Localização atual), estando no local.', nomeArq:'Localização', ativo:true, coord:true},
+  {id:'fachada', rotulo:'Enviar foto da fachada', linha:'Uma foto da fachada do estabelecimento, de frente, mostrando a entrada e o número.', nomeArq:'Fachada', ativo:true}
+];
+var CAMP_TEXTO_PADRAO =
+'{SAUDACAO}, {NOME}. Aqui é do Corpo de Bombeiros Militar de SC (Seção de Segurança Contra Incêndio), sobre o estabelecimento {ESTABELECIMENTO}, {ENDERECO}.\n\n'+
+'Assunto: {MOTIVO}.\n'+
+'Prazo: {PRAZO}.\n\n'+
+'Para darmos andamento sem precisar de visita, favor responder por aqui com:\n'+
+'{LINHAS}\n\n'+
+'Qualquer dúvida, é só responder esta mensagem. Obrigado.';
+
+function campClone(o){ return JSON.parse(JSON.stringify(o)); }
+function campH(s){ return escHtmlCart(s); }
+function campTopicosPadrao(){
+  try{ var j = JSON.parse(localStorage.getItem('vistoria_camp_topicos')||'null'); if(j && j.length) return j; }catch(e){}
+  return campClone(CAMP_TOPICOS_DEF);
+}
+function campOperador(){ try{ return localStorage.getItem('vistoria_camp_operador')||''; }catch(e){ return ''; } }
+function campSetOperador(v){ try{ localStorage.setItem('vistoria_camp_operador', String(v||'').trim()); }catch(e){} }
+function campDb(){ var db = loadDB(); if(!db.campanhas) db.campanhas = []; return db; }
+function campGet(db, id){ return (db.campanhas||[]).find(function(c){ return c.id===id; }); }
+function campEdif(db, d){ return (db.edificacoes||[]).find(function(e){ return e.id===d.edificacaoId; }); }
+function campHoje(){ var d = new Date(), p = function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function campFmtData(iso){ if(!iso) return ''; var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3]+'/'+m[2] : ''; }
+function campFmtDataHora(iso){ try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+function campSaudacao(){ var h = new Date().getHours(); return h<12 ? 'Bom dia' : (h<18 ? 'Boa tarde' : 'Boa noite'); }
+function campSub(s){ return String(s||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim(); }
+
+// ── tópicos ────────────────────────────────────────────────────────────────
+function campTop(c, tid){ return (c.topicos||[]).find(function(t){ return t.id===tid; }); }
+function campTopLigadoNaParada(d, tid){ return (d.topOff||[]).indexOf(tid)<0; }
+function campSubLigadoNaParada(d, tid, sid){ return ((d.subOff||{})[tid]||[]).indexOf(sid)<0; }
+function campTopAtivos(c, d){
+  return (c.topicos||[]).filter(function(t){
+    if(!t.ativo || !campTopLigadoNaParada(d, t.id)) return false;
+    if(t.subs && t.subs.length && !campSubsAtivos(t, d).length) return false;
+    return true;
+  });
+}
+function campSubsAtivos(t, d){ return (t.subs||[]).filter(function(s){ return campSubLigadoNaParada(d, t.id, s.id); }); }
+function campOkChave(tid, sid){ return sid ? tid+'/'+sid : tid; }
+function campOk(d, tid, sid){ return !!(d.ok && d.ok[campOkChave(tid, sid)]); }
+function campTopRecebido(t, d){
+  var subs = (t.subs && t.subs.length) ? campSubsAtivos(t, d) : [];
+  if(subs.length) return subs.every(function(s){ return campOk(d, t.id, s.id); });
+  return campOk(d, t.id);
+}
+function campTopFalta(c, d){ return campTopAtivos(c, d).filter(function(t){ return !campTopRecebido(t, d); }); }
+function campSituacao(c, d){
+  if(d.presencial) return 'presencial';
+  if(d.lancado) return 'lancada';
+  var tops = campTopAtivos(c, d);
+  var rec = tops.filter(function(t){ return campTopRecebido(t, d); }).length;
+  var parcial = rec>0 || tops.some(function(t){ return (t.subs||[]).some(function(s){ return campOk(d, t.id, s.id); }); });
+  if(tops.length && rec===tops.length) return 'completa';
+  if(parcial) return 'parcial';
+  if((d.tentativas||[]).length) return 'aguardando';
+  return 'nao_enviada';
+}
+var CAMP_SIT = {nao_enviada:['Não enviada','var(--sub)'], aguardando:['Aguardando resposta','var(--amar)'], parcial:['Parcial','#5AC8FA'], completa:['Completa','var(--verde)'], lancada:['Lançada no e-SCI','var(--verde)'], presencial:['Passou para Presencial','#BF5AF2']};
+function campAfsTxt(d){ return (d.afs||[]).join(' e '); }
+
+// ── mensagem ───────────────────────────────────────────────────────────────
+function campLinhas(c, d){
+  var n = 0, out = [];
+  campTopAtivos(c, d).forEach(function(t){
+    var l = String(t.linha||t.rotulo||'').replace(/\s*\{AF\}/g, d.afs && d.afs.length ? ' '+campAfsTxt(d) : '').replace(/\s*\{F\}/g, d.f ? ' '+d.f : '');
+    if(t.subs && t.subs.length){
+      var ss = campSubsAtivos(t, d).map(function(s){ return String(s.rotulo||'').toLowerCase(); });
+      if(ss.length) l = l.replace(/[.:;]\s*$/,'')+': '+ss.join(', ')+'.';
+    }
+    n++; out.push(n+'. '+l.replace(/\s+\./g,'.'));
+  });
+  return out.join('\n');
+}
+function campMontarMensagem(c, d, e){
+  var obm = carregarDadosObm();
+  var nome = ((e.responsavel && e.responsavel.nome)||'').trim().split(/\s+/)[0] || '';
+  var ender = [e.endereco, e.bairro, e.municipio].filter(Boolean).join(', ');
+  var v = {SAUDACAO:campSaudacao(), NOME:nome, ESTABELECIMENTO:e.nome||'', ENDERECO:ender, MOTIVO:(d.motivo||'').trim().replace(/[.]+$/,''), PRAZO:(d.prazo||'').trim(), LINHAS:campLinhas(c, d), OBM:obm.nome||'', RE:reMsg(e.re)};
+  var txt = String(c.texto||CAMP_TEXTO_PADRAO).replace(/,\s*\{NOME\}/g, nome ? ', {NOME}' : '').replace(/,\s*\{ENDERECO\}/g, ender ? ', {ENDERECO}' : '');
+  var linhas = txt.split('\n').filter(function(l){
+    var ph = l.match(/\{[A-Z]+\}/g); if(!ph) return true;
+    return !ph.some(function(p){ var k = p.slice(1,-1); return (k==='MOTIVO'||k==='PRAZO'||k==='LINHAS') && !v[k]; });
+  });
+  return linhas.join('\n').replace(/\{([A-Z]+)\}/g, function(m, k){ return v[k]!=null ? v[k] : m; }).replace(/\n{3,}/g, '\n\n').trim();
+}
+
+// ── dados da parada ────────────────────────────────────────────────────────
+function campNovaParada(db, c, e, o){
+  o = o || {};
+  var afs = (typeof dosPend==='function' ? dosPend(e).semCiencia : []).filter(function(m){ return m.tipo==='af' && m.numero; }).map(function(m){ return m.numero; });
+  var f = ''; try{ var pa = dosFunc(e).protAndamento||''; if(/^F\d/i.test(pa)) f = pa; }catch(_){}
+  var d = {id:novoId('cdest'), edificacaoId:e.id, rotaNome:o.rotaNome||'', ordem:o.ordem||0, vistoriaId:o.vistoriaId||'', motivo:o.motivo||(afs.length ? 'ciência do Auto de Fiscalização '+afs.join(' e ') : ''), prazo:o.prazo||'', f:f, afs:afs, topOff:[], subOff:{}, ok:{}, provas:[], tentativas:[], retornarEm:'', criadoEm:new Date().toISOString()};
+  if(!afs.length) d.topOff.push('ciencia_af');
+  if(!f) d.topOff.push('ciencia_f');
+  return d;
+}
+function campExtraiCoord(txt){
+  var m = String(txt||'').match(/(-?\d{1,2}[.,]\d{3,})\s*[,;\s]\s*(-?\d{1,3}[.,]\d{3,})/);
+  if(!m) return null;
+  var la = parseFloat(m[1].replace(',','.')), ln = parseFloat(m[2].replace(',','.'));
+  if(isNaN(la) || isNaN(ln) || Math.abs(la)>90 || Math.abs(ln)>180) return null;
+  return {lat:la, lng:ln};
+}
+
+// ── provas: IndexedDB próprio (blobs), nunca no localStorage ──────────────────
+var CAMP_IDB = null;
+function campProvasIDB(){
+  if(CAMP_IDB) return Promise.resolve(CAMP_IDB);
+  return new Promise(function(res, rej){
+    try{
+      var r = indexedDB.open('vistoria_provas', 1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore('p'); };
+      r.onsuccess = function(){ CAMP_IDB = r.result; res(CAMP_IDB); };
+      r.onerror = function(){ rej(r.error||new Error('IndexedDB indisponível')); };
+    }catch(err){ rej(err); }
+  });
+}
+function campProvaPut(id, blob){
+  return campProvasIDB().then(function(idb){ return new Promise(function(res, rej){ var tx = idb.transaction('p','readwrite'); tx.objectStore('p').put(blob, id); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ rej(tx.error); }; }); });
+}
+function campProvaGetLocal(id){
+  return campProvasIDB().then(function(idb){ return new Promise(function(res){ var rq = idb.transaction('p','readonly').objectStore('p').get(id); rq.onsuccess = function(){ res(rq.result||null); }; rq.onerror = function(){ res(null); }; }); }).catch(function(){ return null; });
+}
+function campProvaDel(id){
+  return campProvasIDB().then(function(idb){ return new Promise(function(res){ var tx = idb.transaction('p','readwrite'); tx.objectStore('p').delete(id); tx.oncomplete = function(){ res(); }; tx.onerror = function(){ res(); }; }); }).catch(function(){});
+}
+// local primeiro; se este aparelho não tem (veio por backup), busca no Drive pelo id gravado
+function campProvaObter(p){
+  return campProvaGetLocal(p.idb).then(function(b){
+    if(b) return b;
+    if(!p.driveId) return null;
+    return gdriveToken().then(function(tok){
+      return gdriveApi('https://www.googleapis.com/drive/v3/files/'+p.driveId+'?alt=media', tok).then(function(r){ return r.blob(); });
+    }).then(function(b2){ campProvaPut(p.idb, b2); return b2; }).catch(function(){ return null; });
+  });
+}
+function campComprimir(file){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function(){
+      var w = im.naturalWidth, h = im.naturalHeight, s = Math.min(1, 1800/Math.max(w,h));
+      var cv = document.createElement('canvas');
+      var tenta = function(esc, q){
+        cv.width = Math.max(1, Math.round(w*esc)); cv.height = Math.max(1, Math.round(h*esc));
+        var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(im, 0, 0, cv.width, cv.height);
+        cv.toBlob(function(b){
+          if(!b){ URL.revokeObjectURL(url); return rej(new Error('não consegui reduzir a imagem')); }
+          if(b.size > 200*1024 && q > 0.5){ return tenta(esc, +(q-0.1).toFixed(2)); }
+          if(b.size > 260*1024 && cv.width > 800){ return tenta(esc*0.85, 0.7); }
+          URL.revokeObjectURL(url); res(b);
+        }, 'image/jpeg', q);
+      };
+      tenta(s, 0.8);
+    };
+    im.onerror = function(){ URL.revokeObjectURL(url); rej(new Error('"'+(file.name||'arquivo')+'" não é uma imagem que o navegador consiga abrir')); };
+    im.src = url;
+  });
+}
+
+// ── nome padrão do arquivo ───────────────────────────────────────────────────
+function campRotuloProva(c, d, p){
+  var t = campTop(c, p.top) || {nomeArq:p.top}, s = p.sub && t.subs ? (t.subs.find(function(x){ return x.id===p.sub; })||null) : null;
+  if(s) return (t.nomeArq||t.rotulo)+' - '+(s.nomeArq||s.rotulo)+' '+p.n;
+  var mesmos = (d.provas||[]).filter(function(x){ return x.top===p.top && x.sub===p.sub; }).length;
+  return (t.nomeArq||t.rotulo)+(mesmos>1 ? ' '+p.n : '');
+}
+function campNomeProva(c, d, e, p){
+  var af = (d.afs||[]).join(' + ');
+  var partes = [e.re ? reMsg(e.re) : '', d.f||'', af, campRotuloProva(c, d, p), (e.nome||'').toUpperCase()].map(campSub).filter(Boolean);
+  return partes.join(' - ')+'.jpg';
+}
+function campRenumerar(c, d, e, top, sub){
+  var g = (d.provas||[]).filter(function(p){ return p.top===top && (p.sub||'')===(sub||''); }).sort(function(a,b){ return String(a.em).localeCompare(String(b.em)); });
+  g.forEach(function(p, i){ p.n = i+1; });
+  g.forEach(function(p){ var nn = campNomeProva(c, d, e, p); if(nn!==p.nome){ p.nome = nn; p.renomear = !!p.driveId; } });
+}
+function campRenumerarTudo(c, d, e){
+  var vistos = {};
+  (d.provas||[]).forEach(function(p){ var k = p.top+'|'+(p.sub||''); if(!vistos[k]){ vistos[k] = 1; campRenumerar(c, d, e, p.top, p.sub||''); } });
+}
+
+// ── Drive: Vistoria Claude / Campanhas / <campanha> ──────────────────────────────
+function campDriveSubpasta(tok, pai, nome){
+  var q = encodeURIComponent("name='"+nome.replace(/'/g,"\\'")+"' and '"+pai+"' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false");
+  return gdriveApi('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id)', tok).then(function(r){ return r.json(); }).then(function(j){
+    if(j.files && j.files.length) return j.files[0].id;
+    return gdriveApi('https://www.googleapis.com/drive/v3/files?fields=id', tok, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:nome, mimeType:'application/vnd.google-apps.folder', parents:[pai]})}).then(function(r){ return r.json(); }).then(function(x){ return x.id; });
+  });
+}
+function campDrivePasta(tok, c){
+  return gdrivePasta(tok).then(function(raiz){ return campDriveSubpasta(tok, raiz, 'Campanhas'); }).then(function(camps){ return campDriveSubpasta(tok, camps, campSub(c.nome)||'Campanha'); });
+}
+// envia (ou renomeia) as provas pendentes da campanha; devolve quantas subiram
+function campDriveEnviarPendentes(cid){
+  var db = campDb(), c = campGet(db, cid); if(!c) return Promise.resolve(0);
+  var pend = [];
+  c.dest.forEach(function(d){ (d.provas||[]).forEach(function(p){ if(!p.driveId || p.renomear) pend.push({did:d.id, pid:p.id}); }); });
+  if(!pend.length) return Promise.resolve(0);
+  if(!navigator.onLine){ campStatus('Sem internet: '+pend.length+' prova(s) aguardam para subir ao Drive.', true); return Promise.resolve(0); }
+  campStatus('☁️ Enviando '+pend.length+' prova(s) ao Drive…');
+  var feitos = 0;
+  return gdriveToken().then(function(tok){
+    return campDrivePasta(tok, c).then(function(pasta){
+      var seq = Promise.resolve();
+      pend.forEach(function(it){
+        seq = seq.then(function(){
+          var db2 = campDb(), c2 = campGet(db2, cid), d2 = c2 && c2.dest.find(function(x){ return x.id===it.did; }), p = d2 && (d2.provas||[]).find(function(x){ return x.id===it.pid; });
+          if(!p) return;
+          if(p.driveId){
+            return gdriveApi('https://www.googleapis.com/drive/v3/files/'+p.driveId+'?fields=id', tok, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({name:p.nome})}).then(function(){
+              var db3 = campDb(), c3 = campGet(db3, cid), d3 = c3.dest.find(function(x){ return x.id===it.did; }), p3 = d3.provas.find(function(x){ return x.id===it.pid; }); if(p3){ p3.renomear = false; saveDB(db3); } feitos++;
+            });
+          }
+          return campProvaGetLocal(p.idb).then(function(blob){
+            if(!blob) return;
+            return gdriveApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', tok, {method:'POST', headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'image/jpeg'}, body:JSON.stringify({name:p.nome, parents:[pasta]})}).then(function(r){
+              var loc = r.headers.get('Location'); if(!loc) throw new Error('o Drive não devolveu o endereço de envio');
+              return gdriveApi(loc, tok, {method:'PUT', headers:{'Content-Type':'image/jpeg'}, body:blob});
+            }).then(function(r){ return r.json(); }).then(function(j){
+              var db3 = campDb(), c3 = campGet(db3, cid), d3 = c3.dest.find(function(x){ return x.id===it.did; }), p3 = d3.provas.find(function(x){ return x.id===it.pid; });
+              if(p3){ p3.driveId = j.id; p3.renomear = false; p3.nomeNoDrive = p3.nome; saveDB(db3); } feitos++;
+            });
+          });
+        });
+      });
+      return seq;
+    });
+  }).then(function(){ campStatus('☁️ '+feitos+' prova(s) no Drive (pasta Campanhas / '+(campSub(c.nome)||'Campanha')+').'); return feitos; }, function(e){ campStatus('⚠️ Não enviou ao Drive ('+e.message+'). As provas continuam salvas neste computador.', true); return feitos; })
+    .then(function(n){ campRender(); return n; });
+}
+function campStatus(msg, erro){
+  CAMP_UI.msg = {t:msg, erro:!!erro};
+  var el = document.getElementById('campStatus'); if(!el) return;
+  el.textContent = msg; el.style.color = erro ? 'var(--amar)' : 'var(--verde)';
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// TELA (aba Avisos)
+// ════════════════════════════════════════════════════════════════════════════
+var CAMP_RQ = false;
+function campRender(){
+  if(CAMP_RQ) return; CAMP_RQ = true;
+  setTimeout(function(){ CAMP_RQ = false; campRenderAgora(); }, 0);
+}
+function campRenderAgora(){
+  var box = document.getElementById('campBox'); if(!box) return;
+  var main = document.querySelector('main'), top = main ? main.scrollTop : 0;
+  var db = campDb();
+  box.innerHTML = CAMP_UI.id && campGet(db, CAMP_UI.id) ? campHtmlDetalhe(db, campGet(db, CAMP_UI.id)) : campHtmlLista(db);
+  if(main) main.scrollTop = top;
+}
+function renderCampanhas(){ campRenderAgora(); }
+function campResumoContagem(c){
+  var n = {nao_enviada:0, aguardando:0, parcial:0, completa:0, lancada:0, presencial:0};
+  (c.dest||[]).forEach(function(d){ n[campSituacao(c, d)]++; });
+  return n;
+}
+function campHtmlLista(db){
+  var cs = (db.campanhas||[]).filter(function(c){ return !c.arquivada; });
+  var h = '<details class="card2-box" style="margin-bottom:16px"'+(cs.length||CAMP_UI.open?' open':'')+'><summary style="cursor:pointer;font-weight:800;font-size:15px">📣 Campanhas de mensagem'+(cs.length?' ('+cs.length+')':'')+'</summary>'+
+    '<div class="sub" style="margin:8px 0">Mensagem padrão temporária para muitas edificações de uma vez. Você toca para enviar cada uma (nunca em massa), marca o que cada pessoa respondeu e acompanha o que falta.</div>'+
+    '<div class="btnrow" style="gap:8px;margin-bottom:10px"><button class="btn primary" style="width:auto" onclick="campNova()">＋ Nova campanha</button></div>';
+  if(!cs.length) h += '<div class="sub">Nenhuma campanha ainda.</div>';
+  cs.forEach(function(c){
+    var n = campResumoContagem(c), enc = c.encerraEm ? ' · encerra '+campFmtData(c.encerraEm)+'/'+c.encerraEm.slice(0,4) : '';
+    h += '<div class="elist-item" style="margin-bottom:8px;cursor:pointer" onclick="campAbrir(\''+c.id+'\')"><div class="elist-row"><div><div class="elist-t">'+campH(c.nome)+'</div>'+
+      '<div class="elist-s">'+(c.dest||[]).length+' paradas'+enc+' · aguardando '+n.aguardando+' · parciais '+n.parcial+' · completas '+n.completa+' · lançadas '+n.lancada+'</div></div><button class="btn" style="width:auto">Abrir</button></div></div>';
+  });
+  return h+'</details>';
+}
+function campNova(){
+  var db = campDb(), c = {id:novoId('camp'), nome:'Nova campanha', criadaEm:new Date().toISOString(), encerraEm:'', texto:CAMP_TEXTO_PADRAO, topicos:campClone(campTopicosPadrao()), dest:[]};
+  db.campanhas.push(c); saveDB(db);
+  CAMP_UI.id = c.id; CAMP_UI.f = {sit:'', top:'', rota:'', mun:'', ret:false, q:''}; CAMP_UI.sel = {}; CAMP_UI.lim = 40; CAMP_UI.tops = true;
+  campRender();
+}
+function campAbrir(id){ CAMP_UI.id = id; CAMP_UI.f = {sit:'', top:'', rota:'', mun:'', ret:false, q:''}; CAMP_UI.sel = {}; CAMP_UI.lim = 40; CAMP_UI.pull = false; CAMP_UI.add = false; campRender(); }
+function campVoltar(){ CAMP_UI.id = null; campRender(); }
+function campSalvarCab(cid){
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  c.nome = (document.getElementById('campNome').value||'').trim() || 'Campanha';
+  c.encerraEm = (document.getElementById('campEnc').value||'');
+  saveDB(db); campRender();
+}
+function campSalvarTexto(cid){
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  c.texto = document.getElementById('campTexto').value; saveDB(db); campRender();
+}
+function campRestaurarTexto(cid){
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  c.texto = CAMP_TEXTO_PADRAO; saveDB(db); campRender();
+}
+function campArquivar(cid){
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  var pend = c.dest.filter(function(d){ var s = campSituacao(c, d); return s!=='lancada' && s!=='presencial'; }).length;
+  if(!confirm('Arquivar a campanha "'+c.nome+'"?'+(pend?'\n\nAinda há '+pend+' parada(s) não concluídas. Elas saem desta lista, mas nada é apagado (o arquivo fica no backup).':''))) return;
+  c.arquivada = true; saveDB(db); CAMP_UI.id = null; campRender();
+}
+
+// ── tópicos da campanha ───────────────────────────────────────────────────────────
+function campTopToggle(cid, tid, on){
+  var db = campDb(), c = campGet(db, cid), t = c && campTop(c, tid); if(!t) return; t.ativo = !!on; saveDB(db); campRender();
+}
+function campTopEditar(cid, tid, campo, val){
+  var db = campDb(), c = campGet(db, cid), t = c && campTop(c, tid); if(!t) return;
+  t[campo] = String(val||'').trim() || t[campo]; saveDB(db); campRender();
+}
+function campTopNovo(cid){
+  var rot = (document.getElementById('campNovoTopRot').value||'').trim(), lin = (document.getElementById('campNovoTopLin').value||'').trim();
+  if(!rot){ alert('Dê um nome ao tópico.'); return; }
+  var padrao = document.getElementById('campNovoTopPadrao').checked;
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  var t = {id:'t'+Date.now().toString(36), rotulo:rot, linha:lin||rot, nomeArq:rot, ativo:true};
+  c.topicos.push(t);
+  if(padrao){ var pad = campTopicosPadrao(); pad.push({id:t.id, rotulo:t.rotulo, linha:t.linha, nomeArq:t.nomeArq, ativo:false}); try{ localStorage.setItem('vistoria_camp_topicos', JSON.stringify(pad)); }catch(e){} }
+  saveDB(db); campRender();
+}
+function campTopRemover(cid, tid){
+  var db = campDb(), c = campGet(db, cid), t = c && campTop(c, tid); if(!t) return;
+  var usado = c.dest.some(function(d){ return (d.provas||[]).some(function(p){ return p.top===tid; }) || Object.keys(d.ok||{}).some(function(k){ return k===tid || k.indexOf(tid+'/')===0; }); });
+  if(usado){ alert('Este tópico já tem marcações ou provas nesta campanha. Desative-o em vez de remover.'); return; }
+  if(!confirm('Remover o tópico "'+t.rotulo+'" desta campanha?')) return;
+  c.topicos = c.topicos.filter(function(x){ return x.id!==tid; }); saveDB(db); campRender();
+}
+function campSubNovo(cid, tid){
+  var rot = (document.getElementById('campNovoSub_'+tid).value||'').trim(); if(!rot) return;
+  var db = campDb(), c = campGet(db, cid), t = c && campTop(c, tid); if(!t) return;
+  t.subs = t.subs || []; t.subs.push({id:'s'+Date.now().toString(36), rotulo:rot, nomeArq:rot}); saveDB(db); campRender();
+}
+function campSubRemover(cid, tid, sid){
+  var db = campDb(), c = campGet(db, cid), t = c && campTop(c, tid); if(!t) return;
+  var usado = c.dest.some(function(d){ return (d.provas||[]).some(function(p){ return p.top===tid && p.sub===sid; }) || campOk(d, tid, sid); });
+  if(usado){ alert('Este subtópico já tem marcações ou provas. Desligue-o só nas paradas que não precisam.'); return; }
+  t.subs = t.subs.filter(function(s){ return s.id!==sid; }); saveDB(db); campRender();
+}
+
+// ── destinatários ─────────────────────────────────────────────────────────────────
+function campRotasDisponiveis(db){
+  return (db.rotas||[]).map(function(r){
+    var vs = (r.vistorias||[]).map(function(id){ return (db.vistorias||[]).find(function(v){ return v.id===id; }); }).filter(function(v){ return v && !v.concluida; });
+    return {r:r, vs:vs};
+  }).filter(function(x){ return x.vs.length; });
+}
+function campPullAbrir(){ CAMP_UI.pull = !CAMP_UI.pull; CAMP_UI.add = false; CAMP_UI.pullSel = {}; campRender(); }
+function campPullMarcar(rid, on){ CAMP_UI.pullSel[rid] = !!on; }
+function campPullBloco(prefixo, on){
+  var db = campDb();
+  campRotasDisponiveis(db).forEach(function(x){ if(String(x.r.nome||'').indexOf(prefixo)===0) CAMP_UI.pullSel[x.r.id] = !!on; });
+  campRender();
+}
+function campPuxarRotas(cid){
+  var ids = Object.keys(CAMP_UI.pullSel).filter(function(k){ return CAMP_UI.pullSel[k]; });
+  if(!ids.length){ alert('Marque ao menos uma rota.'); return; }
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  var tem = {}; c.dest.forEach(function(d){ tem[d.edificacaoId] = true; });
+  var add = 0, pul = 0;
+  ids.forEach(function(rid){
+    var r = (db.rotas||[]).find(function(x){ return x.id===rid; }); if(!r) return;
+    (r.vistorias||[]).forEach(function(vid, i){
+      var v = (db.vistorias||[]).find(function(x){ return x.id===vid; }); if(!v || v.concluida) return;
+      var e = (db.edificacoes||[]).find(function(x){ return x.id===v.edificacaoId; }); if(!e) return;
+      if(tem[e.id]){ pul++; return; }
+      c.dest.push(campNovaParada(db, c, e, {rotaNome:r.nome, ordem:i+1, vistoriaId:v.id, motivo:v.motivo||'', prazo:v.prazoLimite||''}));
+      tem[e.id] = true; add++;
+    });
+  });
+  saveDB(db); CAMP_UI.pull = false; campRender();
+  campStatus(add+' parada(s) adicionada(s)'+(pul?'; '+pul+' já estavam na campanha.':'.'));
+}
+function campAddAbrir(){ CAMP_UI.add = !CAMP_UI.add; CAMP_UI.pull = false; CAMP_UI.addQ = ''; campRender(); }
+function campAddBuscar(v){ CAMP_UI.addQ = v; var el = document.getElementById('campAddRes'); if(el) el.innerHTML = campHtmlAddRes(campDb(), campGet(campDb(), CAMP_UI.id)); }
+function campHtmlAddRes(db, c){
+  var q = String(CAMP_UI.addQ||'').toLowerCase().trim(); if(q.length<2) return '<div class="sub">Digite ao menos 2 letras do nome ou do RE.</div>';
+  var tem = {}; c.dest.forEach(function(d){ tem[d.edificacaoId] = true; });
+  var r = (db.edificacoes||[]).filter(function(e){ return !tem[e.id] && ((e.nome||'')+' '+(e.re||'')+' '+(e.endereco||'')).toLowerCase().indexOf(q)>=0; }).slice(0, 8);
+  if(!r.length) return '<div class="sub">Nada encontrado (ou já está na campanha).</div>';
+  return r.map(function(e){ return '<div class="elist-item" style="margin-bottom:6px;cursor:pointer" onclick="campAddEdif(\''+c.id+'\',\''+e.id+'\')"><div class="elist-t" style="font-size:13px">'+campH(e.re||'Sem RE')+' — '+campH(e.nome||'Sem nome')+'</div><div class="elist-s">'+campH([e.endereco, e.bairro, e.municipio].filter(Boolean).join(' · '))+'</div></div>'; }).join('');
+}
+function campAddEdif(cid, eid){
+  var db = campDb(), c = campGet(db, cid), e = (db.edificacoes||[]).find(function(x){ return x.id===eid; }); if(!c || !e) return;
+  c.dest.push(campNovaParada(db, c, e, {})); saveDB(db); campRender();
+}
+function campRemoverDest(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
+  var tem = (d.provas||[]).length;
+  if(!confirm('Tirar esta parada da campanha?'+(tem?'\n\nElas têm '+tem+' prova(s) anexada(s) que também saem da campanha (os arquivos já enviados ao Drive continuam lá).':''))) return;
+  c.dest = c.dest.filter(function(x){ return x.id!==did; });
+  (d.provas||[]).forEach(function(p){ campProvaDel(p.idb); });
+  saveDB(db); campRender();
+}
+function campDadoParada(cid, did, campo, val){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+  val = String(val||'').trim();
+  if(campo==='tel'){ e.responsavel = e.responsavel || {nome:'', tel:''}; e.responsavel.tel = val; e.atualizadoEm = new Date().toISOString(); }
+  else if(campo==='respNome'){ e.responsavel = e.responsavel || {nome:'', tel:''}; e.responsavel.nome = val; e.atualizadoEm = new Date().toISOString(); }
+  else if(campo==='afs'){ d.afs = val ? val.split(/[,;+\n]|\se\s/).map(function(x){ return x.trim(); }).filter(Boolean) : []; campRenumerarTudo(c, d, e); }
+  else if(campo==='f'){ d.f = val; campRenumerarTudo(c, d, e); }
+  else d[campo] = val;
+  saveDB(db); campRender();
+}
+function campTopParada(cid, did, tid, sid, ligado){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
+  if(sid){ d.subOff = d.subOff || {}; var l = d.subOff[tid] = d.subOff[tid] || []; var i = l.indexOf(sid); if(ligado && i>=0) l.splice(i,1); if(!ligado && i<0) l.push(sid); }
+  else { d.topOff = d.topOff || []; var j = d.topOff.indexOf(tid); if(ligado && j>=0) d.topOff.splice(j,1); if(!ligado && j<0) d.topOff.push(tid); }
+  saveDB(db); campRender();
+}
+
+// ── marcar recebido ───────────────────────────────────────────────────────────────
+function campMarcar(cid, did, tid, sid, on){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), t = c && campTop(c, tid); if(!d || !t) return;
+  d.ok = d.ok || {};
+  var agora = new Date().toISOString(), por = campOperador();
+  var set = function(chave){ if(on){ if(!d.ok[chave]) d.ok[chave] = {em:agora, por:por}; } else delete d.ok[chave]; };
+  if(sid) set(campOkChave(tid, sid));
+  else if(t.subs && t.subs.length){ campSubsAtivos(t, d).forEach(function(s){ set(campOkChave(tid, s.id)); }); }
+  else set(tid);
+  saveDB(db); campRender();
+}
+function campRegistrarTentativa(db, c, d, via){
+  d.tentativas = d.tentativas || [];
+  d.tentativas.push({em:new Date().toISOString(), por:campOperador(), via:via||'wa'});
+  if(d.retornarEm && d.retornarEm <= campHoje()) d.retornarEm = '';
+}
+function campEnviarWa(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+  var tel = telefoneParaWhatsapp(e.responsavel && e.responsavel.tel);
+  if(!tel){ alert('Esta edificação não tem telefone. Preencha o campo Telefone na parada.'); return; }
+  var txt = campMontarMensagem(c, d, e);
+  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(txt), '_blank');
+  campRegistrarTentativa(db, c, d, 'wa'); saveDB(db); campRender();
+}
+function campJaEnviei(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
+  campRegistrarTentativa(db, c, d, 'manual'); saveDB(db); campRender();
+}
+function campDesfazerTentativa(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d || !(d.tentativas||[]).length) return;
+  d.tentativas.pop(); saveDB(db); campRender();
+}
+function campCopiarMsg(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+  var txt = campMontarMensagem(c, d, e);
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ campStatus('Mensagem copiada.'); }, function(){ prompt('Copie a mensagem:', txt); });
+  else prompt('Copie a mensagem:', txt);
+}
+function campRetorno(cid, did, val){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
+  d.retornarEm = val || ''; saveDB(db); campRender();
+}
+
+// ── anexar provas (uma ou várias imagens por vez) ──────────────────────────────────
+function campAnexar(cid, did, tid, sid){
+  var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+  inp.onchange = function(){
+    var files = Array.prototype.slice.call(inp.files||[]); if(!files.length) return;
+    campStatus('Reduzindo '+files.length+' imagem(ns)…');
+    var feitas = 0, falhas = [];
+    var seq = Promise.resolve();
+    files.forEach(function(f){
+      seq = seq.then(function(){ return campComprimir(f).then(function(blob){
+        var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+        var id = novoId('prv');
+        return campProvaPut(id, blob).then(function(){
+          var db2 = campDb(), c2 = campGet(db2, cid), d2 = c2.dest.find(function(x){ return x.id===did; }), e2 = campEdif(db2, d2);
+          d2.provas = d2.provas || [];
+          var p = {id:id, idb:id, top:tid, sub:sid||'', n:0, nome:'', em:new Date().toISOString(), por:campOperador(), tam:blob.size, driveId:''};
+          d2.provas.push(p);
+          campRenumerar(c2, d2, e2, tid, sid||'');
+          d2.ok = d2.ok || {}; var ch = campOkChave(tid, sid||''); if(!d2.ok[ch]) d2.ok[ch] = {em:p.em, por:p.por};
+          saveDB(db2); feitas++;
+        });
+      }).catch(function(err){ falhas.push(err.message||String(err)); }); });
+    });
+    seq.then(function(){
+      campRender();
+      campStatus(feitas+' imagem(ns) guardada(s) com o nome padrão.'+(falhas.length?' Falhou: '+falhas.join('; '):''), falhas.length>0);
+      if(feitas) campDriveEnviarPendentes(cid);
+    });
+  };
+  inp.click();
+}
+function campProvaMover(cid, did, pid, destino){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d), p = d && (d.provas||[]).find(function(x){ return x.id===pid; }); if(!p) return;
+  var partes = destino.split('/'), tid = partes[0], sid = partes[1]||'';
+  var oldT = p.top, oldS = p.sub||'';
+  p.top = tid; p.sub = sid; p.em = new Date().toISOString();
+  campRenumerar(c, d, e, tid, sid); campRenumerar(c, d, e, oldT, oldS);
+  d.ok = d.ok || {}; var ch = campOkChave(tid, sid); if(!d.ok[ch]) d.ok[ch] = {em:p.em, por:campOperador()};
+  var resta = (d.provas||[]).some(function(x){ return x.top===oldT && (x.sub||'')===oldS; });
+  if(!resta){ delete d.ok[campOkChave(oldT, oldS)]; }
+  saveDB(db); campRender();
+  campDriveEnviarPendentes(cid);
+}
+function campProvaRemover(cid, did, pid){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d), p = d && (d.provas||[]).find(function(x){ return x.id===pid; }); if(!p) return;
+  if(!confirm('Remover a prova "'+p.nome+'" deste computador?'+(p.driveId?'\n\nA cópia que já subiu ao Drive continua lá (apague à mão no Drive se quiser).':''))) return;
+  d.provas = d.provas.filter(function(x){ return x.id!==pid; });
+  campProvaDel(p.idb);
+  campRenumerar(c, d, e, p.top, p.sub||'');
+  if(!d.provas.some(function(x){ return x.top===p.top && (x.sub||'')===(p.sub||''); })) delete d.ok[campOkChave(p.top, p.sub||'')];
+  saveDB(db); campRender();
+}
+function campProvaBaixar(cid, did, pid){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), p = d && (d.provas||[]).find(function(x){ return x.id===pid; }); if(!p) return;
+  campProvaObter(p).then(function(b){
+    if(!b){ alert('Não achei esta imagem neste computador nem no Drive. Se ela foi anexada em outro aparelho, abra o app nele e use "Enviar provas ao Drive".'); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = p.nome; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+}
+function campProvaVer(cid, did, pid){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), p = d && (d.provas||[]).find(function(x){ return x.id===pid; }); if(!p) return;
+  campProvaObter(p).then(function(b){ if(!b){ alert('Imagem não encontrada neste computador nem no Drive.'); return; } window.open(URL.createObjectURL(b), '_blank'); });
+}
+function campCoord(cid, did){
+  var el = document.getElementById('campCoord_'+did); if(!el) return;
+  var co = campExtraiCoord(el.value); if(!co){ alert('Não achei coordenadas. Cole algo como -27.6934, -48.7812 (ou o link do mapa).'); return; }
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d); if(!d || !e) return;
+  if(e.lat && e.lng && !confirm('Esta edificação já tem localização ('+(+e.lat).toFixed(5)+', '+(+e.lng).toFixed(5)+'). Trocar pela informada pelo responsável?')) return;
+  e.lat = co.lat; e.lng = co.lng; e.locOrigem = 'responsavel'; e.atualizadoEm = new Date().toISOString();
+  d.coordRecebida = {lat:co.lat, lng:co.lng, em:new Date().toISOString(), por:campOperador()};
+  saveDB(db); campRender();
+}
+
+// ── Passar para Presencial (em lote) e dividir em rotas ─────────────────────────────
+function campSelAlternar(did, on){ CAMP_UI.sel[did] = !!on; var n = Object.keys(CAMP_UI.sel).filter(function(k){ return CAMP_UI.sel[k]; }).length; var el = document.getElementById('campSelN'); if(el) el.textContent = n; }
+function campSelTodas(on){
+  var db = campDb(), c = campGet(db, CAMP_UI.id); if(!c) return;
+  campFiltrar(c, db).forEach(function(d){ var s = campSituacao(c, d); if(s!=='presencial' && s!=='lancada') CAMP_UI.sel[d.id] = !!on; });
+  campRender();
+}
+function campPassarPresencial(cid, ids){
+  var db = campDb(), c = campGet(db, cid); if(!c) return;
+  ids = ids || Object.keys(CAMP_UI.sel).filter(function(k){ return CAMP_UI.sel[k]; });
+  var alvo = c.dest.filter(function(d){ return ids.indexOf(d.id)>=0 && !d.presencial && !d.lancado; });
+  if(!alvo.length){ alert('Marque as paradas que vão para Presencial.'); return; }
+  if(!confirm('Passar '+alvo.length+' parada(s) para uma rota Presencial "A organizar"?\n\nElas levam o motivo e o que já chegou (provas ficam na campanha). Depois use "Dividir em rotas" para montar as rotas de 5 por proximidade.')) return;
+  var agora = new Date().toISOString(), hoje = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+  if(!db.rotas) db.rotas = [];
+  var pool = db.rotas.find(function(r){ return r.campPool; });
+  if(!pool){ pool = {id:novoId('rot'), nome:'Presencial · A organizar', data:p2(hoje.getDate())+'/'+p2(hoje.getMonth()+1)+'/'+hoje.getFullYear(), vistorias:[], distanciaEstimadaKm:0, ordemOtimizada:false, atualizadoEm:agora, campPool:true}; db.rotas.push(pool); }
+  alvo.forEach(function(d){
+    var e = campEdif(db, d); if(!e) return;
+    var v = d.vistoriaId ? (db.vistorias||[]).find(function(x){ return x.id===d.vistoriaId && !x.concluida; }) : null;
+    if(v){ db.rotas.forEach(function(r){ if(r.id!==pool.id && r.vistorias){ r.vistorias = r.vistorias.filter(function(id){ return id!==v.id; }); } }); }
+    else { v = {id:novoId('vis'), edificacaoId:e.id, tipo:'ex-oficio', motivo:'', checklist:{}, situacaoHS:'', obs:'', concluida:false, concluidaEm:null, trajetoriaId:null, rotaId:null, criadoEm:agora, atualizadoEm:agora, criadaPelaRota:true}; db.vistorias.push(v); }
+    var recebido = campTopAtivos(c, d).filter(function(t){ return campTopRecebido(t, d); }).map(function(t){ return t.rotulo.toLowerCase(); });
+    var ult = (d.tentativas||[]).length ? campFmtData(d.tentativas[d.tentativas.length-1].em) : '';
+    var mot = (d.motivo||'').trim();
+    v.motivo = (mot ? mot[0].toUpperCase()+mot.slice(1)+'. ' : '')+'Não resolveu à distância na campanha "'+c.nome+'" ('+((d.tentativas||[]).length ? (d.tentativas.length+' tentativa(s), última em '+ult) : 'sem envio registrado')+(recebido.length?'; já recebido: '+recebido.join(', '):'')+').';
+    if(d.prazo) v.prazoLimite = d.prazo;
+    v.rotaId = pool.id; v.atualizadoEm = agora;
+    if(pool.vistorias.indexOf(v.id)<0) pool.vistorias.push(v.id);
+    d.vistoriaId = v.id; d.presencial = {em:agora, por:campOperador(), rotaId:pool.id};
+    delete CAMP_UI.sel[d.id];
+  });
+  pool.atualizadoEm = agora;
+  saveDB(db); campRender();
+  campStatus(alvo.length+' parada(s) em "Presencial · A organizar". Use "Dividir em rotas" quando reunir todas.');
+}
+function campDistRota(db, ids){
+  var pts = ids.map(function(id){ var v = db.vistorias.find(function(x){ return x.id===id; }); return v && db.edificacoes.find(function(e){ return e.id===v.edificacaoId; }); }).filter(function(e){ return e && e.lat && e.lng; });
+  var t = 0; for(var i=0;i<pts.length-1;i++) t += haversineKm(pts[i].lat, pts[i].lng, pts[i+1].lat, pts[i+1].lng); return t;
+}
+function campDividirPool(){
+  var db = campDb(), pool = (db.rotas||[]).find(function(r){ return r.campPool; });
+  if(!pool){ alert('Não há rota "Presencial · A organizar".'); return; }
+  var vs = (pool.vistorias||[]).map(function(id){ return db.vistorias.find(function(v){ return v.id===id; }); }).filter(function(v){ return v && !v.concluida; });
+  if(!vs.length){ alert('A rota "A organizar" está vazia.'); return; }
+  var prazoN = function(v){ var t = v.prazoLimite ? parseDataBR(v.prazoLimite) : null; return t || 9e15; };
+  vs.sort(function(a, b){ return prazoN(a) - prazoN(b); });
+  var ot = otimizarOrdemRota(db, vs), ids = ot.ids;
+  var base = 0;
+  (db.rotas||[]).forEach(function(r){ var m = String(r.nome||'').match(/^Presencial ([A-Z])(\d)$/); if(m){ var pos = (m[1].charCodeAt(0)-65)*3 + (+m[2]); if(pos>base) base = pos; } });
+  var nR = Math.ceil(ids.length/ROTA_MAX_EDIF);
+  var nome = function(pos){ return 'Presencial '+String.fromCharCode(65+Math.floor((pos-1)/3))+(((pos-1)%3)+1); };
+  if(!confirm('Dividir '+ids.length+' parada(s) em '+nR+' rota(s) de até '+ROTA_MAX_EDIF+' ('+nome(base+1)+(nR>1?' a '+nome(base+nR):'')+'), em blocos de 3 por proximidade, com as de prazo mais curto primeiro?')) return;
+  var agora = new Date().toISOString(), hoje = new Date(), p2 = function(n){ return (n<10?'0':'')+n; };
+  for(var i=0;i<nR;i++){
+    var parte = ids.slice(i*ROTA_MAX_EDIF, (i+1)*ROTA_MAX_EDIF), rid = novoId('rot');
+    parte.forEach(function(id){ var v = db.vistorias.find(function(x){ return x.id===id; }); if(v){ v.rotaId = rid; v.atualizadoEm = agora; } });
+    db.rotas.push({id:rid, nome:nome(base+i+1), data:p2(hoje.getDate())+'/'+p2(hoje.getMonth()+1)+'/'+hoje.getFullYear(), vistorias:parte, distanciaEstimadaKm:campDistRota(db, parte), ordemOtimizada:true, atualizadoEm:agora, origemCampanha:true});
+  }
+  db.rotas = db.rotas.filter(function(r){ return r.id!==pool.id; });
+  registrarExclusao(db, 'rotasExcluidas', [pool.id]);
+  saveDB(db); campRender();
+  campStatus(nR+' rota(s) Presencial criada(s) ('+nome(base+1)+(nR>1?' a '+nome(base+nR):'')+'). Veja na aba Rotas.');
+}
+
+// ── filtros ────────────────────────────────────────────────────────────────────────
+function campFiltrar(c, db){
+  var f = CAMP_UI.f, q = String(f.q||'').toLowerCase().trim(), hoje = campHoje();
+  return c.dest.filter(function(d){
+    var e = campEdif(db, d) || {}, s = campSituacao(c, d);
+    if(f.sit && s!==f.sit) return false;
+    if(f.top && (s==='presencial' || s==='lancada' || !campTopFalta(c, d).some(function(t){ return t.id===f.top; }))) return false;
+    if(f.rota && !(f.rota.charAt(0)==='*' ? String(d.rotaNome||'').indexOf(f.rota.slice(1))===0 : d.rotaNome===f.rota)) return false;
+    if(f.mun && (e.municipio||'')!==f.mun) return false;
+    if(f.ret && !(d.retornarEm && d.retornarEm<=hoje && s!=='presencial' && s!=='lancada')) return false;
+    if(q && ((e.nome||'')+' '+(e.re||'')+' '+(d.rotaNome||'')).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function campSetFiltro(k, v){ CAMP_UI.f[k] = v; CAMP_UI.lim = 40; campRender(); }
+function campMais(){ CAMP_UI.lim += 40; campRender(); }
+function campAbrirCard(did){ CAMP_UI.ab[did] = !CAMP_UI.ab[did]; campRender(); }
+
+// ── HTML da campanha aberta ────────────────────────────────────────────────────────
+function campHtmlTopicosPainel(c){
+  var h = '<details class="card2-box" style="margin-bottom:12px"'+(CAMP_UI.tops?' open':'')+' ontoggle="CAMP_UI.tops=this.open"><summary style="cursor:pointer;font-weight:800">☑️ Tópicos da mensagem (cada um vira uma linha pedida e uma caixa em cada parada)</summary><div style="margin-top:8px">';
+  c.topicos.forEach(function(t){
+    h += '<div style="padding:8px 0;border-bottom:1px solid var(--border)"><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" style="width:auto" '+(t.ativo?'checked':'')+' onchange="campTopToggle(\''+c.id+'\',\''+t.id+'\',this.checked)"> '+campH(t.rotulo)+'</label>'+
+      '<details style="margin:4px 0 0 26px"><summary class="sub" style="cursor:pointer">editar texto</summary>'+
+      '<div class="sub" style="margin:6px 0 2px">Nome do tópico</div><input type="text" value="'+campH(t.rotulo)+'" onchange="campTopEditar(\''+c.id+'\',\''+t.id+'\',\'rotulo\',this.value)">'+
+      '<div class="sub" style="margin:6px 0 2px">Linha pedida na mensagem (use {AF} e {F} onde entram os números)</div><textarea rows="2" style="width:100%;font-size:12px;padding:8px;border-radius:8px;background:var(--card2);border:1px solid var(--border);color:var(--txt)" onchange="campTopEditar(\''+c.id+'\',\''+t.id+'\',\'linha\',this.value)">'+campH(t.linha)+'</textarea>'+
+      '<div class="sub" style="margin:6px 0 2px">Nome no arquivo das provas</div><input type="text" value="'+campH(t.nomeArq)+'" onchange="campTopEditar(\''+c.id+'\',\''+t.id+'\',\'nomeArq\',this.value)">'+
+      (t.subs ? '<div class="sub" style="margin:8px 0 2px">Subtópicos</div>'+t.subs.map(function(s){ return '<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><span style="flex:1;font-size:13px">• '+campH(s.rotulo)+'</span><button class="btn" style="width:auto;padding:3px 8px;font-size:11px" onclick="campSubRemover(\''+c.id+'\',\''+t.id+'\',\''+s.id+'\')">✕</button></div>'; }).join('')+
+        '<div style="display:flex;gap:6px"><input type="text" id="campNovoSub_'+t.id+'" placeholder="Novo subtópico (ex.: Hidrante)"><button class="btn" style="width:auto" onclick="campSubNovo(\''+c.id+'\',\''+t.id+'\')">＋</button></div>' : '<button class="btn" style="width:auto;padding:4px 10px;font-size:11px;margin-top:6px" onclick="campSubNovoCriar(\''+c.id+'\',\''+t.id+'\')">＋ Criar subtópicos</button>')+
+      '<div><button class="btn" style="width:auto;padding:4px 10px;font-size:11px;margin-top:8px" onclick="campTopRemover(\''+c.id+'\',\''+t.id+'\')">Remover este tópico</button></div>'+
+      '</details></div>';
+  });
+  h += '<div style="margin-top:10px;padding:10px;border:1px dashed var(--border);border-radius:10px"><div style="font-weight:700;font-size:13px;margin-bottom:6px">＋ Novo tópico</div>'+
+    '<input type="text" id="campNovoTopRot" placeholder="Nome (ex.: Enviar alvará da prefeitura)" style="margin-bottom:6px"><input type="text" id="campNovoTopLin" placeholder="Linha pedida na mensagem (vazio = usa o nome)" style="margin-bottom:6px">'+
+    '<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:8px"><input type="checkbox" id="campNovoTopPadrao" style="width:auto"> Guardar também na lista padrão (para as próximas campanhas)</label>'+
+    '<button class="btn primary" style="width:auto" onclick="campTopNovo(\''+c.id+'\')">Adicionar tópico</button></div></div></details>';
+  return h;
+}
+function campSubNovoCriar(cid, tid){
+  var db = campDb(), c = campGet(db, cid), t = c && campTop(c, tid); if(!t) return; t.subs = t.subs || []; saveDB(db); CAMP_UI.tops = true; campRender();
+  var el = document.getElementById('campNovoSub_'+tid); if(el) el.focus();
+}
+function campHtmlParada(c, d, db, i){
+  var e = campEdif(db, d); if(!e) return '';
+  var s = campSituacao(c, d), cor = CAMP_SIT[s], aberto = !!CAMP_UI.ab[d.id], hoje = campHoje();
+  var tel = telefoneParaWhatsapp(e.responsavel && e.responsavel.tel);
+  var falta = campTopFalta(c, d);
+  var ultima = (d.tentativas||[]).length ? d.tentativas[d.tentativas.length-1] : null;
+  var retAtras = d.retornarEm && d.retornarEm<=hoje && s!=='presencial' && s!=='lancada';
+  var bloq = (s==='presencial' || s==='lancada');
+  var h = '<div class="elist-item" style="margin-bottom:8px;border-left:4px solid '+cor[1]+'">'+
+    '<div class="elist-row" style="gap:10px;align-items:flex-start">'+
+      (bloq ? '' : '<input type="checkbox" style="width:auto;margin-top:4px" '+(CAMP_UI.sel[d.id]?'checked':'')+' onchange="campSelAlternar(\''+d.id+'\',this.checked)" title="Selecionar para passar a Presencial">')+
+      '<div style="flex:1;min-width:0;cursor:pointer" onclick="campAbrirCard(\''+d.id+'\')"><div class="elist-t">'+(d.rotaNome?'<span style="color:var(--sub);font-weight:600">'+campH(d.rotaNome)+(d.ordem?' · '+d.ordem:'')+' · </span>':'')+campH(e.re||'Sem RE')+' — '+campH(e.nome||'Sem nome')+'</div>'+
+      '<div class="elist-s"><span style="color:'+cor[1]+';font-weight:800">'+cor[0]+'</span>'+(d.prazo?' · prazo '+campH(d.prazo):'')+(ultima?' · enviada '+campFmtData(ultima.em)+((d.tentativas.length>1)?' ('+d.tentativas.length+'ª tentativa)':''):'')+
+      (retAtras ? ' · <span style="color:var(--red2);font-weight:800">⏰ retornar '+campFmtData(d.retornarEm)+'</span>' : (d.retornarEm && !bloq ? ' · retornar '+campFmtData(d.retornarEm) : ''))+
+      (!tel && !bloq ? ' · <span style="color:var(--red2)">sem telefone</span>' : '')+
+      (falta.length && !bloq && s!=='nao_enviada' ? '<br>Falta: '+falta.map(function(t){ var subs = (t.subs&&t.subs.length) ? campSubsAtivos(t,d).filter(function(x){ return !campOk(d,t.id,x.id); }).map(function(x){ return x.rotulo; }) : []; return campH(t.rotulo)+(subs.length?' ('+campH(subs.join(', '))+')':''); }).join(' · ') : '')+'</div></div>'+
+      '<button class="btn" style="width:auto;padding:6px 10px;font-size:12px" onclick="campAbrirCard(\''+d.id+'\')">'+(aberto?'Fechar':'Abrir')+'</button>'+
+    '</div>';
+  if(!aberto) return h+'</div>';
+  // aberto
+  if(d.presencial) h += '<div class="sub" style="margin:8px 0;color:#BF5AF2">Passou para Presencial em '+campFmtDataHora(d.presencial.em)+'. O que já chegou continua anexado abaixo.</div>';
+  if(d.lancado) h += '<div class="sub" style="margin:8px 0;color:var(--verde)">Lançada no e-SCI em '+campFmtDataHora(d.lancado.em)+(d.lancado.por?' por '+campH(d.lancado.por):'')+'.</div>';
+  h += '<details style="margin:8px 0"><summary class="sub" style="cursor:pointer">Dados da mensagem (telefone, motivo, prazo, F, AFs)</summary><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+
+    '<div><div class="sub">Responsável</div><input type="text" value="'+campH(e.responsavel&&e.responsavel.nome||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'respNome\',this.value)"></div>'+
+    '<div><div class="sub">Telefone (sincroniza pelo Drive)</div><input type="text" inputmode="tel" value="'+campH(e.responsavel&&e.responsavel.tel||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'tel\',this.value)"></div>'+
+    '<div style="grid-column:1/-1"><div class="sub">Motivo (entra em "Assunto")</div><input type="text" value="'+campH(d.motivo||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'motivo\',this.value)"></div>'+
+    '<div><div class="sub">Prazo (DD/MM/AAAA)</div><input type="text" inputmode="numeric" value="'+campH(d.prazo||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'prazo\',this.value)"></div>'+
+    '<div><div class="sub">Protocolo F (entra no nome do arquivo)</div><input type="text" value="'+campH(d.f||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'f\',this.value)"></div>'+
+    '<div style="grid-column:1/-1"><div class="sub">AFs (separe por vírgula; ex.: AF8309000045A/26)</div><input type="text" value="'+campH((d.afs||[]).join(', '))+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'afs\',this.value)"></div>'+
+    '</div></details>';
+  // tópicos
+  h += '<div style="margin:6px 0">';
+  (c.topicos||[]).filter(function(t){ return t.ativo; }).forEach(function(t){
+    var lig = campTopLigadoNaParada(d, t.id);
+    h += '<div style="padding:7px 0;border-bottom:1px solid var(--border)">';
+    if(!lig){
+      h += '<label style="display:flex;gap:8px;align-items:center;font-size:13px;opacity:.6"><input type="checkbox" style="width:auto" onchange="campTopParada(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\'\',true)"> <span>'+campH(t.rotulo)+' (desligado nesta parada)</span></label></div>'; return;
+    }
+    var comSubs = t.subs && t.subs.length, rec = campTopRecebido(t, d), okInfo = !comSubs && d.ok && d.ok[t.id];
+    h += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700;flex:1;min-width:200px"><input type="checkbox" style="width:auto" '+(rec?'checked':'')+(bloq?' disabled':'')+' onchange="campMarcar(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\'\',this.checked)"> <span style="'+(rec?'color:var(--verde)':'')+'">'+campH(t.rotulo)+'</span></label>';
+    if(!comSubs && !bloq) h += '<button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="campAnexar(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\'\')">📎 Anexar print/foto</button>';
+    if(!bloq) h += '<button class="btn" style="width:auto;padding:4px 8px;font-size:11px;opacity:.7" title="Não se aplica nesta parada" onclick="campTopParada(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\'\',false)">não se aplica</button>';
+    h += '</div>';
+    if(okInfo) h += '<div class="sub" style="margin:2px 0 0 26px">Marcado em '+campFmtDataHora(okInfo.em)+(okInfo.por?' por '+campH(okInfo.por):'')+'</div>';
+    if(comSubs){
+      t.subs.forEach(function(sb){
+        var ligS = campSubLigadoNaParada(d, t.id, sb.id), okS = campOk(d, t.id, sb.id);
+        if(!ligS){ h += '<label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:3px 0 0 26px;opacity:.55"><input type="checkbox" style="width:auto" onchange="campTopParada(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\''+sb.id+'\',true)"> '+campH(sb.rotulo)+' (desligado)</label>'; return; }
+        h += '<div style="display:flex;gap:8px;align-items:center;margin:4px 0 0 26px;flex-wrap:wrap"><label style="display:flex;gap:8px;align-items:center;font-size:13px;flex:1;min-width:180px"><input type="checkbox" style="width:auto" '+(okS?'checked':'')+(bloq?' disabled':'')+' onchange="campMarcar(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\''+sb.id+'\',this.checked)"> <span style="'+(okS?'color:var(--verde)':'')+'">'+campH(sb.rotulo)+'</span></label>'+
+          (bloq ? '' : '<button class="btn" style="width:auto;padding:3px 9px;font-size:11px" onclick="campAnexar(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\''+sb.id+'\')">📎 Anexar fotos</button><button class="btn" style="width:auto;padding:3px 7px;font-size:11px;opacity:.7" onclick="campTopParada(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\''+sb.id+'\',false)">não se aplica</button>')+'</div>';
+      });
+    }
+    if(t.coord){
+      h += '<div style="display:flex;gap:6px;margin:6px 0 0 26px;align-items:center"><input type="text" id="campCoord_'+d.id+'" placeholder="Coordenadas recebidas (ex.: -27.6934, -48.7812)" value="'+(d.coordRecebida?d.coordRecebida.lat.toFixed(6)+', '+d.coordRecebida.lng.toFixed(6):'')+'"><button class="btn" style="width:auto;white-space:nowrap" onclick="campCoord(\''+c.id+'\',\''+d.id+'\')">Gravar na edificação</button></div>'+
+        '<div class="sub" style="margin:2px 0 0 26px">Grava como "informada pelo responsável" e passa a valer no mapa e nas rotas.</div>';
+    }
+    // provas deste tópico
+    var provas = (d.provas||[]).filter(function(p){ return p.top===t.id; });
+    if(provas.length){
+      h += '<div style="margin:6px 0 0 26px">'+provas.map(function(p){
+        var opcoes = [];
+        (c.topicos||[]).forEach(function(tt){ if(tt.subs && tt.subs.length) tt.subs.forEach(function(ss){ opcoes.push([tt.id+'/'+ss.id, tt.rotulo+' · '+ss.rotulo]); }); else opcoes.push([tt.id, tt.rotulo]); });
+        var atual = p.top+(p.sub?'/'+p.sub:'');
+        return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:3px 0;font-size:12px"><span style="flex:1;min-width:200px;word-break:break-all">🖼 '+campH(p.nome)+' <span class="sub">('+Math.round((p.tam||0)/1024)+' KB'+(p.driveId?' · ☁️':' · só aqui')+')</span></span>'+
+          '<button class="btn" style="width:auto;padding:3px 8px;font-size:11px" onclick="campProvaVer(\''+c.id+'\',\''+d.id+'\',\''+p.id+'\')">Ver</button>'+
+          '<button class="btn" style="width:auto;padding:3px 8px;font-size:11px" onclick="campProvaBaixar(\''+c.id+'\',\''+d.id+'\',\''+p.id+'\')">⬇</button>'+
+          (bloq ? '' : '<select style="width:auto;font-size:11px;padding:3px" onchange="campProvaMover(\''+c.id+'\',\''+d.id+'\',\''+p.id+'\',this.value)" title="Mover para outro tópico/subtópico">'+opcoes.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===atual?' selected':'')+'>'+campH(o[1])+'</option>'; }).join('')+'</select><button class="btn" style="width:auto;padding:3px 8px;font-size:11px" onclick="campProvaRemover(\''+c.id+'\',\''+d.id+'\',\''+p.id+'\')">✕</button>')+'</div>';
+      }).join('')+'</div>';
+    }
+    h += '</div>';
+  });
+  h += '</div>';
+  // mensagem + ações
+  var msg = campMontarMensagem(c, d, e);
+  h += '<details style="margin:8px 0"><summary class="sub" style="cursor:pointer">Ver mensagem desta parada</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:6px 0;padding:8px;background:var(--card2);border-radius:8px">'+campH(msg)+'</pre></details>';
+  if(!bloq){
+    h += '<div class="btnrow" style="gap:8px;flex-wrap:wrap;align-items:center">'+
+      (tel ? '<button class="btn" style="width:auto;background:#25D366;color:#fff" onclick="campEnviarWa(\''+c.id+'\',\''+d.id+'\')">💬 '+(d.tentativas&&d.tentativas.length?'Enviar de novo':'Abrir no WhatsApp e marcar enviada')+'</button>' : '<button class="btn" style="width:auto;opacity:.6" onclick="alert(\'Preencha o telefone em Dados da mensagem.\')">💬 Sem telefone</button>')+
+      '<button class="btn" style="width:auto" onclick="campJaEnviei(\''+c.id+'\',\''+d.id+'\')">✓ Já enviei</button>'+
+      '<button class="btn" style="width:auto" onclick="campCopiarMsg(\''+c.id+'\',\''+d.id+'\')">📋 Copiar</button>'+
+      ((d.tentativas||[]).length ? '<button class="btn" style="width:auto;opacity:.7" onclick="campDesfazerTentativa(\''+c.id+'\',\''+d.id+'\')">↩ Desfazer envio</button>' : '')+
+      '<span class="sub" style="margin-left:4px">Novo contato em:</span><input type="date" value="'+(d.retornarEm||'')+'" style="width:auto;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--txt);padding:6px" onchange="campRetorno(\''+c.id+'\',\''+d.id+'\',this.value)">'+
+      '<button class="btn" style="width:auto;border:1px solid #BF5AF2" onclick="campPassarPresencial(\''+c.id+'\',[\''+d.id+'\'])">🚗 Passar para Presencial</button>'+
+      '<button class="btn" style="width:auto;opacity:.7" onclick="campRemoverDest(\''+c.id+'\',\''+d.id+'\')">Tirar da campanha</button></div>';
+    if((d.tentativas||[]).length) h += '<div class="sub" style="margin-top:6px">Envios: '+d.tentativas.map(function(t){ return campFmtDataHora(t.em)+(t.por?' ('+campH(t.por)+')':''); }).join(' · ')+'</div>';
+  }
+  return h+'</div>';
+}
+function campHtmlDetalhe(db, c){
+  var n = campResumoContagem(c), tot = c.dest.length;
+  var rotas = {}, muns = {};
+  c.dest.forEach(function(d){ if(d.rotaNome) rotas[d.rotaNome] = 1; var e = campEdif(db, d); if(e && e.municipio) muns[e.municipio] = 1; });
+  var nomesRotas = Object.keys(rotas).sort(), blocos = {};
+  nomesRotas.forEach(function(r){ var m = r.match(/^(.*?[A-Z])\d+$/); if(m) blocos[m[1]] = 1; });
+  var f = CAMP_UI.f, lista = campFiltrar(c, db);
+  var pend = 0; c.dest.forEach(function(d){ (d.provas||[]).forEach(function(p){ if(!p.driveId || p.renomear) pend++; }); });
+  var hoje = campHoje(), nRet = c.dest.filter(function(d){ var s = campSituacao(c, d); return d.retornarEm && d.retornarEm<=hoje && s!=='presencial' && s!=='lancada'; }).length;
+  var pool = (db.rotas||[]).find(function(r){ return r.campPool; });
+  var nSel = Object.keys(CAMP_UI.sel).filter(function(k){ return CAMP_UI.sel[k]; }).length;
+  var opt = function(v, l, sel){ return '<option value="'+campH(v)+'"'+(sel?' selected':'')+'>'+campH(l)+'</option>'; };
+  var h = '<div class="card2-box" style="margin-bottom:16px">'+
+    '<div class="btnrow" style="gap:8px;margin-bottom:10px"><button class="btn" style="width:auto" onclick="campVoltar()">← Campanhas</button><button class="btn" style="width:auto;opacity:.8;margin-left:auto" onclick="campArquivar(\''+c.id+'\')">Arquivar campanha</button></div>'+
+    '<div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:10px"><div><div class="sub">Nome da campanha (vira a pasta no Drive)</div><input type="text" id="campNome" value="'+campH(c.nome)+'" onchange="campSalvarCab(\''+c.id+'\')"></div>'+
+      '<div><div class="sub">Encerra em</div><input type="date" id="campEnc" value="'+campH(c.encerraEm||'')+'" style="width:100%;background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--txt);padding:9px" onchange="campSalvarCab(\''+c.id+'\')"></div>'+
+      '<div><div class="sub">Quem está colhendo (grava nas provas)</div><input type="text" value="'+campH(campOperador())+'" placeholder="seu nome" onchange="campSetOperador(this.value);campRender()"></div></div>'+
+    '<div id="campStatus" class="sub" style="min-height:16px;margin-bottom:6px;color:'+(CAMP_UI.msg&&CAMP_UI.msg.erro?'var(--amar)':'var(--verde)')+'">'+campH(CAMP_UI.msg?CAMP_UI.msg.t:'')+'</div>'+
+    campHtmlTopicosPainel(c)+
+    '<details class="card2-box" style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:800">✉️ Texto da mensagem</summary><div class="sub" style="margin:8px 0">Variáveis: {SAUDACAO} {NOME} {ESTABELECIMENTO} {ENDERECO} {MOTIVO} {PRAZO} {LINHAS} {OBM} {RE}. Linha com {MOTIVO} ou {PRAZO} vazios some sozinha. {LINHAS} são os tópicos marcados, numerados.</div>'+
+      '<textarea id="campTexto" rows="12" style="width:100%;font-size:13px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--txt)" onchange="campSalvarTexto(\''+c.id+'\')">'+campH(c.texto||CAMP_TEXTO_PADRAO)+'</textarea>'+
+      '<button class="btn" style="width:auto;margin-top:6px" onclick="campRestaurarTexto(\''+c.id+'\')">Voltar ao texto padrão</button></details>'+
+    '<div class="btnrow" style="gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="btn primary" style="width:auto" onclick="campPullAbrir()">🧭 Puxar rotas</button><button class="btn" style="width:auto" onclick="campAddAbrir()">＋ Adicionar edificação</button>'+
+      (pend ? '<button class="btn" style="width:auto" onclick="campDriveEnviarPendentes(\''+c.id+'\')">☁️ Enviar '+pend+' prova(s) ao Drive</button>' : '')+
+      (pool ? '<button class="btn" style="width:auto;background:#BF5AF2" onclick="campDividirPool()">🧩 Dividir "A organizar" em rotas ('+(pool.vistorias||[]).length+')</button>' : '')+'</div>';
+  if(CAMP_UI.pull){
+    var rd = campRotasDisponiveis(db);
+    var blocosP = {}; rd.forEach(function(x){ var m = String(x.r.nome||'').match(/^(.*?[A-Z])\d+$/); if(m) blocosP[m[1]] = 1; });
+    h += '<div class="card2-box" style="margin-bottom:12px;border:1px solid var(--red)"><div style="font-weight:800;margin-bottom:6px">Marque as rotas que entram na campanha</div>'+
+      (Object.keys(blocosP).length ? '<div class="btnrow" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">'+Object.keys(blocosP).sort().map(function(b){ return '<button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="campPullBloco(\''+campH(b)+'\',true)">Bloco '+campH(b)+'</button>'; }).join('')+'</div>' : '')+
+      (rd.length ? rd.map(function(x){ return '<label style="display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px;border-bottom:1px solid var(--border)"><input type="checkbox" style="width:auto" '+(CAMP_UI.pullSel[x.r.id]?'checked':'')+' onchange="campPullMarcar(\''+x.r.id+'\',this.checked)"> <span><b>'+campH(x.r.nome||'Rota')+'</b> · '+x.vs.length+' parada(s) abertas</span></label>'; }).join('') : '<div class="sub">Nenhuma rota com vistorias abertas. Use "Adicionar edificação".</div>')+
+      '<div class="btnrow" style="gap:8px;margin-top:8px"><button class="btn primary" style="width:auto" onclick="campPuxarRotas(\''+c.id+'\')">Adicionar paradas à campanha</button><button class="btn" style="width:auto" onclick="campPullAbrir()">Cancelar</button></div></div>';
+  }
+  if(CAMP_UI.add){
+    h += '<div class="card2-box" style="margin-bottom:12px;border:1px solid var(--red)"><div style="font-weight:800;margin-bottom:6px">Adicionar edificação avulsa</div><input type="text" placeholder="Nome ou RE" value="'+campH(CAMP_UI.addQ||'')+'" oninput="campAddBuscar(this.value)"><div id="campAddRes" style="margin-top:8px">'+campHtmlAddRes(db, c)+'</div></div>';
+  }
+  // contadores
+  var chip = function(sit, rot, qtd, cor){ return '<button class="btn" style="width:auto;padding:6px 12px;font-size:12px;'+(f.sit===sit?'outline:2px solid '+cor+';':'')+'background:var(--card2);color:var(--txt)" onclick="campSetFiltro(\'sit\',\''+(f.sit===sit?'':sit)+'\')"><b style="color:'+cor+'">'+qtd+'</b> '+rot+'</button>'; };
+  h += '<div class="btnrow" style="gap:6px;flex-wrap:wrap;margin-bottom:10px"><span class="sub" style="align-self:center">'+tot+' paradas:</span>'+
+    chip('nao_enviada','não enviadas',n.nao_enviada,'var(--sub)')+chip('aguardando','aguardando',n.aguardando,'var(--amar)')+chip('parcial','parciais',n.parcial,'#5AC8FA')+chip('completa','completas',n.completa,'var(--verde)')+chip('lancada','lançadas',n.lancada,'var(--verde)')+chip('presencial','Presencial',n.presencial,'#BF5AF2')+
+    '<button class="btn" style="width:auto;padding:6px 12px;font-size:12px;background:var(--card2);color:var(--txt);'+(f.ret?'outline:2px solid var(--red2);':'')+'" onclick="campSetFiltro(\'ret\','+(!f.ret)+')"><b style="color:var(--red2)">'+nRet+'</b> retornar hoje/atrasado</button></div>';
+  // filtros
+  var topAtivos = c.topicos.filter(function(t){ return t.ativo; });
+  h += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px">'+
+    '<select onchange="campSetFiltro(\'top\',this.value)">'+opt('','Falta o tópico: qualquer',!f.top)+topAtivos.map(function(t){ return opt(t.id, 'Falta: '+t.rotulo, f.top===t.id); }).join('')+'</select>'+
+    '<select onchange="campSetFiltro(\'rota\',this.value)">'+opt('','Rota/bloco: todos',!f.rota)+Object.keys(blocos).sort().map(function(b){ return opt('*'+b, 'Bloco '+b+' (todas)', f.rota==='*'+b); }).join('')+nomesRotas.map(function(r){ return opt(r, r, f.rota===r); }).join('')+'</select>'+
+    '<select onchange="campSetFiltro(\'mun\',this.value)">'+opt('','Município: todos',!f.mun)+Object.keys(muns).sort().map(function(m){ return opt(m, m, f.mun===m); }).join('')+'</select>'+
+    '<input type="text" placeholder="Buscar nome, RE ou rota" value="'+campH(f.q||'')+'" onchange="campSetFiltro(\'q\',this.value)"></div>';
+  // lote
+  h += '<div class="btnrow" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center"><button class="btn" style="width:auto;padding:5px 10px;font-size:12px" onclick="campSelTodas(true)">Marcar todas as filtradas</button><button class="btn" style="width:auto;padding:5px 10px;font-size:12px" onclick="campSelTodas(false)">Desmarcar</button>'+
+    '<button class="btn" style="width:auto;border:1px solid #BF5AF2" onclick="campPassarPresencial(\''+c.id+'\')">🚗 Passar as <span id="campSelN">'+nSel+'</span> marcadas para Presencial</button></div>';
+  h += '<div class="sub" style="margin-bottom:8px">Mostrando '+Math.min(lista.length, CAMP_UI.lim)+' de '+lista.length+'.</div>';
+  h += lista.slice(0, CAMP_UI.lim).map(function(d, i){ return campHtmlParada(c, d, db, i); }).join('') || '<div class="empty" style="padding:30px"><div class="ico">📭</div>Nenhuma parada neste filtro.</div>';
+  if(lista.length > CAMP_UI.lim) h += '<button class="btn" style="width:100%;margin-top:6px" onclick="campMais()">Mostrar mais '+Math.min(40, lista.length-CAMP_UI.lim)+'</button>';
+  return h+'</div>';
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// LANÇAR DO ESCRITÓRIO (aba Lançar no e-SCI)
+// ════════════════════════════════════════════════════════════════════════════
+function campEscritorioItens(db, feitos){
+  var out = [];
+  (db.campanhas||[]).forEach(function(c){
+    (c.dest||[]).forEach(function(d){
+      if(d.presencial) return;
+      var s = campSituacao(c, d);
+      if(feitos ? s==='lancada' : s==='completa'){
+        var e = campEdif(db, d); if(e) out.push({c:c, d:d, e:e});
+      }
+    });
+  });
+  out.sort(function(a, b){ return feitos ? String((b.d.lancado||{}).em).localeCompare(String((a.d.lancado||{}).em)) : (String(a.d.rotaNome||'').localeCompare(String(b.d.rotaNome||'')) || (a.d.ordem-b.d.ordem)); });
+  return out;
+}
+function campEscritorioPendentes(db){ try{ return campEscritorioItens(db, false); }catch(e){ return []; } }
+function campTextoLancar(c, d, e){
+  var L = [(e.re||'Sem RE')+' — '+(e.nome||'Sem nome')+(d.rotaNome?' ('+d.rotaNome+')':'')];
+  campTopAtivos(c, d).forEach(function(t){
+    var em = (d.ok && d.ok[t.id]) || null, subs = (t.subs&&t.subs.length) ? campSubsAtivos(t, d) : [];
+    if(t.id==='ciencia_af') L.push('Ciência da AF '+campAfsTxt(d)+' dada pelo responsável em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+' (print da conversa anexo; nome, função e CNPJ constam na conversa)');
+    else if(t.id==='ciencia_f') L.push('Ciência do protocolo '+(d.f||'F')+' dada pelo responsável em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+' (print da conversa anexo)');
+    else if(t.id==='func') L.push('Funcionamento: responsável orientado a solicitar no e-SCI (confirmado em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+')');
+    else if(t.coord) L.push('Localização informada pelo responsável'+(d.coordRecebida?': '+d.coordRecebida.lat.toFixed(6)+', '+d.coordRecebida.lng.toFixed(6):'')+' (já gravada na edificação)');
+    else if(subs.length) L.push(t.rotulo+': '+subs.map(function(s){ return s.rotulo+' ('+(d.provas||[]).filter(function(p){ return p.top===t.id && p.sub===s.id; }).length+' foto(s))'; }).join('; '));
+    else L.push(t.rotulo+': recebido em '+(em?campFmtDataHora(em.em).slice(0,10):'?'));
+  });
+  return L.join('\n');
+}
+function renderEsciEscritorio(){
+  var db = campDb(), el = document.getElementById('esciEscritorio'), elF = document.getElementById('esciEscritorioFeitos'); if(!el) return;
+  var lista = campEscritorioItens(db, false);
+  window._esciEsc = lista;
+  el.innerHTML = lista.length ? lista.map(function(it, i){
+    var provas = (it.d.provas||[]);
+    return '<div class="elist-item" style="margin-bottom:10px;border-color:var(--verde)"><div class="elist-t">🖥️ Campanha "'+campH(it.c.nome)+'"</div>'+
+      '<pre style="white-space:pre-wrap;font-family:inherit;font-size:13px;margin:6px 0">'+campH(campTextoLancar(it.c, it.d, it.e))+'</pre>'+
+      (provas.length ? '<div style="margin:6px 0"><div class="sub" style="margin-bottom:4px">Imagens para anexar (nome já no padrão):</div>'+provas.map(function(p){ return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:3px 0;font-size:12px"><span style="flex:1;min-width:220px;word-break:break-all">🖼 '+campH(p.nome)+'</span><button class="btn" style="width:auto;padding:3px 8px;font-size:11px" onclick="campProvaVer(\''+it.c.id+'\',\''+it.d.id+'\',\''+p.id+'\')">Ver</button><button class="btn primary" style="width:auto;padding:3px 10px;font-size:11px" onclick="campProvaBaixar(\''+it.c.id+'\',\''+it.d.id+'\',\''+p.id+'\')">⬇ Baixar</button></div>'; }).join('')+'</div>' : '')+
+      '<div class="btnrow" style="gap:8px;flex-wrap:wrap"><button class="btn primary" style="width:auto" onclick="campLancar('+i+')">✅ Lancei no e-SCI</button><button class="btn" style="width:auto" onclick="campCopiarLancar('+i+')">📋 Copiar</button>'+
+      '<button class="btn" style="width:auto;opacity:.8" onclick="navTo(\'avisos\');campAbrir(\''+it.c.id+'\')">Ver na campanha</button></div></div>';
+  }).join('') : '<div class="sub">Nenhuma parada da campanha completa e aguardando lançamento.</div>';
+  var feitos = campEscritorioItens(db, true).slice(0, 20);
+  window._esciEscFeitos = feitos;
+  if(elF) elF.innerHTML = feitos.length ? feitos.map(function(it, i){ return '<div class="elist-item" style="margin-bottom:6px"><div class="elist-row"><div><div class="elist-t" style="font-size:13px">🖥️ '+campH(it.e.re||'')+' — '+campH(it.e.nome||'')+'</div><div class="elist-s">'+campH(it.c.nome)+' · lançado em '+campFmtDataHora(it.d.lancado.em)+(it.d.lancado.por?' por '+campH(it.d.lancado.por):'')+'</div></div><button class="btn" style="width:auto;padding:6px 10px;font-size:12px" onclick="campDesfazerLancar('+i+')">Desfazer</button></div></div>'; }).join('') : '<div class="sub">Nada lançado do escritório ainda.</div>';
+}
+function campLancar(i){
+  var it = (window._esciEsc||[])[i]; if(!it) return;
+  var db = campDb(), c = campGet(db, it.c.id), d = c && c.dest.find(function(x){ return x.id===it.d.id; }); if(!d) return;
+  d.lancado = {em:new Date().toISOString(), por:campOperador()};
+  saveDB(db); renderESCI();
+}
+function campDesfazerLancar(i){
+  var it = (window._esciEscFeitos||[])[i]; if(!it) return;
+  var db = campDb(), c = campGet(db, it.c.id), d = c && c.dest.find(function(x){ return x.id===it.d.id; }); if(!d) return;
+  delete d.lancado; saveDB(db); renderESCI();
+}
+function campCopiarLancar(i){
+  var it = (window._esciEsc||[])[i]; if(!it) return;
+  var txt = campTextoLancar(it.c, it.d, it.e);
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function(){ prompt('Copie:', txt); }); else prompt('Copie:', txt);
+}
+
 </script>
 </body>
 </html>
