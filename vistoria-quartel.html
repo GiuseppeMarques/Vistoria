@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v192</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v193</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -10001,6 +10001,22 @@ function mergeArray(local, importados, contador){
         // etc.), então uma substituição completa apagaria esses dados silenciosamente.
         var dossieMantido = (loc.dossie && item.dossie && String(item.dossie.geradoEm||'') < String(loc.dossie.geradoEm||'')) ? loc.dossie : null;
         local[idx] = Object.assign({}, loc, item);
+        // contatos (v193): o Campo traz o responsável e a lista; o fixo do Quartel não se perde e as listas se juntam
+        if(loc.responsavel || item.responsavel || loc.contatos || item.contatos){
+          var lr = loc.responsavel||{}, ir = item.responsavel||{}, mr = local[idx].responsavel||{};
+          var lista = (loc.contatos||[]).concat(item.contatos||[]);
+          if(lr.fixo && !ir.fixo && (lr.nome||lr.tel) && String(lr.tel||'').replace(/\D/g,'') !== String(ir.tel||'').replace(/\D/g,'')){
+            if(ir.nome || ir.tel) lista.push({id:'ctm'+Date.now().toString(36)+idx, nome:ir.nome||'', tel:ir.tel||'', vinculo:ir.vinculo||''});
+            mr = lr; local[idx].responsavel = lr;
+          }
+          var vis = {}, pd = String(mr.tel||'').replace(/\D/g,'');
+          local[idx].contatos = lista.filter(function(c){
+            var d = String(c.tel||'').replace(/\D/g,''), k = d || ('n:'+(c.nome||'').toLowerCase());
+            if(!(c.nome||d) || (d && d===pd) || vis[k] || (c.id && vis['i'+c.id])) return false;
+            vis[k] = 1; if(c.id) vis['i'+c.id] = 1; return true;
+          });
+          if(!local[idx].contatos.length) delete local[idx].contatos;
+        }
         if(!item.foto && loc.foto) local[idx].foto = loc.foto;   // arquivo sem a imagem (null) não apaga a foto que já está aqui
         if(campoConcluiu){
           // mantém o que o Quartel decidiu depois da saída (rota atual); o resultado do campo vem do arquivo

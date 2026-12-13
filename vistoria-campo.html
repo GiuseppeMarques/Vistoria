@@ -241,7 +241,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v135</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v136</div>
   </header>
 
   <main>
@@ -498,6 +498,10 @@
           <div class="fcol"><label class="lbl">Telefone</label><input type="text" id="ee-telefone"></div>
           <div class="fcol"><label class="lbl">Vínculo</label><select id="ee-vinculo"><option value="">Não informado</option><option value="proprietario">Proprietário</option><option value="inquilino">Inquilino</option><option value="responsavel_empresa">Responsável pela empresa</option><option value="advogado">Advogado</option><option value="contador">Contador</option></select></div>
         </div>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:2px 0 10px"><input type="checkbox" id="ee-fixo" style="width:auto;margin-top:3px"> <span>⭐ Contato fixo (já está respondendo; as mensagens vão primeiro para ele)</span></label>
+        <div class="sub" style="margin:4px 0">Outros contatos da edificação</div>
+        <div id="ee-contatos"></div>
+        <button type="button" class="btn" style="width:100%;margin-bottom:10px" onclick="eeCtAdd()">+ Adicionar outro contato</button>
         <div class="frow">
           <div class="fcol"><label class="lbl">Área (m²)</label><input type="text" id="ee-area"></div>
           <div class="fcol"><label class="lbl">Altura (m)</label><input type="text" id="ee-altura"></div>
@@ -2046,6 +2050,7 @@ function setResponsavelCiencia(campo, val){
   var c = encCtx(); if(!c.e) return;
   c.e.responsavel = c.e.responsavel || {nome:'', tel:''};
   c.e.responsavel[campo] = String(val||'').trim();
+  eeMarcarFixo(c.e.responsavel);
   c.e.atualizadoEm = new Date().toISOString();
   saveDB(c.db);
 }
@@ -2055,6 +2060,7 @@ function copiarRecebedorParaResponsavel(){
   c.e.responsavel = c.e.responsavel || {nome:'', tel:''};
   if((v.cienciaRecebeuNome||'').trim()) c.e.responsavel.nome = v.cienciaRecebeuNome.trim();
   if((v.cienciaRecebeuTel||'').trim()) c.e.responsavel.tel = v.cienciaRecebeuTel.trim();
+  eeMarcarFixo(c.e.responsavel);
   c.e.atualizadoEm = new Date().toISOString();
   saveDB(c.db);
   renderExecucao();
@@ -2992,6 +2998,7 @@ function encSetResp(campo, val){
   var c = encCtx(); if(!c.e) return;
   c.e.responsavel = c.e.responsavel || {nome:'', tel:''};
   c.e.responsavel[campo] = String(val||'').trim();
+  eeMarcarFixo(c.e.responsavel);
   c.e.atualizadoEm = new Date().toISOString();
   saveDB(c.db);
 }
@@ -4240,6 +4247,8 @@ function abrirEdifEditCampo(id){
   document.getElementById('ee-responsavel').value = (e.responsavel&&e.responsavel.nome)||'';
   document.getElementById('ee-telefone').value = (e.responsavel&&e.responsavel.tel)||'';
   document.getElementById('ee-vinculo').value = (e.responsavel&&e.responsavel.vinculo)||'';
+  document.getElementById('ee-fixo').checked = !!(e.responsavel && (e.responsavel.fixo || !e.responsavel.tel));
+  eeCt = (e.contatos||[]).map(function(c){ return {id:c.id||novoId('ctt'), nome:c.nome||'', tel:c.tel||'', vinculo:c.vinculo||''}; }); eeCtRender();
   document.getElementById('ee-area').value = e.area||'';
   document.getElementById('ee-altura').value = e.altura||'';
   document.getElementById('ee-obs').value = e.obsCampo||'';
@@ -4448,11 +4457,17 @@ function salvarEdifEditCampo(){
   e.endereco = document.getElementById('ee-endereco').value.trim();
   e.bairro = document.getElementById('ee-bairro').value.trim();
   e.municipio = document.getElementById('ee-municipio').value.trim();
+  var respAntes = e.responsavel;
   e.responsavel = {
     nome: document.getElementById('ee-responsavel').value.trim(),
     tel: document.getElementById('ee-telefone').value.trim(),
     vinculo: document.getElementById('ee-vinculo').value || ''
   };
+  if(document.getElementById('ee-fixo').checked && (e.responsavel.nome || e.responsavel.tel)){
+    e.responsavel.fixo = true;
+    e.responsavel.fixoEm = (respAntes && respAntes.fixoEm) || new Date().toISOString();
+  }
+  e.contatos = eeCt.filter(function(c){ return (c.nome||'').trim() || (c.tel||'').trim(); }).map(function(c){ return {id:c.id, nome:(c.nome||'').trim(), tel:(c.tel||'').trim(), vinculo:c.vinculo||''}; });
   e.area = document.getElementById('ee-area').value.trim();
   e.altura = document.getElementById('ee-altura').value.trim();
   e.obsCampo = document.getElementById('ee-obs').value.trim();
@@ -4914,7 +4929,7 @@ function detGravarNaEdif(e){
   if(g('detEndereco')) e.endereco = g('detEndereco');
   if(g('detBairro')) e.bairro = g('detBairro');
   if(g('detMunicipio')) e.municipio = g('detMunicipio');
-  if(g('detResponsavel') || g('detTelefone')) e.responsavel = {nome: g('detResponsavel'), tel: g('detTelefone')};
+  if(g('detResponsavel') || g('detTelefone')) e.responsavel = Object.assign({}, e.responsavel||{}, {nome: g('detResponsavel'), tel: g('detTelefone')});
   if(g('detArea')) e.area = g('detArea');
   var fs = g('detFuncSituacao');
   if(fs){ e.vigenciaFuncionamento = e.vigenciaFuncionamento || {}; e.vigenciaFuncionamento.situacao = fs; }
@@ -7003,6 +7018,35 @@ tentarRecuperarTrajAtiva();
 // pontos antigos viram edificações e somem (grava uma vez)
 try{ var _d0 = loadDB(), _raw = JSON.parse(localStorage.getItem(DB_KEY)||'{}'); if(_raw.pontos && _raw.pontos.length){ saveDB(_d0); } }catch(_){}
 renderHistorico();
+
+// ── contatos da edificação (v136): contato coletado em campo é firme, então já fica como fixo
+var eeCt = [];
+var EE_VINC = [['','Vínculo'],['proprietario','Proprietário'],['inquilino','Inquilino'],['responsavel_empresa','Responsável pela empresa'],['advogado','Advogado'],['contador','Contador'],['sindico','Síndico'],['gerente','Gerente'],['funcionario','Funcionário'],['outro','Outro']];
+function eeMarcarFixo(r){
+  if(r && (r.nome || r.tel) && !r.fixo){ r.fixo = true; r.fixoEm = new Date().toISOString(); }
+}
+function eeCtAdd(){ eeCt.push({id:novoId('ctt'), nome:'', tel:'', vinculo:''}); eeCtRender(); }
+function eeCtDel(i){ eeCt.splice(i,1); eeCtRender(); }
+function eeCtSet(i, k, v){ if(eeCt[i]) eeCt[i][k] = v; }
+function eeCtPrincipal(i){
+  var c = eeCt[i]; if(!c) return;
+  var a = {nome:document.getElementById('ee-responsavel').value, tel:document.getElementById('ee-telefone').value, vinculo:document.getElementById('ee-vinculo').value};
+  document.getElementById('ee-responsavel').value = c.nome||''; document.getElementById('ee-telefone').value = c.tel||''; document.getElementById('ee-vinculo').value = c.vinculo||'';
+  document.getElementById('ee-fixo').checked = true;
+  if(a.nome || a.tel) eeCt[i] = {id:c.id, nome:a.nome||'', tel:a.tel||'', vinculo:a.vinculo||''}; else eeCt.splice(i,1);
+  eeCtRender();
+}
+function eeCtRender(){
+  var box = document.getElementById('ee-contatos'); if(!box) return;
+  function esc(x){ return String(x||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  box.innerHTML = eeCt.map(function(c,i){
+    return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">'+
+      '<input type="text" placeholder="Nome" value="'+esc(c.nome)+'" onchange="eeCtSet('+i+',\'nome\',this.value)">'+
+      '<input type="tel" placeholder="Telefone" value="'+esc(c.tel)+'" onchange="eeCtSet('+i+',\'tel\',this.value)">'+
+      '<select onchange="eeCtSet('+i+',\'vinculo\',this.value)">'+EE_VINC.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===c.vinculo?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select>'+
+      '<div style="display:flex;gap:6px"><button type="button" class="btn" style="flex:1" onclick="eeCtPrincipal('+i+')">⭐ Tornar principal</button><button type="button" class="btn" onclick="eeCtDel('+i+')">✕</button></div></div>';
+  }).join('');
+}
 </script>
 </body>
 </html>
