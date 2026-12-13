@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v189</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v190</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -728,7 +728,7 @@
 <details class="mn-sec"><summary>10. Avisos de vencimento (WhatsApp)</summary><div class="mn-corpo"><p>A aba Avisos controla o envio das mensagens de vencimento do funcionamento. Tarefa que não foi enviada fica pendente para o dia seguinte.</p><ul><li>&quot;Tarefas de hoje&quot;: cada item tem &quot;Abrir no WhatsApp e marcar enviado&quot;, &quot;Já enviei&quot; (marca sem abrir) e &quot;Cadastrar telefone do responsável&quot; (se faltar).</li><li>Avisos enviados ficam listados e podem ser desfeitos.</li><li>Pausar/reativar os avisos de funcionamento.</li><li>Dados da OBM: nome da OBM e links dos tutoriais (vistoria para funcionamento, renovação, cadastro/RE, projeto, habite-se).</li><li>Datas de aviso: três avisos configuráveis em dias antes do vencimento (ex.: 45/30/15) e dias após o vencimento para o aviso pós-vencimento (orienta a abrir novo AF, em vez de renovar).</li><li>Modelos de mensagem: antes do vencimento, pós-vencimento, necessidade de Habite-se, necessidade de Funcionamento, AF registrada, multa registrada, resultado da vistoria, mensagem genérica, combinar agendamento e confirmar data e período.</li></ul><p>Variáveis que os modelos aceitam: {OBM}, {NOME}, {RE}, {PROTOCOLO}, {DATA}, {DIAS}, {LINK_VISTORIA}, {LINK_RENOVACAO}, {TIPO}, {PERIODO}, {RESULTADO}, {DETALHE_PENDENCIA}, {MULTA_NUMERO}, {MULTA_MOTIVO}, {MULTA_PRAZO} (cada modelo aceita só as que aparecem sob o seu título). Asteriscos (*texto*) viram negrito no WhatsApp.</p><div class="mn-atencao"><b>Atenção:</b> O app só abre o WhatsApp com o texto pronto. Quem envia é você, tocando em enviar.</div></div></details>
 <details class="mn-sec"><summary>11. Relatórios</summary><div class="mn-corpo"><ul><li>Escolha o(s) ano(s) (toque em mais de um), o tipo (Habite-se ou Funcionamento) e os riscos.</li><li>Resumo: edificações cadastradas, vistoriadas, percentual de cobertura, deferidas e vistorias concluídas por mês.</li><li>Listas: edificações vistoriadas, ainda não vistoriadas (com botão &quot;Pôr em rota&quot;) e em atraso de periodicidade.</li><li>Periodicidade: a cada quantos anos cada grau de risco precisa ser revistoriado; ajuste conforme a norma.</li><li>&quot;Copiar relatório em texto&quot; gera o resumo para colar em ofício ou mensagem.</li></ul></div></details>
 <details class="mn-sec"><summary>12. Campo: triagem do que foi encontrado na rua</summary><div class="mn-corpo"><p>Edificações marcadas no Vistoria Campo (&quot;Marcar edificação&quot;) chegam aqui para triagem. Para cada uma você decide o destino:</p><ul><li>Ver no mapa e ver a foto.</li><li>Mensagem pro responsável: abre o WhatsApp com os dados da edificação e a situação do funcionamento (vigente, vencido ou inexistente) e o tutorial de regularização.</li><li>Completar dados: abre o cadastro para você informar RE, risco, ocupação etc.</li><li>É duplicada: junta com a edificação que já existia (escolha de qual).</li><li>Não vamos fiscalizar: fica no mapa, fora da lista, com o motivo.</li><li>Encerrar: a edificação vira cadastro normal e sai da triagem.</li></ul></div></details>
-<details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, avisos enviados e configurações de Avisos). Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Quartel → Campo (Exportar pacote .vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Campo → Quartel (Importar arquivo do Campo): traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Importar...: escolha o assunto do arquivo (tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê) e o app abre a importação certa, com prévia. Os mapas ficam na aba Mapa.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
+<details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, campanhas com as imagens das provas, avisos enviados e todas as configurações). Se as imagens passarem de 90 MB, saem em arquivos extras _PROVAS_n; restaure todos no mesmo botão. Os mapas offline (aba Mapa) não entram no backup. Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Quartel → Campo (Exportar pacote .vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Campo → Quartel (Importar arquivo do Campo): traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Importar...: escolha o assunto do arquivo (tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê) e o app abre a importação certa, com prévia. Os mapas ficam na aba Mapa.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
 <details class="mn-sec"><summary>14. Campanhas de mensagem (aba Avisos)</summary><div class="mn-corpo"><p>Para falar com muitas edificações de uma vez (ex.: colher ciência de AF por WhatsApp), crie uma campanha no topo da aba Avisos.</p><ol><li>Nova campanha: dê o nome (vira a pasta no Drive, em Vistoria Claude / Campanhas) e a data de encerramento.</li><li>Tópicos: marque o que será pedido (ciência da AF, ciência na F, solicitar funcionamento, instalar preventivos com subtópicos, localização, foto da fachada). Dá para editar o texto, criar tópicos e subtópicos novos e guardá-los na lista padrão.</li><li>Puxar rotas: marque as rotas (ex.: Escritório A1, A2, A3) ou um bloco inteiro; cada edificação vira uma parada com motivo, prazo, F e AFs. Também dá para adicionar edificação avulsa.</li><li>Em cada parada: abra o WhatsApp (o app só abre a conversa com o texto pronto; quem envia é você), marque o que a pessoa respondeu e anexe o print ou as fotos. Cada imagem é reduzida e salva com o nome RE - F - AF - tipo - NOME, e sobe sozinha ao Drive quando houver internet.</li><li>Tópico com subtópicos (ex.: preventivos): anexe várias fotos de uma vez em cada subtópico; o app numera (Extintor 1, 2, 3...).</li><li>Sem resposta: defina "Novo contato em" (a parada aparece no filtro "retornar hoje/atrasado") ou marque as paradas e use "Passar para Presencial". Elas vão para a rota "Presencial · A organizar"; quando reunir todas, use "Dividir em rotas" (5 por rota, blocos de 3 por proximidade).</li><li>Parada com todos os tópicos marcados fica Completa e aparece em Lançar no e-SCI, bloco "Lançar do escritório", com as imagens para baixar e anexar. Dê o OK depois de lançar.</li></ol><div class="mn-atencao"><b>Atenção:</b> O app nunca envia mensagem sozinho e nunca altera o e-SCI. As imagens ficam neste computador e no Drive; o backup completo leva a campanha, mas não as imagens. Para ver as imagens em outro aparelho, elas são buscadas do Drive.</div></div></details>
 <details class="mn-sec"><summary>14. Problemas comuns</summary><div class="mn-corpo"><ul><li>A vistoria apareceu sem edificação: Histórico &gt; Vincular edificação.</li><li>Importei do e-SCI e o app não substituiu meu texto: é proposital; o importado só preenche o que estava vazio. Confira o que ficou &quot;a conferir&quot;.</li><li>A rota ficou longa demais: use &quot;Dividir&quot; na rota.</li><li>O Campo não mostra as rotas novas: exporte o pacote de novo (Dados) e importe no celular, ou use Buscar do Drive em Mais.</li><li>Excluí algo sem querer: restaure o último backup completo.</li></ul></div></details>
 </div><div class="mn-vazio" id="mnQVazio" style="display:none">Nada encontrado.</div></div>
@@ -761,7 +761,7 @@
       <details style="margin-top:16px">
         <summary style="cursor:pointer;font-weight:700;padding:6px 0">ℹ️ Como funciona</summary>
         <div class="sub" style="margin-top:8px;line-height:1.55">
-          <div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Enviar pro Campo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">gera o arquivo com edificações, vistorias planejadas, rotas e dossiês, baixa neste computador e sobe para a pasta "Vistoria Claude" do Drive. No celular: Mais, Buscar do Drive.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Receber do Campo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">traz vistorias realizadas, trajetórias, fotos e edificações marcadas ou atualizadas. No celular, antes: Mais, Enviar pro Quartel.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Importar dados</div><div style="font-size:13px;font-weight:400;color:var(--sub)">tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê (.json) e as instruções para a sua IA. Mostra prévia antes de gravar. Mapas ficam na aba Mapa.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Resumo pro Claude</div><div style="font-size:13px;font-weight:400;color:var(--sub)">arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Backup completo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">salva tudo deste computador (edificações, vistorias, rotas, avisos e configurações). Para voltar: <a style="color:var(--red2)" href="#" onclick="document.getElementById('importBackupInput').click();return false">restaurar backup</a>.</div></div><div style="border-top:1px solid var(--border);padding-top:12px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Drive</div><div style="font-size:13px;font-weight:400;color:var(--sub)">O envio precisa de internet, de abrir o app por giuseppemarques.github.io/Vistoria e, de vez em quando, de um toque na conta Google (conta SSCI).</div></div>
+          <div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Enviar pro Campo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">gera o arquivo com edificações, vistorias planejadas, rotas e dossiês, baixa neste computador e sobe para a pasta "Vistoria Claude" do Drive. No celular: Mais, Buscar do Drive.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Receber do Campo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">traz vistorias realizadas, trajetórias, fotos e edificações marcadas ou atualizadas. No celular, antes: Mais, Enviar pro Quartel.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Importar dados</div><div style="font-size:13px;font-weight:400;color:var(--sub)">tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê (.json) e as instruções para a sua IA. Mostra prévia antes de gravar. Mapas ficam na aba Mapa.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Resumo pro Claude</div><div style="font-size:13px;font-weight:400;color:var(--sub)">arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo.</div></div><div style="margin-bottom:16px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Backup completo</div><div style="font-size:13px;font-weight:400;color:var(--sub)">salva tudo deste computador (edificações, vistorias, rotas, campanhas e suas imagens, avisos e configurações). Para voltar: <a style="color:var(--red2)" href="#" onclick="document.getElementById('importBackupInput').click();return false">restaurar backup</a>.</div></div><div style="border-top:1px solid var(--border);padding-top:12px"><div style="font-weight:800;font-size:14px;color:var(--txt);margin-bottom:4px">Drive</div><div style="font-size:13px;font-weight:400;color:var(--sub)">O envio precisa de internet, de abrir o app por giuseppemarques.github.io/Vistoria e, de vez em quando, de um toque na conta Google (conta SSCI).</div></div>
         </div>
       </details>
 
@@ -9617,25 +9617,75 @@ function copiarRelatorioMultas(){
 function exportarBackupCompleto(){
   Promise.race([fotoPronto, new Promise(function(r){ setTimeout(r, 4000); })]).then(exportarBackupCompleto2, exportarBackupCompleto2);
 }
+var BKP_EXCLUI = ['vistoria_unificado','vistoria_gdrive_pasta','vistoria_camp_operador'];
+var BKP_LIMITE_PARTE = 90*1024*1024; // bytes de imagem por arquivo
+function bkpChavesConfig(){
+  var k = [], i, n;
+  for(i=0;i<localStorage.length;i++){ n = localStorage.key(i); if(n && n.indexOf('vistoria_')===0 && BKP_EXCLUI.indexOf(n)<0) k.push(n); }
+  CHAVES_CONFIG_AVISOS.forEach(function(c){ if(k.indexOf(c)<0) k.push(c); });
+  return k;
+}
+function bkpBlobB64(blob){
+  return new Promise(function(res){ var r = new FileReader(); r.onload = function(){ res(String(r.result).split(',')[1]||''); }; r.onerror = function(){ res(''); }; r.readAsDataURL(blob); });
+}
+function bkpB64Blob(b){ var bin = atob(b), n = bin.length, u = new Uint8Array(n); for(var i=0;i<n;i++) u[i] = bin.charCodeAt(i); return new Blob([u], {type:'image/jpeg'}); }
+function bkpBaixar(nome, blob){
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 20000);
+  gdriveEnviar(nome, blob).catch(function(){});
+}
 function exportarBackupCompleto2(){
   var db = loadDB();
   var configuracoes = {};
-  CHAVES_CONFIG_AVISOS.forEach(function(chave){ configuracoes[chave] = localStorage.getItem(chave); });
-
+  bkpChavesConfig().forEach(function(chave){ configuracoes[chave] = localStorage.getItem(chave); });
   var pacote = {
-    tipo: 'backup-completo', versao: 1, geradoEm: new Date().toISOString(),
-    dados: Object.assign({}, db, {edificacoes: fotoResolver(db.edificacoes), pontos: fotoResolver(db.pontos)}), // banco inteiro, sem filtrar nada — edificações, TODAS as vistorias, rotas, rotasFixas, avisosEnviados, pontos, trajetórias
+    tipo: 'backup-completo', versao: 2, geradoEm: new Date().toISOString(),
+    dados: Object.assign({}, db, {edificacoes: fotoResolver(db.edificacoes), pontos: fotoResolver(db.pontos)}), // banco inteiro: edificações, vistorias, rotas, campanhas, avisos, pontos, trajetórias
     configuracoes: configuracoes
   };
-  var blob = new Blob([JSON.stringify(pacote, null, 2)], {type:'application/json'});
-  var a = document.createElement('a');
-  var d = new Date(); function p(n){return (n<10?'0':'')+n;}
-  a.href = URL.createObjectURL(blob);
-  a.download = 'BACKUP_COMPLETO_VISTORIA_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.vst';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  gdriveEnviar(a.download, blob).catch(function(){});
+  var ids = [];
+  (db.campanhas||[]).forEach(function(c){ (c.dest||[]).forEach(function(d){ (d.provas||[]).forEach(function(p){ if(p.idb && ids.indexOf(p.idb)<0) ids.push(p.idb); }); }); });
+  var d0 = new Date(); function p2(n){return (n<10?'0':'')+n;}
+  var base = 'BACKUP_COMPLETO_VISTORIA_'+d0.getFullYear()+'-'+p2(d0.getMonth()+1)+'-'+p2(d0.getDate())+'_'+p2(d0.getHours())+p2(d0.getMinutes());
+  var grupos = [[]], tam = [0], faltou = 0;
+  var seq = Promise.resolve();
+  ids.forEach(function(id){
+    seq = seq.then(function(){ return campProvaGetLocal(id); }).then(function(blob){
+      if(!blob){ faltou++; return; }
+      return bkpBlobB64(blob).then(function(b64){
+        var g = grupos.length-1;
+        if(tam[g] > 0 && tam[g]+blob.size > BKP_LIMITE_PARTE){ grupos.push([]); tam.push(0); g++; }
+        grupos[g].push('"'+id+'":"'+b64+'"'); tam[g] += blob.size;
+      });
+    });
+  });
+  seq.then(function(){
+    var principal = JSON.stringify(pacote, null, 1);
+    pacote.partesProvas = grupos.length-1;
+    principal = JSON.stringify(pacote, null, 1);
+    var partes0 = [principal.slice(0, principal.lastIndexOf('}')), ',"provas":{', grupos[0].join(','), '}}'];
+    bkpBaixar(base+'.vst', new Blob(partes0, {type:'application/json'}));
+    for(var gi=1; gi<grupos.length; gi++){
+      (function(n){
+        var corpo = new Blob(['{"tipo":"backup-provas","geradoEm":"'+pacote.geradoEm+'","parte":'+n+',"provas":{', grupos[n].join(','), '}}'], {type:'application/json'});
+        setTimeout(function(){ bkpBaixar(base+'_PROVAS_'+n+'.vst', corpo); }, 1200*n);
+      })(gi);
+    }
+    if(grupos.length>1) alert('As imagens das campanhas passaram de '+Math.round(BKP_LIMITE_PARTE/1048576)+' MB e foram separadas em '+(grupos.length-1)+' arquivo(s) extra(s) "_PROVAS_n". Guarde todos juntos. Para restaurar: primeiro o arquivo principal, depois cada "_PROVAS".');
+    if(faltou) alert(faltou+' imagem(ns) de campanha não estão neste computador (foram anexadas em outro aparelho) e não entraram no backup; elas continuam no Drive.');
+  });
 }
 
+function bkpRestaurarProvas(mapa, fim){
+  var chaves = Object.keys(mapa||{}), i = 0;
+  var prox = function(){
+    if(i>=chaves.length){ if(fim) fim(chaves.length); return; }
+    var id = chaves[i++];
+    campProvaPut(id, bkpB64Blob(mapa[id])).then(prox, prox);
+  };
+  prox();
+}
 function restaurarBackupCompleto(input){
   var file = input.files[0];
   if(!file) return;
@@ -9643,24 +9693,33 @@ function restaurarBackupCompleto(input){
   reader.onload = function(e){
     try {
       var pacote = JSON.parse(e.target.result);
+      if(pacote.tipo === 'backup-provas'){
+        if(!confirm('Este arquivo traz '+Object.keys(pacote.provas||{}).length+' imagem(ns) de campanhas (parte '+(pacote.parte||'?')+'). Adicionar a este computador? Nada do restante é alterado.')) return;
+        bkpRestaurarProvas(pacote.provas, function(n){ alert(n+' imagem(ns) restaurada(s).'); if(typeof campRender==='function') campRender(); });
+        return;
+      }
       if(pacote.tipo !== 'backup-completo'){
         alert('Esse arquivo não é um backup completo (é um pacote de sincronização normal). Use "Importar arquivo do Campo" pra esse tipo de arquivo, ou gere um backup completo pra restaurar aqui.');
         return;
       }
-      if(!confirm('Restaurar este backup? Os dados salvos agora neste navegador serão SUBSTITUÍDOS pelos do arquivo (edificações, vistorias, rotas, avisos enviados e configurações). Essa ação não pode ser desfeita.')) return;
+      if(!confirm('Restaurar este backup? Os dados salvos agora neste navegador serão SUBSTITUÍDOS pelos do arquivo (edificações, vistorias, rotas, campanhas, avisos, imagens de campanha e configurações). Essa ação não pode ser desfeita.')) return;
 
       var dadosR = pacote.dados || {};
       migrarFotosLista([].concat(dadosR.edificacoes||[], dadosR.pontos||[]), function(){
         try{
           saveDB(dadosR);
           if(pacote.configuracoes){
-            CHAVES_CONFIG_AVISOS.forEach(function(chave){
+            CHAVES_CONFIG_AVISOS.forEach(function(chave){ if(pacote.configuracoes[chave]==null) localStorage.removeItem(chave); });
+            Object.keys(pacote.configuracoes).forEach(function(chave){
               var val = pacote.configuracoes[chave];
-              if(val!=null) localStorage.setItem(chave, val); else localStorage.removeItem(chave);
+              if(val!=null) localStorage.setItem(chave, val);
             });
           }
-          alert('Backup restaurado com sucesso! A página vai recarregar.');
-          location.reload();
+          var terminar = function(n){
+            alert('Backup restaurado com sucesso'+(n?' (com '+n+' imagem(ns) de campanha)':'')+'!'+(pacote.partesProvas ? '\n\nFaltam '+pacote.partesProvas+' arquivo(s) "_PROVAS_n": restaure cada um depois, no mesmo botão.' : '')+' A página vai recarregar.');
+            location.reload();
+          };
+          if(pacote.provas && Object.keys(pacote.provas).length) bkpRestaurarProvas(pacote.provas, terminar); else terminar(0);
         }catch(err2){ alert('Não consegui gravar o backup: armazenamento do navegador cheio. Nada foi alterado.'); }
       });
     } catch(err){
@@ -10862,6 +10921,7 @@ var CAMP_UI = {id:null, f:{sit:'', top:'', rota:'', mun:'', ret:false, q:''}, se
 var CAMP_TOPICOS_DEF = [
   {id:'ciencia_af', rotulo:'Dar ciência da AF', linha:'Nome completo, função e CNPJ, confirmando a ciência da AF {AF}.', nomeArq:'Ciência', ativo:true},
   {id:'ciencia_f', rotulo:'Dar ciência na F', linha:'Nome completo, função e CNPJ, confirmando a ciência do protocolo {F}.', nomeArq:'Ciência F', ativo:false},
+  {id:'ciencia_multa', rotulo:'Dar ciência da multa', linha:'Nome completo, função e CNPJ, confirmando a ciência da multa {MULTA}.', nomeArq:'Ciência multa', ativo:false},
   {id:'func', rotulo:'Solicitar funcionamento', linha:'Solicitar o funcionamento da edificação no e-SCI (se precisar de orientação, é só responder aqui).', nomeArq:'Funcionamento', ativo:false},
   {id:'prev', rotulo:'Instalar os preventivos', linha:'Instalar os preventivos exigidos e enviar uma foto de cada um depois de instalado', nomeArq:'Preventivos', ativo:false, subs:[
     {id:'ext', rotulo:'Extintores', nomeArq:'Extintor'},
@@ -10888,7 +10948,16 @@ function campTopicosPadrao(){
 }
 function campOperador(){ try{ return localStorage.getItem('vistoria_camp_operador')||''; }catch(e){ return ''; } }
 function campSetOperador(v){ try{ localStorage.setItem('vistoria_camp_operador', String(v||'').trim()); }catch(e){} }
-function campDb(){ var db = loadDB(); if(!db.campanhas) db.campanhas = []; return db; }
+function campDb(){
+  var db = loadDB(); if(!db.campanhas) db.campanhas = [];
+  db.campanhas.forEach(function(c){
+    if(c.topicos && !c.topicos.some(function(t){ return t.id==='ciencia_multa'; })){
+      var def = CAMP_TOPICOS_DEF.filter(function(t){ return t.id==='ciencia_multa'; })[0], i = c.topicos.findIndex(function(t){ return t.id==='ciencia_f'; });
+      c.topicos.splice(i>=0 ? i+1 : 0, 0, campClone(def));
+    }
+  });
+  return db;
+}
 function campGet(db, id){ return (db.campanhas||[]).find(function(c){ return c.id===id; }); }
 function campEdif(db, d){ return (db.edificacoes||[]).find(function(e){ return e.id===d.edificacaoId; }); }
 function campHoje(){ var d = new Date(), p = function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
@@ -10901,9 +10970,14 @@ function campSub(s){ return String(s||'').replace(/[\\/:*?"<>|]+/g,'-').replace(
 function campTop(c, tid){ return (c.topicos||[]).find(function(t){ return t.id===tid; }); }
 function campTopLigadoNaParada(d, tid){ return (d.topOff||[]).indexOf(tid)<0; }
 function campSubLigadoNaParada(d, tid, sid){ return ((d.subOff||{})[tid]||[]).indexOf(sid)<0; }
+function campTopEfetivo(t, d){
+  if((d.topOff||[]).indexOf(t.id)>=0) return false;
+  if((d.topOn||[]).indexOf(t.id)>=0) return true;
+  return !!t.ativo;
+}
 function campTopAtivos(c, d){
   return (c.topicos||[]).filter(function(t){
-    if(!t.ativo || !campTopLigadoNaParada(d, t.id)) return false;
+    if(!campTopEfetivo(t, d)) return false;
     if(t.subs && t.subs.length && !campSubsAtivos(t, d).length) return false;
     return true;
   });
@@ -10935,7 +11009,7 @@ function campAfsTxt(d){ return (d.afs||[]).join(' e '); }
 function campLinhas(c, d){
   var n = 0, out = [];
   campTopAtivos(c, d).forEach(function(t){
-    var l = String(t.linha||t.rotulo||'').replace(/\s*\{AF\}/g, d.afs && d.afs.length ? ' '+campAfsTxt(d) : '').replace(/\s*\{F\}/g, d.f ? ' '+d.f : '');
+    var l = String(t.linha||t.rotulo||'').replace(/\s*\{AF\}/g, d.afs && d.afs.length ? ' '+campAfsTxt(d) : '').replace(/\s*\{F\}/g, d.f ? ' '+d.f : '').replace(/\s*\{MULTA\}/g, d.multas && d.multas.length ? ' '+d.multas.join(' e ') : '');
     if(t.subs && t.subs.length){
       var ss = campSubsAtivos(t, d).map(function(s){ return String(s.rotulo||'').toLowerCase(); });
       if(ss.length) l = l.replace(/[.:;]\s*$/,'')+': '+ss.join(', ')+'.';
@@ -10945,6 +11019,10 @@ function campLinhas(c, d){
   return out.join('\n');
 }
 function campMontarMensagem(c, d, e){
+  if(d.msg) return d.msg;
+  return campMensagemAuto(c, d, e);
+}
+function campMensagemAuto(c, d, e){
   var obm = carregarDadosObm();
   var nome = ((e.responsavel && e.responsavel.nome)||'').trim().split(/\s+/)[0] || '';
   var ender = [e.endereco, e.bairro, e.municipio].filter(Boolean).join(', ');
@@ -10962,8 +11040,10 @@ function campNovaParada(db, c, e, o){
   o = o || {};
   var afs = (typeof dosPend==='function' ? dosPend(e).semCiencia : []).filter(function(m){ return m.tipo==='af' && m.numero; }).map(function(m){ return m.numero; });
   var f = ''; try{ var pa = dosFunc(e).protAndamento||''; if(/^F\d/i.test(pa)) f = pa; }catch(_){}
-  var d = {id:novoId('cdest'), edificacaoId:e.id, rotaNome:o.rotaNome||'', ordem:o.ordem||0, vistoriaId:o.vistoriaId||'', motivo:o.motivo||(afs.length ? 'ciência do Auto de Fiscalização '+afs.join(' e ') : ''), prazo:o.prazo||'', f:f, afs:afs, topOff:[], subOff:{}, ok:{}, provas:[], tentativas:[], retornarEm:'', criadoEm:new Date().toISOString()};
+  var multas = (typeof dosPend==='function' ? dosPend(e).semCiencia : []).filter(function(m){ return m.tipo==='multa' && m.numero; }).map(function(m){ return m.numero; });
+  var d = {id:novoId('cdest'), multas:multas, edificacaoId:e.id, rotaNome:o.rotaNome||'', ordem:o.ordem||0, vistoriaId:o.vistoriaId||'', motivo:o.motivo||(afs.length ? 'ciência do Auto de Fiscalização '+afs.join(' e ') : ''), prazo:o.prazo||'', f:f, afs:afs, topOff:[], subOff:{}, ok:{}, provas:[], tentativas:[], retornarEm:'', criadoEm:new Date().toISOString()};
   if(!afs.length) d.topOff.push('ciencia_af');
+  if(!multas.length) d.topOff.push('ciencia_multa');
   if(!f) d.topOff.push('ciencia_f');
   return d;
 }
@@ -11038,8 +11118,8 @@ function campRotuloProva(c, d, p){
   return (t.nomeArq||t.rotulo)+(mesmos>1 ? ' '+p.n : '');
 }
 function campNomeProva(c, d, e, p){
-  var af = (d.afs||[]).join(' + ');
-  var partes = [e.re ? reMsg(e.re) : '', d.f||'', af, campRotuloProva(c, d, p), (e.nome||'').toUpperCase()].map(campSub).filter(Boolean);
+  var af = (d.afs||[]).join(' + '), mu = (d.multas||[]).join(' + ');
+  var partes = [e.re ? reMsg(e.re) : '', d.f||'', af, mu, campRotuloProva(c, d, p), (e.nome||'').toUpperCase()].map(campSub).filter(Boolean);
   return partes.join(' - ')+'.jpg';
 }
 function campRenumerar(c, d, e, top, sub){
@@ -11266,6 +11346,7 @@ function campDadoParada(cid, did, campo, val){
   val = String(val||'').trim();
   if(campo==='tel'){ e.responsavel = e.responsavel || {nome:'', tel:''}; e.responsavel.tel = val; e.atualizadoEm = new Date().toISOString(); }
   else if(campo==='respNome'){ e.responsavel = e.responsavel || {nome:'', tel:''}; e.responsavel.nome = val; e.atualizadoEm = new Date().toISOString(); }
+  else if(campo==='multas'){ d.multas = val ? val.split(/[,;+\n]|\se\s/).map(function(x){ return x.trim(); }).filter(Boolean) : []; campRenumerarTudo(c, d, e); }
   else if(campo==='afs'){ d.afs = val ? val.split(/[,;+\n]|\se\s/).map(function(x){ return x.trim(); }).filter(Boolean) : []; campRenumerarTudo(c, d, e); }
   else if(campo==='f'){ d.f = val; campRenumerarTudo(c, d, e); }
   else d[campo] = val;
@@ -11274,8 +11355,25 @@ function campDadoParada(cid, did, campo, val){
 function campTopParada(cid, did, tid, sid, ligado){
   var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
   if(sid){ d.subOff = d.subOff || {}; var l = d.subOff[tid] = d.subOff[tid] || []; var i = l.indexOf(sid); if(ligado && i>=0) l.splice(i,1); if(!ligado && i<0) l.push(sid); }
-  else { d.topOff = d.topOff || []; var j = d.topOff.indexOf(tid); if(ligado && j>=0) d.topOff.splice(j,1); if(!ligado && j<0) d.topOff.push(tid); }
+  else {
+    var t = campTop(c, tid); d.topOff = d.topOff || []; d.topOn = d.topOn || [];
+    var j = d.topOff.indexOf(tid), k = d.topOn.indexOf(tid);
+    if(ligado){ if(j>=0) d.topOff.splice(j,1); if(t && !t.ativo && k<0) d.topOn.push(tid); }
+    else { if(k>=0) d.topOn.splice(k,1); if(j<0) d.topOff.push(tid); }
+  }
   saveDB(db); campRender();
+}
+
+function campSalvarMsg(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }), e = d && campEdif(db, d), el = document.getElementById('campMsg_'+did); if(!d || !e || !el) return;
+  var txt = el.value.trim(), auto = campMensagemAuto(c, d, e);
+  if(!txt || txt===auto) delete d.msg; else d.msg = txt;
+  saveDB(db); campRender(); campStatus(d.msg ? 'Texto personalizado salvo para esta edificação.' : 'Esta parada voltou ao texto automático.');
+}
+function campMsgAuto(cid, did){
+  var db = campDb(), c = campGet(db, cid), d = c && c.dest.find(function(x){ return x.id===did; }); if(!d) return;
+  if(!confirm('Voltar ao texto automático? O texto editado desta edificação será descartado.')) return;
+  delete d.msg; saveDB(db); campRender();
 }
 
 // ── marcar recebido ───────────────────────────────────────────────────────────────
@@ -11516,7 +11614,7 @@ function campHtmlParada(c, d, db, i){
       '<div style="flex:1;min-width:0;cursor:pointer" onclick="campAbrirCard(\''+d.id+'\')"><div class="elist-t">'+(d.rotaNome?'<span style="color:var(--sub);font-weight:600">'+campH(d.rotaNome)+(d.ordem?' · '+d.ordem:'')+' · </span>':'')+campH(e.re||'Sem RE')+' — '+campH(e.nome||'Sem nome')+'</div>'+
       '<div class="elist-s"><span style="color:'+cor[1]+';font-weight:800">'+cor[0]+'</span>'+(d.prazo?' · prazo '+campH(d.prazo):'')+(ultima?' · enviada '+campFmtData(ultima.em)+((d.tentativas.length>1)?' ('+d.tentativas.length+'ª tentativa)':''):'')+
       (retAtras ? ' · <span style="color:var(--red2);font-weight:800">⏰ retornar '+campFmtData(d.retornarEm)+'</span>' : (d.retornarEm && !bloq ? ' · retornar '+campFmtData(d.retornarEm) : ''))+
-      (!tel && !bloq ? ' · <span style="color:var(--red2)">sem telefone</span>' : '')+
+      (!tel && !bloq ? ' · <span style="color:var(--red2)">sem telefone</span>' : '')+(d.msg && !bloq ? ' · ✏️ texto personalizado' : '')+
       (falta.length && !bloq && s!=='nao_enviada' ? '<br>Falta: '+falta.map(function(t){ var subs = (t.subs&&t.subs.length) ? campSubsAtivos(t,d).filter(function(x){ return !campOk(d,t.id,x.id); }).map(function(x){ return x.rotulo; }) : []; return campH(t.rotulo)+(subs.length?' ('+campH(subs.join(', '))+')':''); }).join(' · ') : '')+'</div></div>'+
       '<button class="btn" style="width:auto;padding:6px 10px;font-size:12px" onclick="campAbrirCard(\''+d.id+'\')">'+(aberto?'Fechar':'Abrir')+'</button>'+
     '</div>';
@@ -11531,11 +11629,12 @@ function campHtmlParada(c, d, db, i){
     '<div><div class="sub">Prazo (DD/MM/AAAA)</div><input type="text" inputmode="numeric" value="'+campH(d.prazo||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'prazo\',this.value)"></div>'+
     '<div><div class="sub">Protocolo F (entra no nome do arquivo)</div><input type="text" value="'+campH(d.f||'')+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'f\',this.value)"></div>'+
     '<div style="grid-column:1/-1"><div class="sub">AFs (separe por vírgula; ex.: AF8309000045A/26)</div><input type="text" value="'+campH((d.afs||[]).join(', '))+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'afs\',this.value)"></div>'+
+    '<div style="grid-column:1/-1"><div class="sub">Multas (separe por vírgula)</div><input type="text" value="'+campH((d.multas||[]).join(', '))+'" onchange="campDadoParada(\''+c.id+'\',\''+d.id+'\',\'multas\',this.value)"></div>'+
     '</div></details>';
   // tópicos
   h += '<div style="margin:6px 0">';
-  (c.topicos||[]).filter(function(t){ return t.ativo; }).forEach(function(t){
-    var lig = campTopLigadoNaParada(d, t.id);
+  (c.topicos||[]).filter(function(t){ return t.ativo || (d.topOn||[]).indexOf(t.id)>=0; }).forEach(function(t){
+    var lig = campTopEfetivo(t, d);
     h += '<div style="padding:7px 0;border-bottom:1px solid var(--border)">';
     if(!lig){
       h += '<label style="display:flex;gap:8px;align-items:center;font-size:13px;opacity:.6"><input type="checkbox" style="width:auto" onchange="campTopParada(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\'\',true)"> <span>'+campH(t.rotulo)+' (desligado nesta parada)</span></label></div>'; return;
@@ -11576,7 +11675,18 @@ function campHtmlParada(c, d, db, i){
   h += '</div>';
   // mensagem + ações
   var msg = campMontarMensagem(c, d, e);
-  h += '<details style="margin:8px 0"><summary class="sub" style="cursor:pointer">Ver mensagem desta parada</summary><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:6px 0;padding:8px;background:var(--card2);border-radius:8px">'+campH(msg)+'</pre></details>';
+  h += '<details style="margin:8px 0"'+(CAMP_UI.msgAb && CAMP_UI.msgAb[d.id] ? ' open' : '')+' ontoggle="CAMP_UI.msgAb=CAMP_UI.msgAb||{};CAMP_UI.msgAb[\''+d.id+'\']=this.open"><summary class="sub" style="cursor:pointer">✉️ Mensagem desta parada'+(d.msg?' <b style="color:var(--amar)">(texto personalizado)</b>':'')+' · editar antes de enviar</summary>';
+  if(!bloq){
+    h += '<div class="sub" style="margin:8px 0 4px">Tópicos desta mensagem (valem só para esta edificação):</div><div style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px">'+
+      (c.topicos||[]).map(function(t){ return '<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" style="width:auto" '+(campTopEfetivo(t, d)?'checked':'')+' onchange="campTopParada(\''+c.id+'\',\''+d.id+'\',\''+t.id+'\',\'\',this.checked)"> '+campH(t.rotulo)+'</label>'; }).join('')+'</div>';
+  }
+  h += '<textarea id="campMsg_'+d.id+'" rows="12" style="width:100%;font-size:12px;padding:8px;border-radius:8px;background:var(--card2);border:1px solid var(--border);color:var(--txt)"'+(bloq?' readonly':'')+'>'+campH(msg)+'</textarea>';
+  if(!bloq){
+    h += '<div class="btnrow" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button class="btn primary" style="width:auto" onclick="campSalvarMsg(\''+c.id+'\',\''+d.id+'\')">Salvar este texto para esta edificação</button>'+
+      (d.msg ? '<button class="btn" style="width:auto" onclick="campMsgAuto(\''+c.id+'\',\''+d.id+'\')">↩ Voltar ao texto automático</button>' : '')+'</div>'+
+      '<div class="sub" style="margin-top:4px">'+(d.msg ? 'Esta parada usa o texto salvo acima. As caixas de tópicos da parada continuam valendo para o controle do que falta.' : 'Texto montado sozinho a partir dos tópicos marcados. Se você editar e salvar, ele passa a valer só para esta edificação.')+'</div>';
+  }
+  h += '</details>';
   if(!bloq){
     h += '<div class="btnrow" style="gap:8px;flex-wrap:wrap;align-items:center">'+
       (tel ? '<button class="btn" style="width:auto;background:#25D366;color:#fff" onclick="campEnviarWa(\''+c.id+'\',\''+d.id+'\')">💬 '+(d.tentativas&&d.tentativas.length?'Enviar de novo':'Abrir no WhatsApp e marcar enviada')+'</button>' : '<button class="btn" style="width:auto;opacity:.6" onclick="alert(\'Preencha o telefone em Dados da mensagem.\')">💬 Sem telefone</button>')+
@@ -11670,6 +11780,7 @@ function campTextoLancar(c, d, e){
   campTopAtivos(c, d).forEach(function(t){
     var em = (d.ok && d.ok[t.id]) || null, subs = (t.subs&&t.subs.length) ? campSubsAtivos(t, d) : [];
     if(t.id==='ciencia_af') L.push('Ciência da AF '+campAfsTxt(d)+' dada pelo responsável em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+' (print da conversa anexo; nome, função e CNPJ constam na conversa)');
+    else if(t.id==='ciencia_multa') L.push('Ciência da multa '+((d.multas||[]).join(' e '))+' dada pelo responsável em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+' (print da conversa anexo)');
     else if(t.id==='ciencia_f') L.push('Ciência do protocolo '+(d.f||'F')+' dada pelo responsável em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+' (print da conversa anexo)');
     else if(t.id==='func') L.push('Funcionamento: responsável orientado a solicitar no e-SCI (confirmado em '+(em?campFmtDataHora(em.em).slice(0,10):'?')+')');
     else if(t.coord) L.push('Localização informada pelo responsável'+(d.coordRecebida?': '+d.coordRecebida.lat.toFixed(6)+', '+d.coordRecebida.lng.toFixed(6):'')+' (já gravada na edificação)');
