@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vistoria-quartel-v190';
+const CACHE_NAME = 'vistoria-quartel-v191';
 
 self.addEventListener('install', function(e){
   self.skipWaiting();

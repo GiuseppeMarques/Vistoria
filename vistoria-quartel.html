@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v190</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v191</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -548,6 +548,7 @@
       <div class="card2-box" id="avisosPausaBox" style="margin-bottom:16px"></div>
 
       <div id="campBox"></div>
+      <div id="waHistBox"></div>
 
       <div class="sec-title" style="margin-top:0">Dados da OBM (usados na mensagem)</div>
       <div class="frow">
@@ -725,7 +726,7 @@
 <details class="mn-sec"><summary>7. Cartório: AFs e multas</summary><div class="mn-corpo"><p>O Cartório controla Auto de Fiscalização (AF) e multas. Uma edificação pode ter vários registros ao mesmo tempo. AFs e multas do Cartório são os mesmos registros do Dossiê: baixar em um lugar baixa no outro.</p><p>Registrar uma AF ou multa:</p><ol><li>Escolha o tipo: AF (Auto de Fiscalização) ou Multa.</li><li>Selecione a edificação (busca por RE ou nome).</li><li>Informe o Número da AF (ou da multa) e o Prazo para regularizar.</li><li>Em &quot;Exigências da AF&quot;, cadastre cada exigência com seu motivo e prazo (&quot;+ Adicionar exigência&quot;).</li><li>Marque &quot;Ciência já foi dada&quot; (e a data da ciência) quando for o caso.</li><li>Toque em &quot;Registrar AF&quot; (ou &quot;Registrar multa&quot;).</li></ol><ul><li>Gerar AF a partir de uma vistoria: as pendências já vêm puxadas do checklist; edite o motivo, o prazo e, se já criou a AF no e-SCI, o número (se não, deixe em branco e informe depois com &quot;Informar número&quot;).</li><li>Gerar multa a partir da AF: marque os itens da AF que geraram a multa e informe o número.</li><li>Carregar AFs (planilha ou PDFs): sobe a planilha Controle de AFs ou Controle SCI e/ou PDFs com nome no padrão &quot;RE... - AF... - Prazo AAAA-MM-DD.pdf&quot; (ou uma pasta inteira). Completa rascunhos sem número e cadastra AFs que o app não conhecia. Há uma prévia antes de &quot;Aplicar&quot;.</li><li>Calendário de prazos: por mês, cidade e bairro, pelo prazo de cada AF ou multa em aberto. Marque e confirme para gerar a rota.</li><li>Filtros: por RE ou nome e por mês de vencimento do prazo.</li><li>Em cada registro: Dar ciência, Avisar via WhatsApp (e &quot;Reenviar&quot;), Gerar multa, Informar número, Editar, Suspender, Resolvido, Excluir. Suspensos saem da fila e podem ser reativados.</li><li>Relatório em texto: &quot;Copiar relatório em texto&quot; gera a lista do que está aberto.</li></ul><div class="mn-dica"><b>Dica:</b> O número em vermelho &quot;prazo venceu há X dias&quot; ou &quot;prazo vence HOJE&quot; mostra a urgência. O selo no menu lateral conta o que está pendente.</div></div></details>
 <details class="mn-sec"><summary>8. Lançar no e-SCI</summary><div class="mn-corpo"><p>Esta aba mostra o que foi feito em campo e ainda precisa ser cadastrado no e-SCI. Você faz o lançamento no e-SCI e volta aqui para dar o OK: o item sai da lista e fica marcado no app.</p><ol><li>Abra o item da lista e siga os passos sugeridos para o tipo: vistoria (lançar o resultado, cadastrar a AF da vistoria, notificar se faltou funcionamento de bloco), notificação (gerar a F, registrar a ciência, avisar o responsável), ciência (registrar a ciência, certificar os itens regularizados) ou conferência.</li><li>Quando a AF ou multa foi cadastrada, informe o número e as exigências com prazos exatamente como estão no e-SCI.</li><li>Toque em &quot;Lancei no e-SCI&quot; (ou &quot;Cadastrei a AF&quot;, &quot;Cadastrei a multa&quot;).</li></ol><ul><li>Mensagem: botão WhatsApp envia o resultado ao responsável.</li><li>Copiar: copia o texto do item para colar no e-SCI.</li><li>Suspender: tira o item da fila (fica em &quot;Suspensos&quot;).</li><li>Pendente do mês: marca como pendente do mês com motivo.</li><li>Desfazer: no bloco &quot;Lançados&quot;, volta o item à lista.</li></ul></div></details>
 <details class="mn-sec"><summary>9. Dossiês</summary><div class="mn-corpo"><p>O Dossiê reúne, por edificação, o levantamento feito no e-SCI: funcionamento (F), AFs pendentes, multas pendentes e protocolos aprovados (Projeto A e Habite-se H), sempre com prazo e motivo. Só entra o que está pendente; o resolvido fica em &quot;Baixadas&quot;.</p><ul><li>Abra pelo botão Dossiê da edificação ou pela aba Dossiês (lista com filtros).</li><li>O topo mostra a data do levantamento; levantamento com mais de 14 dias recebe aviso de desatualizado.</li><li>Funcionamento: situação e vigência (vigente, vencido, sem funcionamento, desocupada), último F e se há F em andamento. Marque &quot;Já notificado com F&quot; quando não houver mais nada a fazer.</li><li>Baixar uma AF ou multa no Dossiê baixa também no Cartório.</li><li>O Dossiê vai junto no pacote que segue para o Campo, para consulta sem internet.</li></ul></div></details>
-<details class="mn-sec"><summary>10. Avisos de vencimento (WhatsApp)</summary><div class="mn-corpo"><p>A aba Avisos controla o envio das mensagens de vencimento do funcionamento. Tarefa que não foi enviada fica pendente para o dia seguinte.</p><ul><li>&quot;Tarefas de hoje&quot;: cada item tem &quot;Abrir no WhatsApp e marcar enviado&quot;, &quot;Já enviei&quot; (marca sem abrir) e &quot;Cadastrar telefone do responsável&quot; (se faltar).</li><li>Avisos enviados ficam listados e podem ser desfeitos.</li><li>Pausar/reativar os avisos de funcionamento.</li><li>Dados da OBM: nome da OBM e links dos tutoriais (vistoria para funcionamento, renovação, cadastro/RE, projeto, habite-se).</li><li>Datas de aviso: três avisos configuráveis em dias antes do vencimento (ex.: 45/30/15) e dias após o vencimento para o aviso pós-vencimento (orienta a abrir novo AF, em vez de renovar).</li><li>Modelos de mensagem: antes do vencimento, pós-vencimento, necessidade de Habite-se, necessidade de Funcionamento, AF registrada, multa registrada, resultado da vistoria, mensagem genérica, combinar agendamento e confirmar data e período.</li></ul><p>Variáveis que os modelos aceitam: {OBM}, {NOME}, {RE}, {PROTOCOLO}, {DATA}, {DIAS}, {LINK_VISTORIA}, {LINK_RENOVACAO}, {TIPO}, {PERIODO}, {RESULTADO}, {DETALHE_PENDENCIA}, {MULTA_NUMERO}, {MULTA_MOTIVO}, {MULTA_PRAZO} (cada modelo aceita só as que aparecem sob o seu título). Asteriscos (*texto*) viram negrito no WhatsApp.</p><div class="mn-atencao"><b>Atenção:</b> O app só abre o WhatsApp com o texto pronto. Quem envia é você, tocando em enviar.</div></div></details>
+<details class="mn-sec"><summary>10. Avisos de vencimento (WhatsApp)</summary><div class="mn-corpo"><div class="mn-dica"><b>Novo:</b> todo botão de WhatsApp abre antes uma janela com o texto pronto. Você pode alterá-lo; o app registra o texto final (e o original, se foi alterado) no histórico da edificação e na caixa "Histórico de mensagens" desta aba. O registro é de mensagem preparada e aberta no WhatsApp: o app não sabe se você tocou em enviar.</div><p>A aba Avisos controla o envio das mensagens de vencimento do funcionamento. Tarefa que não foi enviada fica pendente para o dia seguinte.</p><ul><li>&quot;Tarefas de hoje&quot;: cada item tem &quot;Abrir no WhatsApp e marcar enviado&quot;, &quot;Já enviei&quot; (marca sem abrir) e &quot;Cadastrar telefone do responsável&quot; (se faltar).</li><li>Avisos enviados ficam listados e podem ser desfeitos.</li><li>Pausar/reativar os avisos de funcionamento.</li><li>Dados da OBM: nome da OBM e links dos tutoriais (vistoria para funcionamento, renovação, cadastro/RE, projeto, habite-se).</li><li>Datas de aviso: três avisos configuráveis em dias antes do vencimento (ex.: 45/30/15) e dias após o vencimento para o aviso pós-vencimento (orienta a abrir novo AF, em vez de renovar).</li><li>Modelos de mensagem: antes do vencimento, pós-vencimento, necessidade de Habite-se, necessidade de Funcionamento, AF registrada, multa registrada, resultado da vistoria, mensagem genérica, combinar agendamento e confirmar data e período.</li></ul><p>Variáveis que os modelos aceitam: {OBM}, {NOME}, {RE}, {PROTOCOLO}, {DATA}, {DIAS}, {LINK_VISTORIA}, {LINK_RENOVACAO}, {TIPO}, {PERIODO}, {RESULTADO}, {DETALHE_PENDENCIA}, {MULTA_NUMERO}, {MULTA_MOTIVO}, {MULTA_PRAZO} (cada modelo aceita só as que aparecem sob o seu título). Asteriscos (*texto*) viram negrito no WhatsApp.</p><div class="mn-atencao"><b>Atenção:</b> O app só abre o WhatsApp com o texto pronto. Quem envia é você, tocando em enviar.</div></div></details>
 <details class="mn-sec"><summary>11. Relatórios</summary><div class="mn-corpo"><ul><li>Escolha o(s) ano(s) (toque em mais de um), o tipo (Habite-se ou Funcionamento) e os riscos.</li><li>Resumo: edificações cadastradas, vistoriadas, percentual de cobertura, deferidas e vistorias concluídas por mês.</li><li>Listas: edificações vistoriadas, ainda não vistoriadas (com botão &quot;Pôr em rota&quot;) e em atraso de periodicidade.</li><li>Periodicidade: a cada quantos anos cada grau de risco precisa ser revistoriado; ajuste conforme a norma.</li><li>&quot;Copiar relatório em texto&quot; gera o resumo para colar em ofício ou mensagem.</li></ul></div></details>
 <details class="mn-sec"><summary>12. Campo: triagem do que foi encontrado na rua</summary><div class="mn-corpo"><p>Edificações marcadas no Vistoria Campo (&quot;Marcar edificação&quot;) chegam aqui para triagem. Para cada uma você decide o destino:</p><ul><li>Ver no mapa e ver a foto.</li><li>Mensagem pro responsável: abre o WhatsApp com os dados da edificação e a situação do funcionamento (vigente, vencido ou inexistente) e o tutorial de regularização.</li><li>Completar dados: abre o cadastro para você informar RE, risco, ocupação etc.</li><li>É duplicada: junta com a edificação que já existia (escolha de qual).</li><li>Não vamos fiscalizar: fica no mapa, fora da lista, com o motivo.</li><li>Encerrar: a edificação vira cadastro normal e sai da triagem.</li></ul></div></details>
 <details class="mn-sec"><summary>13. Dados, backup e sincronização</summary><div class="mn-corpo"><ul><li>Baixar backup completo: salva TUDO deste computador (edificações, vistorias, rotas, campanhas com as imagens das provas, avisos enviados e todas as configurações). Se as imagens passarem de 90 MB, saem em arquivos extras _PROVAS_n; restaure todos no mesmo botão. Os mapas offline (aba Mapa) não entram no backup. Guarde em lugar seguro (nuvem, pendrive).</li><li>Restaurar backup completo: recarrega um backup. Substitui o que está no navegador, então use com cuidado.</li><li>Quartel → Campo (Exportar pacote .vst): leva ao celular as edificações, as vistorias planejadas, as rotas e os dossiês. Também sobe sozinho para a pasta &quot;Vistoria Claude&quot; do Drive.</li><li>Campo → Quartel (Importar arquivo do Campo): traz trajetórias, vistorias realizadas, fotos e edificações atualizadas.</li><li>Importar...: escolha o assunto do arquivo (tabela do BI, e-SCI, Excel de cadastro, CNPJs, AFs e multas, dossiê) e o app abre a importação certa, com prévia. Os mapas ficam na aba Mapa.</li><li>Buscar do Drive: traz o último arquivo enviado pelo Campo.</li><li>Gerar resumo pro Claude: arquivo pequeno com o que está aberto no Cartório e as vistorias feitas desde o último resumo, usado na conferência quinzenal. Também vai sozinho ao Drive.</li></ul><div class="mn-atencao"><b>Atenção:</b> Para o Drive funcionar: é preciso ter internet, abrir o app pelo endereço giuseppemarques.github.io/Vistoria e, na primeira vez e de vez em quando, tocar para o Google pedir a conta (conta do SSCI). Sem internet, use o arquivo .vst.</div><div class="mn-dica"><b>Dica:</b> Rotina sugerida: backup completo toda sexta-feira e antes de importar dados grandes. Se perder o navegador, restaure o último backup.</div></div></details>
@@ -925,6 +926,7 @@
       <div class="fcol"><label class="lbl">Vínculo</label><select id="ef-resp-vinculo"><option value="">Não informado</option><option value="proprietario">Proprietário</option><option value="inquilino">Inquilino</option><option value="responsavel_empresa">Responsável pela empresa</option><option value="advogado">Advogado</option><option value="contador">Contador</option></select></div>
     </div>
 
+    <div style="margin:0 0 14px"><button class="btn" onclick="waHistorico(edifEmEdicaoId)">✉️ Mensagens enviadas a esta edificação</button></div>
     <div class="sec-title">Protocolos</div>
     <div class="sub" style="margin:-4px 0 8px">Cadastre aqui cada protocolo (Projeto, Habite-se ou Funcionamento) — os dados de cada um ficam na própria linha.</div>
     <div id="ef-hs-aviso-box" style="display:none;margin-bottom:10px">
@@ -3700,6 +3702,7 @@ function triagemEnviarMsg(){
   var telWa = telefoneParaWhatsapp(e.responsavel && e.responsavel.tel);
   if(!telWa){ alert('Esta edificação não tem telefone cadastrado. Use "Completar dados" para informar, ou copie o texto.'); return; }
   window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
+  waRegistrar(db, e.id, 'Mensagem de triagem', (document.getElementById('tmg-texto')||{}).defaultValue, texto);
   e.msgCampoEnviadaEm = new Date().toISOString();
   e.atualizadoEm = e.msgCampoEnviadaEm;
   saveDB(db);
@@ -4073,7 +4076,7 @@ function conversarVistoriaWhatsapp(vistId){
   }
 
   var texto = montarMensagemAgendarVisita(e, v);
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
+  waEditarEEnviar({edifId:e.id, tipo:'Combinar agendamento da vistoria', texto:texto});
 }
 
 var cvVistId = null;
@@ -4088,12 +4091,13 @@ function confirmarEnviarVisitaWhatsapp(){
   if(!e) return;
   var telWa = telefoneParaWhatsapp(e.responsavel && e.responsavel.tel);
   if(!telWa){ alert('Esta edificação não tem telefone cadastrado.'); return; }
-  var texto = montarMensagemConfirmarVisita(e, v, data, periodo);
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
-  v.confirmacaoVisita = {data: data, periodo: periodo, enviadoEm: new Date().toISOString()};
-  saveDB(db);
-  document.getElementById('modalConfirmarVisita').style.display='none';
-  renderVistorias();
+  var texto = montarMensagemConfirmarVisita(e, v, data, periodo), vid = v.id;
+  waEditarEEnviar({edifId:e.id, tipo:'Confirmação de data da vistoria', texto:texto, aoEnviar:function(){
+    var db2 = loadDB(), v2 = db2.vistorias.find(function(x){return x.id===vid;});
+    if(v2){ v2.confirmacaoVisita = {data: data, periodo: periodo, enviadoEm: new Date().toISOString()}; saveDB(db2); }
+    document.getElementById('modalConfirmarVisita').style.display='none';
+    renderVistorias();
+  }});
 }
 
 // Modelo pra quando ainda não está agendada (pergunta o melhor dia/período)
@@ -6386,7 +6390,7 @@ function enviarMensagemGenericaEdificacao(edifId){
     .replace(/{OBM}/g, obm.nome||'')
     .replace(/{NOME}/g, e.nome||'')
     .replace(/(RE)?\{RE\}/g, reMsg(e.re));
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
+  waEditarEEnviar({edifId:e.id, tipo:'Mensagem avulsa', texto:texto});
 }
 
 function carregarModeloAvisoHabiteSe(){
@@ -6446,12 +6450,13 @@ function enviarResultadoVistoriaWhatsapp(vistId){
     var ok = confirm('Esta mensagem já foi enviada em '+new Date(v.resultadoEnviadoEm).toLocaleString('pt-BR')+'. Enviar de novo mesmo assim?');
     if(!ok) return;
   }
-  var texto = montarMensagemResultadoVistoria(e, v);
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
-  v.resultadoEnviadoEm = new Date().toISOString();
-  saveDB(db);
-  renderVistorias();
-  if(document.getElementById('esciLista') && document.getElementById('v-esci') && document.getElementById('v-esci').classList.contains('on')) renderESCI();
+  var texto = montarMensagemResultadoVistoria(e, v), vid2 = v.id;
+  waEditarEEnviar({edifId:e.id, tipo:'Resultado da vistoria', texto:texto, aoEnviar:function(){
+    var db2 = loadDB(), v2 = db2.vistorias.find(function(x){return x.id===vid2;});
+    if(v2){ v2.resultadoEnviadoEm = new Date().toISOString(); saveDB(db2); }
+    renderVistorias();
+    if(document.getElementById('esciLista') && document.getElementById('v-esci') && document.getElementById('v-esci').classList.contains('on')) renderESCI();
+  }});
 }
 function renderBotaoResultadoWhatsapp(v){
   if(v.resultadoEnviadoEm){
@@ -6479,12 +6484,12 @@ function enviarAvisoHabiteSe(edifId){
     var ok = confirm('Este aviso já foi enviado em '+new Date(jaEnviado).toLocaleString('pt-BR')+'. Enviar de novo mesmo assim?');
     if(!ok) return;
   }
-  var texto = montarMensagemAvisoHabiteSe(e);
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
-  e.habiteSe = e.habiteSe || {};
-  e.habiteSe.avisoEnviadoEm = new Date().toISOString();
-  saveDB(db);
-  atualizarCamposHS();
+  var texto = montarMensagemAvisoHabiteSe(e), eid3 = e.id;
+  waEditarEEnviar({edifId:e.id, tipo:'Aviso: necessidade de Habite-se', texto:texto, aoEnviar:function(){
+    var db2 = loadDB(), e2 = db2.edificacoes.find(function(x){return x.id===eid3;});
+    if(e2){ e2.habiteSe = e2.habiteSe || {}; e2.habiteSe.avisoEnviadoEm = new Date().toISOString(); saveDB(db2); }
+    atualizarCamposHS();
+  }});
 }
 
 // Mensagem pra edificação sem Funcionamento cadastrado — mesmo padrão do Habite-se
@@ -6522,12 +6527,12 @@ function enviarAvisoFuncionamento(edifId){
     var ok = confirm('Este aviso já foi enviado em '+new Date(jaEnviado).toLocaleString('pt-BR')+'. Enviar de novo mesmo assim?');
     if(!ok) return;
   }
-  var texto = montarMensagemAvisoFuncNecessidade(e);
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
-  e.vigenciaFuncionamento = e.vigenciaFuncionamento || {};
-  e.vigenciaFuncionamento.avisoEnviadoEm = new Date().toISOString();
-  saveDB(db);
-  atualizarCamposHS();
+  var texto = montarMensagemAvisoFuncNecessidade(e), eid4 = e.id;
+  waEditarEEnviar({edifId:e.id, tipo:'Aviso: necessidade de Funcionamento', texto:texto, aoEnviar:function(){
+    var db2 = loadDB(), e2 = db2.edificacoes.find(function(x){return x.id===eid4;});
+    if(e2){ e2.vigenciaFuncionamento = e2.vigenciaFuncionamento || {}; e2.vigenciaFuncionamento.avisoEnviadoEm = new Date().toISOString(); saveDB(db2); }
+    atualizarCamposHS();
+  }});
 }
 
 function montarMensagemAvisoMulta(e, m){
@@ -6556,11 +6561,12 @@ function enviarAvisoMulta(edifId, multaId){
     var ok = confirm('Este aviso já foi enviado em '+new Date(m.avisoEnviadoEm).toLocaleString('pt-BR')+'. Enviar de novo mesmo assim?');
     if(!ok) return;
   }
-  var texto = montarMensagemAvisoMulta(e, m);
-  window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
-  m.avisoEnviadoEm = new Date().toISOString();
-  saveDB(db);
-  renderMultas();
+  var texto = montarMensagemAvisoMulta(e, m), eid5 = e.id, mid5 = m.id;
+  waEditarEEnviar({edifId:e.id, tipo:'Aviso: AF/multa registrada', texto:texto, aoEnviar:function(){
+    var db2 = loadDB(), e2 = db2.edificacoes.find(function(x){return x.id===eid5;}), m2 = e2 && (e2.cartorio||[]).find(function(x){return x.id===mid5;});
+    if(m2){ m2.avisoEnviadoEm = new Date().toISOString(); saveDB(db2); }
+    renderMultas();
+  }});
 }
 
 function salvarDadosObm(){
@@ -6718,6 +6724,7 @@ function calcularTarefasAvisos(){
 
 function renderAvisos(){
   try{ renderCampanhas(); }catch(errCamp){ console.error(errCamp); }
+  try{ waRenderHistoricoBox(); }catch(errWa){ console.error(errWa); }
   document.getElementById('avisoModelo').value = carregarModeloAviso();
   document.getElementById('avisoModeloPos').value = carregarModeloAvisoPos();
   document.getElementById('avisoModeloHabiteSe').value = carregarModeloAvisoHabiteSe();
@@ -6819,6 +6826,7 @@ function enviarAvisoWhatsapp(chave){
   var telWa = telefoneParaWhatsapp(e && e.responsavel && e.responsavel.tel);
   if(!telWa){ alert('Esta edificação não tem telefone cadastrado.'); return; }
   window.open('https://wa.me/'+telWa+'?text='+encodeURIComponent(texto), '_blank');
+  try{ var dbR = loadDB(); waRegistrar(dbR, edifId, 'Aviso de vencimento do funcionamento', (document.getElementById(elId)||{}).defaultValue, texto); saveDB(dbR); }catch(_){}
   marcarAvisoEnviado(chave);
 }
 
@@ -11398,6 +11406,7 @@ function campEnviarWa(cid, did){
   if(!tel){ alert('Esta edificação não tem telefone. Preencha o campo Telefone na parada.'); return; }
   var txt = campMontarMensagem(c, d, e);
   window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(txt), '_blank');
+  waRegistrar(db, e.id, 'Campanha: '+c.nome, campMensagemAuto(c, d, e), txt);
   campRegistrarTentativa(db, c, d, 'wa'); saveDB(db); campRender();
 }
 function campJaEnviei(cid, did){
@@ -11820,6 +11829,109 @@ function campCopiarLancar(i){
   var it = (window._esciEsc||[])[i]; if(!it) return;
   var txt = campTextoLancar(it.c, it.d, it.e);
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function(){ prompt('Copie:', txt); }); else prompt('Copie:', txt);
+}
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// EDITAR ANTES DE ENVIAR + HISTÓRICO DE MENSAGENS (Quartel v191)
+// Todo botão que abre o WhatsApp passa por uma janela com o texto pronto: você edita se quiser e só então
+// abre a conversa. O app registra em db.mensagens (por edificação) o texto final, o original quando foi
+// alterado, a data, o tipo e quem preparou. O registro é de "preparada e aberta no WhatsApp": o link wa.me
+// não informa se a pessoa tocou em enviar.
+// ════════════════════════════════════════════════════════════════════════════
+var WA_ST = null;
+function waRegistrar(db, edifId, tipo, original, final){
+  db.mensagens = db.mensagens || [];
+  var ed = original!=null && String(original).trim() !== String(final).trim();
+  var r = {id:novoId('msg'), edificacaoId:edifId, em:new Date().toISOString(), tipo:tipo, texto:final, editada:ed, por:(typeof campOperador==='function'?campOperador():'')};
+  if(ed) r.original = original;
+  db.mensagens.push(r);
+  return r;
+}
+function waGarantirModal(){
+  var m = document.getElementById('waModal');
+  if(m) return m;
+  m = document.createElement('div'); m.id = 'waModal'; m.className = 'modal-overlay'; m.style.cssText = 'display:none;z-index:3000';
+  m.innerHTML = '<div class="modal" style="width:680px"><h3 id="waTitulo" style="margin-top:0">Mensagem</h3><div id="waSub" style="margin-bottom:10px;font-size:13px;color:var(--sub)"></div>'+
+    '<textarea id="waTexto" rows="14" style="width:100%;font-size:13px;padding:10px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--txt)" oninput="waAtualizarAviso()"></textarea>'+
+    '<div id="waAviso" style="min-height:18px;font-size:12px;margin:6px 0 12px"></div>'+
+    '<div class="modal-actions"><button class="btn" onclick="waFechar()">Cancelar</button><button class="btn" onclick="waRestaurar()">↩ Texto original</button><button class="btn" onclick="waCopiar()">📋 Copiar</button><button class="btn primary" onclick="waConfirmarEnvio()">💬 Abrir no WhatsApp e registrar</button></div></div>';
+  document.body.appendChild(m);
+  return m;
+}
+function waEditarEEnviar(o){
+  var db = loadDB(), e = (db.edificacoes||[]).find(function(x){ return x.id===o.edifId; });
+  var tel = telefoneParaWhatsapp(e && e.responsavel && e.responsavel.tel);
+  if(!tel){ alert('Esta edificação não tem telefone cadastrado.'); return; }
+  WA_ST = {o:o, tel:tel};
+  var m = waGarantirModal();
+  document.getElementById('waTitulo').textContent = o.tipo;
+  document.getElementById('waSub').textContent = (e.re||'Sem RE')+' — '+(e.nome||'')+' · '+((e.responsavel&&e.responsavel.nome)||'responsável')+' · '+(e.responsavel.tel||'');
+  document.getElementById('waTexto').value = o.texto;
+  waAtualizarAviso();
+  m.style.display = 'flex';
+}
+function waAtualizarAviso(){
+  if(!WA_ST) return;
+  var ed = document.getElementById('waTexto').value.trim() !== String(WA_ST.o.texto).trim();
+  var el = document.getElementById('waAviso');
+  el.textContent = ed ? '✏️ Texto alterado: a alteração será registrada no histórico desta edificação.' : 'Texto padrão, sem alterações.';
+  el.style.color = ed ? 'var(--amar)' : 'var(--sub)';
+}
+function waRestaurar(){ if(!WA_ST) return; document.getElementById('waTexto').value = WA_ST.o.texto; waAtualizarAviso(); }
+function waFechar(){ var m = document.getElementById('waModal'); if(m) m.style.display = 'none'; WA_ST = null; }
+function waCopiar(){
+  var t = document.getElementById('waTexto').value;
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ document.getElementById('waAviso').textContent = 'Texto copiado.'; }, function(){ prompt('Copie:', t); });
+  else prompt('Copie:', t);
+}
+function waConfirmarEnvio(){
+  if(!WA_ST) return;
+  var o = WA_ST.o, tel = WA_ST.tel, final = document.getElementById('waTexto').value.trim();
+  if(!final){ alert('A mensagem está vazia.'); return; }
+  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(final), '_blank');
+  var db = loadDB(); waRegistrar(db, o.edifId, o.tipo, o.texto, final); saveDB(db);
+  waFechar();
+  if(o.aoEnviar){ try{ o.aoEnviar(final); }catch(err){ console.error(err); } }
+  try{ waRenderHistoricoBox(); }catch(_){}
+}
+
+// ── histórico ───────────────────────────────────────────────────────────────────
+var WA_HIST = {q:'', lim:30};
+function waItemHtml(db, r, comEdif){
+  var e = (db.edificacoes||[]).find(function(x){ return x.id===r.edificacaoId; }) || {};
+  return '<details class="elist-item" style="margin-bottom:6px"><summary style="cursor:pointer"><b>'+campH(r.tipo)+'</b>'+(r.editada?' <span style="color:var(--amar)">✏️ editada</span>':'')+
+    ' <span style="color:var(--sub);font-size:12px">· '+campFmtDataHora(r.em)+(r.por?' · '+campH(r.por):'')+(comEdif?' · '+campH(e.re||'')+' '+campH(e.nome||''):'')+'</span></summary>'+
+    '<div style="font-size:12px;color:var(--sub);margin:8px 0 2px">Texto enviado para o WhatsApp:</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:0;padding:8px;background:var(--card2);border-radius:8px">'+campH(r.texto)+'</pre>'+
+    (r.editada ? '<div style="font-size:12px;color:var(--amar);margin:8px 0 2px">Texto original (antes da alteração):</div><pre style="white-space:pre-wrap;font-family:inherit;font-size:12px;margin:0;padding:8px;background:var(--card2);border-radius:8px">'+campH(r.original||'')+'</pre>' : '')+'</details>';
+}
+function waHistorico(edifId){
+  var db = loadDB(), e = (db.edificacoes||[]).find(function(x){ return x.id===edifId; }); if(!e){ alert('Salve a edificação primeiro.'); return; }
+  var lista = (db.mensagens||[]).filter(function(r){ return r.edificacaoId===edifId; }).sort(function(a, b){ return String(b.em).localeCompare(String(a.em)); });
+  var m = document.getElementById('waHistModal');
+  if(!m){ m = document.createElement('div'); m.id = 'waHistModal'; m.className = 'modal-overlay'; m.style.cssText = 'display:none;z-index:3000'; document.body.appendChild(m); }
+  m.innerHTML = '<div class="modal" style="width:680px;max-height:86vh;overflow:auto"><h3 style="margin-top:0">✉️ Mensagens desta edificação</h3><div style="font-size:13px;color:var(--sub);margin-bottom:10px">'+campH(e.re||'')+' — '+campH(e.nome||'')+'</div>'+
+    (lista.length ? lista.map(function(r){ return waItemHtml(db, r, false); }).join('') : '<div style="color:var(--sub)">Nenhuma mensagem registrada ainda.</div>')+
+    '<div class="modal-actions" style="margin-top:12px"><button class="btn" onclick="document.getElementById(\'waHistModal\').style.display=\'none\'">Fechar</button></div></div>';
+  m.style.display = 'flex';
+}
+function waHistBuscar(v){ WA_HIST.q = v; WA_HIST.lim = 30; waRenderHistoricoBox(); }
+function waHistMais(){ WA_HIST.lim += 30; waRenderHistoricoBox(); }
+function waRenderHistoricoBox(){
+  var box = document.getElementById('waHistBox'); if(!box) return;
+  var db = loadDB(), q = String(WA_HIST.q||'').toLowerCase().trim();
+  var todas = (db.mensagens||[]).slice().sort(function(a, b){ return String(b.em).localeCompare(String(a.em)); });
+  var lista = todas.filter(function(r){
+    if(!q) return true;
+    var e = (db.edificacoes||[]).find(function(x){ return x.id===r.edificacaoId; }) || {};
+    return ((e.nome||'')+' '+(e.re||'')+' '+(r.tipo||'')+' '+(r.texto||'')).toLowerCase().indexOf(q)>=0;
+  });
+  var ativo = document.activeElement && document.activeElement.id==='waHistQ';
+  box.innerHTML = '<details class="card2-box" style="margin-bottom:16px"><summary style="cursor:pointer;font-weight:800;font-size:15px">✉️ Histórico de mensagens ('+todas.length+')</summary>'+
+    '<div class="sub" style="margin:8px 0">Tudo que foi preparado e aberto no WhatsApp, com o texto final e, se houve alteração, o original. Também aparece na ficha de cada edificação.</div>'+
+    '<input type="text" id="waHistQ" placeholder="Buscar por edificação, RE, tipo ou trecho do texto" value="'+campH(WA_HIST.q)+'" onchange="waHistBuscar(this.value)" style="margin-bottom:8px">'+
+    (lista.slice(0, WA_HIST.lim).map(function(r){ return waItemHtml(db, r, true); }).join('') || '<div class="sub">Nenhuma mensagem registrada.</div>')+
+    (lista.length>WA_HIST.lim ? '<button class="btn" style="width:100%" onclick="waHistMais()">Mostrar mais</button>' : '')+'</details>';
 }
 
 </script>
