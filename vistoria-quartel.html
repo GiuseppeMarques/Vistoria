@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v194</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v195</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -1987,6 +1987,7 @@ function renderEdificacoes(){
           ultTxt+ocupLinhaCard(ocupLista(e))+(e.obsCampo ? '<div class="elist-s" style="margin-top:3px;white-space:pre-wrap">📝 '+escHtmlCart(e.obsCampo)+'</div>' : '')+tagNaoCumprida(e)+tagFaltando(e)+
         '</div>'+fotoMiniEdif(dbLista, e)+
       '</div>'+
+      (e.competencia!=='fora' ? '<div style="margin-top:8px">'+dosBotaoHtml(e)+'</div>' : '')+
       '<button class="btn" style="width:100%;margin-top:8px" onclick="event.stopPropagation();verFotoEdif(\''+e.id+'\')">📷 Ver foto</button>'+
       (telWaEdif ? '<button class="btn" style="width:100%;margin-top:8px;background:#25D366;color:#fff" onclick="event.stopPropagation();enviarMensagemGenericaEdificacao(\''+e.id+'\')">💬 Mensagem para o responsável</button>' : '')+
     '</div>';
@@ -3167,7 +3168,7 @@ function abrirFormEdif(id){
   document.getElementById('edifFormTitulo').textContent = e ? 'Editar edificação' : 'Nova edificação';
   document.getElementById('ef-btn-excluir').style.display = e ? 'inline-block' : 'none';
   document.getElementById('ef-btn-mesclar').style.display = e ? 'inline-block' : 'none';
-  document.getElementById('ef-origem').innerHTML = e ? htmlBannerConferir(e, 'conferirEdifQuartel') : '';
+  document.getElementById('ef-origem').innerHTML = e ? (e.competencia!=='fora' ? dosBotaoHtml(e) : '')+htmlBannerConferir(e, 'conferirEdifQuartel') : '';
 
   document.getElementById('ef-re').value = e ? (e.re||'') : '';
   document.getElementById('ef-fora-comp').checked = !!(e && e.competencia==='fora');
@@ -3263,6 +3264,7 @@ var IMP_TIPOS = [
   {ic:'🏷️', t:'CNPJs das edificações', d:'Planilha .xlsx/.csv com CNPJ e razão social.', f:function(){ document.getElementById('cnpjArquivo').click(); }},
   {ic:'📋', t:'AFs e multas (planilha ou PDFs)', d:'Carrega Autos de Fiscalização e multas para o Cartório.', f:function(){ abrirCarregarAF(); }},
   {ic:'📂', t:'Dossiê de notificações (.json)', d:'Levantamento de protocolos, AFs, multas e ciências por edificação.', f:function(){ document.getElementById('importDossieInput').click(); }},
+  {ic:'🧭', t:'Rotas prontas (.json)', d:'Arquivo de rotas (ex.: montado pela sua IA ou por outra pessoa): cria as vistorias com motivo e prazo e as rotas; cria também as edificações que faltarem.', f:function(){ document.getElementById('importDossieInput').click(); }},
   {ic:'🤖', t:'Como montar isso na minha IA', d:'Instruções prontas para copiar e dar à sua IA: de onde tirar os dados no BI e o formato do arquivo de dossiê.', f:function(){ abrirInstrucoesIA(); }},
   {ic:'🗺️', t:'Mapas (SC .pmtiles ou offline .mvd)', d:'Os arquivos de mapa são importados na aba Mapa.', f:function(){ navTo('mapa'); }}
 ];
@@ -10241,6 +10243,7 @@ function dosBotaoTexto(e){
   if(r.ciencia) partes.push(r.ciencia+' sem ciência');
   if(r.vencidos) partes.push('⚠️ prazo vencido');
   var nc = dosQtdNaoCumpridas(e); if(nc) partes.push('🚫 '+nc+' NÃO cumprida(s)');
+  if(!e.dossie) partes.push('sem levantamento do e-SCI');
   return '📋 Dossiê · '+partes.join(' · ');
 }
 function dosBotaoHtml(e, extraStyle){
@@ -10494,6 +10497,42 @@ function receberDoDriveQuartel(){
     importarArquivo({files:[file], value:'', viaDrive:true});
   }).catch(function(e){ gdriveStatus('⚠️ Não consegui buscar no Drive ('+e.message+').', true); });
 }
+// importação de rotas prontas (.json "rotas-vistoria"): cria edificações que faltam, vistorias (com motivo e prazo) e rotas
+function rotasImportar(pacote){
+  var db = loadDB(), agora = new Date().toISOString();
+  db.vistorias = db.vistorias||[]; db.rotas = db.rotas||[]; db.edificacoes = db.edificacoes||[];
+  var porRe = {}; db.edificacoes.forEach(function(e){ if(e.re) porRe[String(e.re).toUpperCase()] = e; });
+  var nomesExistentes = {}; db.rotas.forEach(function(r){ nomesExistentes[String(r.nome||'').trim().toLowerCase()] = true; });
+  var criadasRotas = 0, puladas = 0, novasEdif = 0, paradas = 0;
+  (pacote.rotas||[]).forEach(function(r){
+    var nome = String(r.nome||'').trim(); if(!nome || !(r.paradas||[]).length) return;
+    if(nomesExistentes[nome.toLowerCase()]){ puladas++; return; }
+    var rotaId = novoId('rot'), vists = [];
+    r.paradas.forEach(function(pr){
+      var re = String(pr.re||'').toUpperCase(), e = porRe[re];
+      if(!e){
+        var d = pr.edif||{};
+        e = {id:novoId('edif'), re:re, nome:d.nome||'(sem nome)', endereco:d.endereco||'', bairro:d.bairro||'', municipio:d.municipio||'', area:d.area||'',
+          responsavel:{nome:'', tel:''}, habiteSe:{}, vigenciaFuncionamento:{}, blocos:[], projetos:[], inquilinos:[], preventivos:{},
+          grauRisco:d.grauRisco||'', origem:'cadastro', criadoEm:agora, atualizadoEm:agora};
+        if(d.lat!=null && d.lng!=null){ e.lat = d.lat; e.lng = d.lng; e.locOrigem = 'importado'; }
+        db.edificacoes.push(e); porRe[re] = e; novasEdif++;
+      }
+      var v = {id:novoId('vis'), edificacaoId:e.id, tipo:pr.tipo||'ex-oficio', motivo:pr.motivo||'', prazoLimite:pr.prazoLimite||'', checklist:{}, situacaoHS:'', obs:'',
+        concluida:false, concluidaEm:null, trajetoriaId:null, rotaId:rotaId, criadoEm:agora, atualizadoEm:agora, criadaPelaRota:true,
+        cartorioSubtipo:null, cienciaDe:null, afSistemas:[], cienciaItemId:null};
+      db.vistorias.push(v); vists.push(v); paradas++;
+    });
+    var ids = vists.map(function(v){ return v.id; }), dist = 0, ordenada = false;
+    try{ var ot = otimizarOrdemRota(db, vists); ids = ot.ids; dist = ot.dist; ordenada = true; }catch(err){}
+    db.rotas.push({id:rotaId, nome:nome, data:'', vistorias:ids, distanciaEstimadaKm:dist, ordemOtimizada:ordenada, atualizadoEm:agora, modelo:'avulsa'});
+    criadasRotas++;
+  });
+  saveDB(db);
+  if(typeof renderRotas==='function') renderRotas();
+  if(typeof renderEdificacoes==='function') renderEdificacoes();
+  alert('✅ Rotas importadas: '+criadasRotas+' rota(s), '+paradas+' parada(s).'+(novasEdif?'\n🏢 '+novasEdif+' edificação(ões) nova(s) criada(s) a partir do arquivo.':'')+(puladas?'\n↪️ '+puladas+' rota(s) já existiam com o mesmo nome e foram puladas.':''));
+}
 function importarArquivo(input){
   var file = input.files && input.files[0];
   if(!file) return;
@@ -10503,6 +10542,7 @@ function importarArquivo(input){
     try{ pacote = JSON.parse(e.target.result); }
     catch(err){ alert('Arquivo inválido ou corrompido.'); return; }
     if(pacote.tipo==='dossie-notificacoes'){ dossieImportar(pacote, input); return; }
+    if(pacote.tipo==='rotas-vistoria'){ rotasImportar(pacote); try{ input.value=''; }catch(x){} return; }
 
     migrarFotosLista([].concat(pacote.edificacoes||[], pacote.pontos||[]), function(){
     try{
