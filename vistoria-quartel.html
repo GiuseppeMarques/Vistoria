@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v200</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v201</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -7106,6 +7106,8 @@ function renderCicloRelatorio(){
   selA.value = cicloFAno; selM.value = cicloFMes; selM.disabled = (cicloFAno==='vencidos' || cicloFAno==='sem');
   var hojeD = new Date(); hojeD.setHours(0,0,0,0);
   var filtroAtivo = !!(cicloFAno || cicloFMes);
+  var MESES_N = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var rotuloFiltro = cicloFAno==='vencidos' ? 'já vencidos' : (cicloFAno==='sem' ? 'sem vencimento' : ((cicloFMes!=='' ? MESES_N[Number(cicloFMes)] : 'todos os meses')+(cicloFAno ? ' de '+cicloFAno : '')));
   var passaVenc = function(x){
     if(!filtroAtivo) return true;
     if(cicloFAno==='sem') return !x.venc;
@@ -7166,15 +7168,15 @@ function renderCicloRelatorio(){
     var porAno = g.anual ? '<div style="font-size:12px;color:var(--sub);margin-top:4px">'+anos.map(function(a){ var n = g.itens.filter(function(x){return x.anos.indexOf(a)>=0;}).length; return a+': '+n+'/'+g.itens.length; }).join(' · ')+'</div>' : '';
     var k = 'g'+g.r;
     h += '<details '+((cicloAberto[k]||(filtroAtivo&&falt.length))?'open':'')+' ontoggle="cicloAb(\''+k+'\',this.open)" style="margin-bottom:8px;background:var(--card2);border-radius:12px;padding:10px 14px">'+
-      '<summary style="cursor:pointer;list-style:none"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+titulo+'</b><span style="font-size:13px"><span style="color:var(--verde)">'+g.feitas+' feitas</span> · <b style="color:'+(g.itens.length-g.feitas?'var(--red2)':'var(--verde)')+'">'+(g.itens.length-g.feitas)+' faltam</b> · '+g.itens.length+' no total'+(filtroAtivo?' · <b>no filtro: '+falt.length+' faltam</b>':'')+'</span></div>'+
+      '<summary style="cursor:pointer;list-style:none"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+titulo+'</b><span style="font-size:13px"><span style="color:var(--verde)">'+g.feitas+' feitas</span> · <b style="color:'+(g.itens.length-g.feitas?'var(--red2)':'var(--verde)')+'">'+(g.itens.length-g.feitas)+' faltam</b> · '+g.itens.length+' no total'+'</span></div>'+(filtroAtivo ? '<div style="font-size:13px;margin-top:4px">Filtro <b>'+rotuloFiltro+'</b>: <span style="color:var(--verde)">✅ '+fei.length+' feitas</span> · <b style="color:'+(falt.length?'var(--red2)':'var(--verde)')+'">⬜ '+falt.length+' faltam</b> · '+(fei.length+falt.length)+' no total</div>'+cicloBarra((fei.length+falt.length)?Math.round(fei.length/(fei.length+falt.length)*100):0,'var(--verde)') : '')+
       '<div style="font-size:12px;color:var(--sub)">'+regra+'</div>'+cicloBarra(pc,cor)+porAno+'</summary>'+
       '<div style="padding-top:8px">'+
       (falt.length ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><b style="font-size:13px">⬜ Faltam ('+falt.length+')</b><button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="cicloMarcarLote(\''+falt.map(function(x){return x.e.id;}).join(',')+'\',true)">Marcar todas que faltam</button></div>'+arvore(falt,k+'f',true) : '<div class="sub">🎉 Nada falta neste conjunto'+(busca?' com esse filtro':'')+'.</div>')+
-      (fei.length ? '<details style="margin-top:8px" '+(cicloAberto[k+'ok']?'open':'')+' ontoggle="cicloAb(\''+k+'ok\',this.open)"><summary style="cursor:pointer;font-weight:600;font-size:13px">✅ Já feitas ('+fei.length+')</summary>'+arvore(fei,k+'k',false)+'</details>' : '')+
+      (fei.length ? '<details style="margin-top:8px" '+((cicloAberto[k+'ok']||filtroAtivo)?'open':'')+' ontoggle="cicloAb(\''+k+'ok\',this.open)"><summary style="cursor:pointer;font-weight:600;font-size:13px">✅ Já feitas ('+fei.length+')</summary>'+arvore(fei,k+'k',false)+'</details>' : '')+
       '</div></details>';
   });
-  var nFil = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return !x.ok && buscaOk(x);}).length; },0);
-  document.getElementById('cicloFInfo').innerHTML = filtroAtivo ? 'No filtro faltam <b>'+nFil+'</b> edificação(ões) (somando todos os riscos). <a href="#" onclick="cicloFAno=\'\';cicloFMes=\'\';renderCicloRelatorio();return false">limpar filtro</a>' : '';
+  var nFil = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return !x.ok && buscaOk(x);}).length; },0), nFei = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return x.ok && buscaOk(x);}).length; },0);
+  document.getElementById('cicloFInfo').innerHTML = filtroAtivo ? '<span style="font-size:13px">Filtro <b>'+rotuloFiltro+'</b>, todos os riscos: <b style="color:var(--verde)">'+nFei+' feitas</b> · <b style="color:var(--red2)">'+nFil+' faltam</b> · '+(nFei+nFil)+' no total.</span> <a href="#" onclick="cicloFAno=\'\';cicloFMes=\'\';renderCicloRelatorio();return false">limpar filtro</a>' : '';
   document.getElementById('cicloRiscos').innerHTML = '';
   document.getElementById('cicloAbas').innerHTML = '';
   document.getElementById('cicloLista').innerHTML = h || '<div class="sub">Nenhuma edificação.</div>';
