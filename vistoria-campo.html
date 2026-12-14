@@ -243,7 +243,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v140</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v141</div>
   </header>
 
   <main>
@@ -7294,7 +7294,7 @@ function navPainelEl(){
   if(!el){
     var w = document.getElementById('mapWrap'); if(!w) return null;
     el = document.createElement('div'); el.id = 'navPainel';
-    el.style.cssText = 'position:absolute;left:10px;right:72px;bottom:12px;z-index:650;background:rgba(18,18,22,.95);color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.5)';
+    el.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:650;display:flex;align-items:center;gap:8px;background:rgba(18,18,22,.55);color:#fff;border-radius:26px;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.4)';
     w.appendChild(el);
   }
   return el;
@@ -7326,13 +7326,15 @@ function navPainel(){
     if(pm){ var d = NAV.cum[pm.k] - NAV.cum[NAV.prog]; seta = pm.seta; titulo = pm.texto.charAt(0).toUpperCase()+pm.texto.slice(1); sub = 'em '+navFmtDist(d); }
     else { seta = '⬆️'; titulo = 'Siga em frente'; sub = 'até o destino, '+navFmtDist(rest); }
   }
-  var linha2 = NAV.chegou ? (temProx ? '<button type="button" class="btn primary" style="width:100%;margin-top:8px" onclick="navProxima()">➡️ Próxima parada</button>' : '')
-    : '<div style="font-size:11px;opacity:.8;margin-top:6px">Restam '+navFmtDist(rest)+rot+' · cerca de '+tempo+' min · '+escHtmlNav(NAV.destNome)+(NAV.fila.length>1 ? ' ('+(NAV.idx+1)+'/'+NAV.fila.length+')' : '')+'</div>';
-  el.innerHTML = '<div style="display:flex;align-items:center;gap:10px"><div style="font-size:32px;line-height:1;min-width:42px;text-align:center">'+seta+'</div>'+
-    '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">'+escHtmlNav(titulo)+'</div><div style="font-size:13px;opacity:.9">'+escHtmlNav(sub)+'</div></div>'+
-    btnVoz+btnPular+btnParar+'</div>'+linha2+
-    (window.speechSynthesis ? '' : '<div style="font-size:11px;color:#ffb340;margin-top:4px">Este aparelho não tem voz: só avisos na tela.</div>');
-  if(wrapN) wrapN.style.setProperty('--hudh', (el.offsetHeight+8)+'px');
+  // só ícones, sem texto: a linha no mapa e a voz indicam o caminho
+  var ic = 'width:44px;height:44px;padding:0;font-size:20px;border-radius:50%';
+  var btnVoz2 = '<button type="button" class="btn" style="'+ic+'" onclick="navAlternarVoz()" title="Ligar ou desligar a voz">'+(NAV.voz ? '🔊' : '🔇')+'</button>';
+  var btnPular2 = (temProx && !NAV.chegou) ? '<button type="button" class="btn" style="'+ic+'" onclick="navProxima()" title="Pular esta parada">⏭️</button>' : '';
+  var btnProx = (NAV.chegou && temProx) ? '<button type="button" class="btn primary" style="'+ic+'" onclick="navProxima()" title="Próxima parada">➡️</button>' : '';
+  var btnParar2 = '<button type="button" class="btn stop" style="'+ic+'" onclick="navParar()" title="Encerrar a navegação">⏹</button>';
+  var indic = (NAV.chegou ? '<span style="font-size:24px;padding:0 4px">🏁</span>' : ((!NAV.calculado || !NAV.ultimaPos || !NAV.P) ? '<span style="font-size:26px;line-height:1;padding:0 6px" title="'+escHtmlNav(titulo)+'">'+seta+'</span>' : ''));
+  el.innerHTML = indic+btnVoz2+btnPular2+btnProx+btnParar2;
+  if(wrapN) wrapN.style.setProperty('--hudh','0px');
 }
 function escHtmlNav(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
