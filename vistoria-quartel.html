@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v201</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v202</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -7135,12 +7135,14 @@ function renderCicloRelatorio(){
   }).filter(function(g){ return g.itens.length; });
   var buscaOk = function(x){ if(!passaVenc(x)) return false; if(!busca) return true; var e = x.e; return (e.re||'').toLowerCase().indexOf(busca)>=0 || (e.nome||'').toLowerCase().indexOf(busca)>=0 || (e.bairro||'').toLowerCase().indexOf(busca)>=0 || (e.municipio||'').toLowerCase().indexOf(busca)>=0; };
   function linhaEdif(x, comCheck){
-    var e = x.e;
-    return '<label style="display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--border);font-size:13px;cursor:'+(comCheck?'pointer':'default')+'">'+
-      (comCheck ? '<input type="checkbox" '+(cicloSel[e.id]?'checked':'')+' onchange="cicloMarcar(\''+e.id+'\',this.checked)" style="width:auto;margin:0">' : '')+
-      '<span style="min-width:0">'+(e.re||'Sem RE')+' · '+(e.nome||'Sem nome')+(x.venc?' <span style="color:'+(x.venc<hojeD?'var(--red2)':'var(--sub)')+'">· F '+(x.venc<hojeD?'venceu ':'vence ')+('0'+(x.venc.getMonth()+1)).slice(-2)+'/'+x.venc.getFullYear()+'</span>':' <span style="color:var(--sub)">· sem vencimento</span>')+(x.anos.length?' <span style="color:var(--verde)">✅ '+x.anos.join(', ')+'</span>':'')+'</span></label>';
+    var e = x.e, mostraCk = comCheck && !x.ok;
+    return '<label style="display:flex;gap:8px;align-items:center;padding:4px 6px;border-bottom:1px solid var(--border);font-size:13px;border-left:3px solid '+(x.ok?'var(--verde)':'var(--red2)')+';margin:2px 0;cursor:'+(mostraCk?'pointer':'default')+'">'+
+      (mostraCk ? '<input type="checkbox" '+(cicloSel[e.id]?'checked':'')+' onchange="cicloMarcar(\''+e.id+'\',this.checked)" style="width:auto;margin:0">' : '<span style="width:16px;text-align:center">'+(x.ok?'✅':'')+'</span>')+
+      '<span style="min-width:0"><b style="color:'+(x.ok?'var(--verde)':'var(--red2)')+'">'+(x.ok?'FEITA':'FALTA')+'</b> · '+(e.re||'Sem RE')+' · '+(e.nome||'Sem nome')+
+      (x.venc?' <span style="color:'+(x.venc<hojeD?'var(--red2)':'var(--sub)')+'">· F '+(x.venc<hojeD?'venceu ':'vence ')+('0'+(x.venc.getMonth()+1)).slice(-2)+'/'+x.venc.getFullYear()+'</span>':' <span style="color:var(--sub)">· sem vencimento</span>')+
+      (x.anos.length?' <span style="color:var(--verde)">· vistoriada em '+x.anos.join(', ')+'</span>':'')+'</span></label>';
   }
-  function arvore(itens, chave, comCheck){
+  function arvore(itens, chave, comCheck, misto){
     var gm = {};
     itens.forEach(function(x){ var m = x.e.municipio||'Sem município', b = x.e.bairro||'Sem bairro'; ((gm[m]=gm[m]||{})[b]=gm[m][b]||[]).push(x); });
     var out = '';
@@ -7149,10 +7151,10 @@ function renderCicloRelatorio(){
       var km = chave+'|'+m;
       out += '<details '+(cicloAberto[km]?'open':'')+' ontoggle="cicloAb(\''+km.replace(/'/g,"\\'")+'\',this.open)" style="margin:4px 0"><summary style="cursor:pointer;font-weight:600;padding:3px 0">'+m+' <span style="font-weight:400;color:var(--sub)">· '+nm+'</span></summary><div style="padding-left:10px">';
       Object.keys(bs).sort().forEach(function(b){
-        var it = bs[b].sort(function(a,z){ var da = a.venc?a.venc.getTime():9e15, dz = z.venc?z.venc.getTime():9e15; return (da-dz) || String(a.e.endereco||'').localeCompare(String(z.e.endereco||'')); });
-        var kb = km+'|'+b, todos = comCheck && it.every(function(x){return cicloSel[x.e.id];});
-        out += '<details '+(cicloAberto[kb]?'open':'')+' ontoggle="cicloAb(\''+kb.replace(/'/g,"\\'")+'\',this.open)" style="margin:2px 0"><summary style="cursor:pointer;padding:3px 0">'+b+' <span style="color:var(--sub)">· '+it.length+'</span></summary><div style="padding:2px 0 4px 10px">'+
-          (comCheck ? '<label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub);padding:2px 0"><input type="checkbox" '+(todos?'checked':'')+' onchange="cicloMarcarLote(\''+it.map(function(x){return x.e.id;}).join(',')+'\',this.checked)" style="width:auto;margin:0"> marcar todas deste bairro</label>' : '')+
+        var it = bs[b].sort(function(a,z){ if(misto && a.ok!==z.ok) return a.ok?1:-1; var da = a.venc?a.venc.getTime():9e15, dz = z.venc?z.venc.getTime():9e15; return (da-dz) || String(a.e.endereco||'').localeCompare(String(z.e.endereco||'')); });
+        var kb = km+'|'+b, itF = it.filter(function(x){return !x.ok;}), nOk = it.length-itF.length, todos = comCheck && itF.length && itF.every(function(x){return cicloSel[x.e.id];});
+        out += '<details '+(cicloAberto[kb]?'open':'')+' ontoggle="cicloAb(\''+kb.replace(/'/g,"\\'")+'\',this.open)" style="margin:2px 0"><summary style="cursor:pointer;padding:3px 0">'+b+' <span style="color:var(--sub)">· '+(misto ? '<span style="color:var(--verde)">'+nOk+' feitas</span> · <span style="color:var(--red2)">'+itF.length+' faltam</span>' : it.length)+'</span></summary><div style="padding:2px 0 4px 10px">'+
+          (comCheck && itF.length ? '<label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub);padding:2px 0"><input type="checkbox" '+(todos?'checked':'')+' onchange="cicloMarcarLote(\''+itF.map(function(x){return x.e.id;}).join(',')+'\',this.checked)" style="width:auto;margin:0"> marcar todas deste bairro</label>' : '')+
           it.slice(0,300).map(function(x){return linhaEdif(x, comCheck);}).join('')+'</div></details>';
       });
       out += '</div></details>';
@@ -7162,18 +7164,26 @@ function renderCicloRelatorio(){
   var h = '';
   grupos.forEach(function(g){
     var falt = g.itens.filter(function(x){return !x.ok && buscaOk(x);}), fei = g.itens.filter(function(x){return x.ok && buscaOk(x);});
-    var pc = Math.round(g.feitas/g.itens.length*100), cor = pc>=100 ? 'var(--verde)' : (g.anual ? 'var(--red2)' : 'var(--amar)');
+    var escopo = filtroAtivo || busca;
+    if(escopo && !falt.length && !fei.length) return;
+    var nTot = escopo ? falt.length+fei.length : g.itens.length, nFei = escopo ? fei.length : g.feitas, nFalt = nTot-nFei;
+    var pc = nTot ? Math.round(nFei/nTot*100) : 0, cor = pc>=100 ? 'var(--verde)' : (g.anual ? 'var(--red2)' : 'var(--amar)');
     var titulo = g.r ? 'Risco '+g.r : 'Sem risco informado';
-    var regra = g.anual ? 'todo ano · faltam em '+anoRef : 'ciclo de '+c.dur+' anos ('+c.ini+'–'+fim+')';
-    var porAno = g.anual ? '<div style="font-size:12px;color:var(--sub);margin-top:4px">'+anos.map(function(a){ var n = g.itens.filter(function(x){return x.anos.indexOf(a)>=0;}).length; return a+': '+n+'/'+g.itens.length; }).join(' · ')+'</div>' : '';
+    var regra = (g.anual ? 'todo ano · feita = vistoriada em '+anoRef : 'ciclo de '+c.dur+' anos ('+c.ini+'–'+fim+')')+(filtroAtivo ? ' · filtro: vencimento '+rotuloFiltro : '');
+    var porAno = (g.anual && !filtroAtivo) ? '<div style="font-size:12px;color:var(--sub);margin-top:4px">'+anos.map(function(a){ var n = g.itens.filter(function(x){return x.anos.indexOf(a)>=0;}).length; return a+': '+n+'/'+g.itens.length; }).join(' · ')+'</div>' : '';
     var k = 'g'+g.r;
-    h += '<details '+((cicloAberto[k]||(filtroAtivo&&falt.length))?'open':'')+' ontoggle="cicloAb(\''+k+'\',this.open)" style="margin-bottom:8px;background:var(--card2);border-radius:12px;padding:10px 14px">'+
-      '<summary style="cursor:pointer;list-style:none"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+titulo+'</b><span style="font-size:13px"><span style="color:var(--verde)">'+g.feitas+' feitas</span> · <b style="color:'+(g.itens.length-g.feitas?'var(--red2)':'var(--verde)')+'">'+(g.itens.length-g.feitas)+' faltam</b> · '+g.itens.length+' no total'+'</span></div>'+(filtroAtivo ? '<div style="font-size:13px;margin-top:4px">Filtro <b>'+rotuloFiltro+'</b>: <span style="color:var(--verde)">✅ '+fei.length+' feitas</span> · <b style="color:'+(falt.length?'var(--red2)':'var(--verde)')+'">⬜ '+falt.length+' faltam</b> · '+(fei.length+falt.length)+' no total</div>'+cicloBarra((fei.length+falt.length)?Math.round(fei.length/(fei.length+falt.length)*100):0,'var(--verde)') : '')+
+    var conteudo;
+    if(filtroAtivo){
+      conteudo = (falt.length ? '<div style="display:flex;justify-content:flex-end;margin-bottom:4px"><button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="cicloMarcarLote(\''+falt.map(function(x){return x.e.id;}).join(',')+'\',true)">Marcar todas que faltam ('+falt.length+')</button></div>' : '')+
+        arvore(falt.concat(fei), k+'m', true, true);
+    } else {
+      conteudo = (falt.length ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><b style="font-size:13px">⬜ Faltam ('+falt.length+')</b><button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="cicloMarcarLote(\''+falt.map(function(x){return x.e.id;}).join(',')+'\',true)">Marcar todas que faltam</button></div>'+arvore(falt,k+'f',true) : '<div class="sub">🎉 Nada falta neste conjunto'+(busca?' com esse filtro':'')+'.</div>')+
+        (fei.length ? '<details style="margin-top:8px" '+(cicloAberto[k+'ok']?'open':'')+' ontoggle="cicloAb(\''+k+'ok\',this.open)"><summary style="cursor:pointer;font-weight:600;font-size:13px">✅ Já feitas ('+fei.length+')</summary>'+arvore(fei,k+'k',false)+'</details>' : '');
+    }
+    h += '<details '+((cicloAberto[k]||filtroAtivo)?'open':'')+' ontoggle="cicloAb(\''+k+'\',this.open)" style="margin-bottom:8px;background:var(--card2);border-radius:12px;padding:10px 14px">'+
+      '<summary style="cursor:pointer;list-style:none"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+titulo+'</b><span style="font-size:13px"><span style="color:var(--verde)">'+nFei+' feitas</span> · <b style="color:'+(nFalt?'var(--red2)':'var(--verde)')+'">'+nFalt+' faltam</b> · '+nTot+' no total</span></div>'+
       '<div style="font-size:12px;color:var(--sub)">'+regra+'</div>'+cicloBarra(pc,cor)+porAno+'</summary>'+
-      '<div style="padding-top:8px">'+
-      (falt.length ? '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><b style="font-size:13px">⬜ Faltam ('+falt.length+')</b><button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="cicloMarcarLote(\''+falt.map(function(x){return x.e.id;}).join(',')+'\',true)">Marcar todas que faltam</button></div>'+arvore(falt,k+'f',true) : '<div class="sub">🎉 Nada falta neste conjunto'+(busca?' com esse filtro':'')+'.</div>')+
-      (fei.length ? '<details style="margin-top:8px" '+((cicloAberto[k+'ok']||filtroAtivo)?'open':'')+' ontoggle="cicloAb(\''+k+'ok\',this.open)"><summary style="cursor:pointer;font-weight:600;font-size:13px">✅ Já feitas ('+fei.length+')</summary>'+arvore(fei,k+'k',false)+'</details>' : '')+
-      '</div></details>';
+      '<div style="padding-top:8px">'+conteudo+'</div></details>';
   });
   var nFil = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return !x.ok && buscaOk(x);}).length; },0), nFei = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return x.ok && buscaOk(x);}).length; },0);
   document.getElementById('cicloFInfo').innerHTML = filtroAtivo ? '<span style="font-size:13px">Filtro <b>'+rotuloFiltro+'</b>, todos os riscos: <b style="color:var(--verde)">'+nFei+' feitas</b> · <b style="color:var(--red2)">'+nFil+' faltam</b> · '+(nFei+nFil)+' no total.</span> <a href="#" onclick="cicloFAno=\'\';cicloFMes=\'\';renderCicloRelatorio();return false">limpar filtro</a>' : '';
