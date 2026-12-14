@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v195</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v196</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -7912,6 +7912,7 @@ function renderCalendarioRotas(){
   var el = document.getElementById('calRotas');
   if(!el) return;
   var db = loadDB();
+  try{ if(dosEspelharTodos(db)) saveDB(db); }catch(_){}   // preenche o vencimento do F a partir do dossiê, se faltar
   var g = calAgrupar(db);
   var nSel = Object.keys(calSel).length;
   var h = '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">'+
@@ -10173,9 +10174,24 @@ function dosEspelhar(e, limpar){
   d.espelhado = true;
   return mudou;
 }
+// vencimento do funcionamento a partir do levantamento do e-SCI/BI (blocos vencem na mesma data): preenche só se o cadastro estiver vazio
+function dosAplicarVigencia(e){
+  if(!e || !e.dossie) return false;
+  var vf = e.vigenciaFuncionamento = e.vigenciaFuncionamento || {};
+  if(vf.vencimento) return false;
+  var f = e.dossie.funcionamento || {}, cand = [];
+  (f.blocos||[]).forEach(function(b){ if(b && b.validade) cand.push(b.validade); });
+  if(f.vigencia) cand.push(f.vigencia);
+  var melhor = null, txt = '';
+  cand.forEach(function(t){ var d = parseDataBR(t); if(d && (!melhor || d<melhor)){ melhor = d; txt = t; } });
+  if(!melhor) return false;
+  vf.vencimento = txt; vf.situacao = vf.situacao && vf.situacao!=='nao_possui' ? vf.situacao : 'possui';
+  var pu = f.ultimo && f.ultimo.p; if(pu && !vf.protocolo) vf.protocolo = pu;
+  return true;
+}
 function dosEspelharTodos(db){
   var mudou = false;
-  (db.edificacoes||[]).forEach(function(e){ if(e.dossie && !e.dossie.espelhado){ if(dosEspelhar(e, false)) mudou = true; else e.dossie.espelhado = true; } });
+  (db.edificacoes||[]).forEach(function(e){ if(e.dossie && !e.dossie.espelhado){ if(dosEspelhar(e, false)) mudou = true; else e.dossie.espelhado = true; } if(dosAplicarVigencia(e)) mudou = true; });
   return mudou;
 }
 // baixa (a mesma nos dois lugares)
@@ -10447,7 +10463,7 @@ function dossieImportar(pacote, input){
     }
     // preserva a marcação "pedir ciência" já feita
     var antigos = {}; ((e.cartorio)||[]).forEach(function(m){ if(m.cobrarCiencia) antigos[m.id] = true; });
-    e.dossie = novo; dosEspelhar(e, true);
+    e.dossie = novo; dosEspelhar(e, true); dosAplicarVigencia(e);
     e.atualizadoEm = new Date().toISOString(); n++; itens += (e.cartorio||[]).length-antes;
   });
   saveDB(db);
@@ -10516,6 +10532,7 @@ function rotasImportar(pacote){
           responsavel:{nome:'', tel:''}, habiteSe:{}, vigenciaFuncionamento:{}, blocos:[], projetos:[], inquilinos:[], preventivos:{},
           grauRisco:d.grauRisco||'', origem:'cadastro', criadoEm:agora, atualizadoEm:agora};
         if(d.lat!=null && d.lng!=null){ e.lat = d.lat; e.lng = d.lng; e.locOrigem = 'importado'; }
+        if(d.vencimento){ e.vigenciaFuncionamento = {situacao:'possui', vencimento:d.vencimento}; }
         db.edificacoes.push(e); porRe[re] = e; novasEdif++;
       }
       var v = {id:novoId('vis'), edificacaoId:e.id, tipo:pr.tipo||'ex-oficio', motivo:pr.motivo||'', prazoLimite:pr.prazoLimite||'', checklist:{}, situacaoHS:'', obs:'',
