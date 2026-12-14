@@ -116,6 +116,8 @@
   .meu-seta{position:absolute;inset:0;transform-origin:50% 50%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));}
   @keyframes meuPulso{0%{transform:scale(.55);opacity:.95}100%{transform:scale(1.6);opacity:0}}
   .map-fab.on{background:var(--red2);color:#fff;border-color:var(--red2);}
+  #mapWrap .map-fab{translate:0 calc(-1 * var(--hudh,0px));transition:translate .15s;}
+  #mapMenu{display:none;} #mapMenu.on{display:flex !important;}
   .map-fab{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;
     background:var(--card);border:1px solid var(--border);color:var(--txt);font-size:19px;
     box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:800;}
@@ -241,7 +243,7 @@
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v138</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v139</div>
   </header>
 
   <main>
@@ -249,28 +251,34 @@
     <div class="view" id="v-mapa">
       <div id="mapWrap">
         <div id="map"></div>
-        <div style="position:absolute;top:10px;left:10px;right:10px;z-index:500;display:flex;gap:6px;flex-direction:column">
-          <div id="mapBuscaReRow" style="display:flex;gap:6px">
-            <input type="text" id="mapBuscaRe" placeholder="🔎 Buscar por RE..." style="flex:1;box-shadow:0 2px 8px rgba(0,0,0,.4)" onkeydown="if(event.key==='Enter') buscarEdifNoMapaCampo()">
+        <div id="mapTopo" style="position:absolute;top:8px;left:8px;right:8px;z-index:500;display:flex;gap:6px;flex-direction:column">
+          <div style="display:flex;gap:6px">
+            <select id="mapFiltroRota" style="flex:1;min-width:0;padding:8px 10px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.4)" onchange="setMapFiltroRota(this.value)">
+              <option value="">Todas as edificações</option>
+            </select>
+            <button class="btn" style="width:44px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4)" onclick="toggleBuscaReMapa()" title="Buscar por RE">🔎</button>
+          </div>
+          <div id="mapBuscaReRow" style="display:none;gap:6px">
+            <input type="text" id="mapBuscaRe" placeholder="Buscar por RE..." style="flex:1;box-shadow:0 2px 8px rgba(0,0,0,.4)" onkeydown="if(event.key==='Enter') buscarEdifNoMapaCampo()">
             <button class="btn primary" style="width:auto;padding:0 16px" onclick="buscarEdifNoMapaCampo()">Ir</button>
           </div>
-          <select id="mapFiltroRota" style="box-shadow:0 2px 8px rgba(0,0,0,.4)" onchange="setMapFiltroRota(this.value)">
-            <option value="">Todas as edificações</option>
-          </select>
           <div id="mapTrajBanner"></div>
           <div id="mapFiltroGeoBanner"></div>
-          <div id="mapFiltroReBanner"></div>
         </div>
+        <div id="mapHud" style="position:absolute;left:8px;right:8px;bottom:8px;z-index:600"></div>
         <button class="map-fab" id="btnLocalizacao" onclick="centralizarNaMinhaLocalizacao()">📍</button>
         <button class="map-fab" id="btnBussola" style="bottom:74px" onclick="alternarModoBussola()" title="Modo navegação: gira o mapa pra frente ser pra cima">
           <svg viewBox="0 0 30 30" width="28" height="28" id="roseAgulha" style="transition:none"><circle cx="15" cy="15" r="13" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><path d="M15 3 L20 15 L10 15 Z" fill="#FF453A"/><path d="M15 27 L20 15 L10 15 Z" fill="currentColor" opacity=".8"/></svg>
         </button>
         <button class="map-fab" style="left:14px;right:auto;bottom:74px" onclick="zoomMapaCampo(1)">＋</button>
         <button class="map-fab" style="left:14px;right:auto;bottom:14px" onclick="zoomMapaCampo(-1)">－</button>
-        <button class="map-fab" style="bottom:138px" onclick="abrirCamadas()">🗂️</button>
-        <button class="map-fab" style="bottom:202px" onclick="abrirMapasOffline()">⬇️</button>
-        <button class="map-fab" id="btnFonteMapa" style="bottom:266px" onclick="trocarFonteMapa()">🛰️</button>
-        <button class="map-fab" id="btnAddEdifMapa" style="bottom:330px;background:#0A84FF;color:#fff;font-weight:900" onclick="abrirAdicionarEdifMapa()" title="Adicionar edificação encontrada">➕</button>
+        <button class="map-fab" id="btnMapMais" style="bottom:138px" onclick="toggleMenuMapa()" title="Camadas, mapas offline e fonte do mapa">⚙️</button>
+        <div id="mapMenu" class="map-fab" style="display:none;bottom:138px;right:68px;width:auto;height:46px;border-radius:23px;padding:0 6px;align-items:center;gap:4px">
+          <button class="btn" style="width:42px;height:38px;padding:0;font-size:18px" onclick="toggleMenuMapa();abrirCamadas()" title="Camadas">🗂️</button>
+          <button class="btn" style="width:42px;height:38px;padding:0;font-size:18px" onclick="toggleMenuMapa();abrirMapasOffline()" title="Mapas offline">⬇️</button>
+          <button class="btn" id="btnFonteMapa" style="width:42px;height:38px;padding:0;font-size:18px" onclick="trocarFonteMapa()" title="Trocar fonte do mapa">🛰️</button>
+        </div>
+        <button class="map-fab" id="btnAddEdifMapa" style="bottom:202px;background:#0A84FF;color:#fff;font-weight:900" onclick="abrirAdicionarEdifMapa()" title="Adicionar edificação encontrada">➕</button>
       </div>
     </div>
 
@@ -4709,8 +4717,8 @@ var _bannerTrajCache = null;
 function atualizarBannerTrajMapa(){
   var el = document.getElementById('mapTrajBanner'); if(!el) return;
   var h = '';
-  var estilo = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);';
-  var btn = 'width:auto;padding:7px 12px;font-size:13px;white-space:nowrap';
+  var estilo = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;border-radius:10px;font-size:12px;font-weight:700;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4);';
+  var btn = 'width:auto;padding:5px 10px;font-size:12px;white-space:nowrap';
   if(traj && traj.status==='pausada' && traj.pausadaPorVistoria){
     h = '<div style="'+estilo+'background:#b36b00"><span>⏸ Trajeto pausado</span><button class="btn primary" style="'+btn+'" onclick="retomarTrajMapa()">▶ Retomar trajeto</button></div>';
   } else if(traj && traj.status==='ativa' && traj.indoQuartel){
@@ -5756,28 +5764,30 @@ function escolherAlvoMapa(db){
   }
   return null;
 }
+function toggleBuscaReMapa(){ var r = document.getElementById('mapBuscaReRow'); if(!r) return; var abre = r.style.display==='none'; r.style.display = abre ? 'flex' : 'none'; if(abre){ var i = document.getElementById('mapBuscaRe'); if(i) i.focus(); } }
+function toggleMenuMapa(){ var m = document.getElementById('mapMenu'); if(m) m.classList.toggle('on'); }
+var mapHudAberto = false;
+function toggleHudMapa(){ mapHudAberto = !mapHudAberto; renderMapFiltroReBanner(); }
 function renderMapFiltroReBanner(){
-  var el = document.getElementById('mapFiltroReBanner');
-  var buscaRow = document.getElementById('mapBuscaReRow');
+  var el = document.getElementById('mapHud'), wrap = document.getElementById('mapWrap');
   if(!el) return;
+  if(typeof NAV!=='undefined' && NAV.on){ el.innerHTML=''; if(lyrDirecao) lyrDirecao.clearLayers(); return; } // a navegação no app tem o próprio painel
   if(lyrDirecao) lyrDirecao.clearLayers();
   var db = loadDB();
   var alvo = escolherAlvoMapa(db);
   if(mapFiltroRe && !alvo){ mapFiltroRe = null; }
   if(!alvo){
-    el.innerHTML='';
-    if(buscaRow) buscaRow.style.display='flex';
+    el.innerHTML=''; if(wrap) wrap.style.setProperty('--hudh','0px');
     mapDistanciaAnteriorAlvo = null; mapAlvoBearing = null; mapAlvoIdAnterior = null;
     return;
   }
   var e = alvo.e;
-  if(buscaRow) buscaRow.style.display = alvo.modo==='re' ? 'none' : 'flex';
   if(mapAlvoIdAnterior !== e.id){ mapDistanciaAnteriorAlvo = null; mapAlvoIdAnterior = e.id; }
 
-  var direcaoHtml = '';
+  var viasE = viasDe(e.id), rotuloAlvo = 'a edificação', linhaPrincipal, detalhes = '', setaHtml = '';
   if(meuPosicaoAtual && e.lat && e.lng){
     // guia pelos cruzamentos marcados: a seta e a distância apontam para o próximo ponto; depois, a edificação
-    var viasE = viasDe(e.id), idxVia = viaAvancar(e.id, viasE);
+    var idxVia = viaAvancar(e.id, viasE);
     var temVia = idxVia < viasE.length;
     var tLat = temVia ? viasE[idxVia][0] : e.lat, tLng = temVia ? viasE[idxVia][1] : e.lng;
     var dist = haversineKm(meuPosicaoAtual[0], meuPosicaoAtual[1], tLat, tLng);
@@ -5793,37 +5803,40 @@ function renderMapFiltroReBanner(){
     var rel = headingSuave==null ? bear : ((bear-headingSuave)+360)%360;
     var faltaPts = [meuPosicaoAtual].concat(viasE.slice(idxVia), [[e.lat,e.lng]]);
     var totalKm = kmCaminho(faltaPts), totalTxt = totalKm<1 ? Math.round(totalKm*1000)+' m' : totalKm.toFixed(1)+' km';
-    var rotuloAlvo = temVia ? '📍 Cruzamento '+(idxVia+1)+' de '+viasE.length : 'a edificação';
-    direcaoHtml = '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">'+
-      '<span id="hudSeta" style="display:inline-block;font-size:30px;line-height:1;transform:rotate('+rel.toFixed(1)+'deg)">⬆️</span>'+
-      '<div><div style="font-size:19px;font-weight:800">'+distTxt+' <span style="font-size:12px;font-weight:600;opacity:.9">até '+rotuloAlvo+'</span></div>'+
-      (temVia ? '<div style="font-size:12px;opacity:.95">Pelo trajeto marcado, faltam '+totalTxt+' até a edificação</div>' : '')+
-      '<div style="font-size:11px;opacity:.9">🕑 Última vistoria: '+textoUltimaVistoria(db, e.id, false)+'</div>'+
-      '<div style="font-size:11px;opacity:.9">'+(headingSuave==null ? 'ao '+bearingParaCardinal(bear) : 'a seta aponta '+(temVia?'o próximo cruzamento':'a edificação'))+(aproxHtml?' · '+aproxHtml:'')+'</div></div>'+
-    '</div>';
+    rotuloAlvo = temVia ? 'cruzamento '+(idxVia+1)+'/'+viasE.length : 'a edificação';
+    setaHtml = '<span id="hudSeta" style="display:inline-block;font-size:28px;line-height:1;transform:rotate('+rel.toFixed(1)+'deg)">⬆️</span>';
+    linhaPrincipal = '<span style="font-size:20px;font-weight:800">'+distTxt+'</span> <span style="font-size:12px;opacity:.9">até '+rotuloAlvo+(aproxHtml?' · '+aproxHtml:'')+'</span>';
+    detalhes = (temVia ? '<div>Pelo caminho marcado faltam '+totalTxt+' até a edificação</div>' : '')+
+      '<div>🕑 Última vistoria: '+textoUltimaVistoria(db, e.id, false)+'</div>'+
+      '<div>'+(headingSuave==null ? 'Direção: '+bearingParaCardinal(bear) : 'A seta aponta '+(temVia?'o próximo cruzamento':'a edificação'))+'</div>';
     if(lyrDirecao && map && !viasE.length) L.polyline([meuPosicaoAtual, [e.lat,e.lng]], {color:'#0A84FF', weight:4, dashArray:'6,8'}).addTo(lyrDirecao);
   } else {
     mapAlvoBearing = null;
-    direcaoHtml = '<div class="sub" style="margin-top:4px;color:#fff">Toque em 📍 pra ativar sua localização e ver a direção.</div>';
+    linhaPrincipal = '<span style="font-size:13px">Toque em 📍 para ver a direção e a distância</span>';
+    detalhes = '<div>🕑 Última vistoria: '+textoUltimaVistoria(db, e.id, false)+'</div>';
   }
-
-  var titulo = alvo.modo==='re' ? '🔎 '+(e.re||'Sem RE')+' — '+(e.nome||'')
-    : '🧭 Próxima: '+(e.re||'Sem RE')+' — '+(e.nome||'')+' <span style="opacity:.8">('+alvo.restantes+' restante(s))</span>';
-  var botao = alvo.modo==='re'
-    ? '<button class="btn" style="width:auto;padding:4px 10px;background:rgba(255,255,255,.2);color:#fff" onclick="limparMapFiltroRe()">✕ Limpar</button>'
-    : '<button class="btn" style="width:auto;padding:4px 10px;background:rgba(255,255,255,.2);color:#fff" onclick="abrirCartaoEdificacaoPorId(\''+e.id+'\')">Abrir</button>';
+  var titulo = alvo.modo==='re' ? (e.re||'Sem RE')+' · '+(e.nome||'') : 'Próxima: '+(e.re||'Sem RE')+' · '+(e.nome||'')+' ('+alvo.restantes+' restante'+(alvo.restantes===1?'':'s')+')';
+  var bs = 'width:auto;padding:6px 10px;font-size:12px;background:rgba(255,255,255,.22);color:#fff;border:0;white-space:nowrap';
+  var aberto = mapHudAberto || mapMarcandoVias;
   desenharViasNoMapa(e);
-  el.innerHTML = '<div style="background:var(--red2);color:#fff;padding:8px 12px;border-radius:10px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.4)">'+
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'+
-      '<span>'+titulo+'</span>'+botao+
-    '</div>'+direcaoHtml+viasHtmlHud(e)+
+  el.innerHTML = '<div style="background:var(--red2);color:#fff;padding:8px 10px;border-radius:12px;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.5)">'+
+    '<div style="display:flex;align-items:center;gap:10px">'+setaHtml+
+      '<div style="flex:1;min-width:0"><div>'+linhaPrincipal+'</div><div style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95">'+(alvo.modo==='re'?'🔎 ':'🧭 ')+titulo+'</div></div>'+
+      '<button class="btn" style="'+bs+';flex:0 0 40px;width:40px;padding:6px 0;font-size:14px" onclick="toggleHudMapa()" title="Mais detalhes">'+(aberto?'⌄':'⌃')+'</button>'+
+    '</div>'+
+    '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
+      '<button class="btn" style="'+bs+';flex:1;background:#fff;color:var(--red2);font-weight:800" onclick="'+((alvo.modo!=='re' && mapFiltroRota) ? 'navegarNoAppRota(\''+mapFiltroRota+'\')' : 'navegarNoApp(\''+e.id+'\')')+'">🧭 Navegar no app</button>'+
+      '<button class="btn" style="'+bs+'" onclick="'+(alvo.modo==='re'?'limparMapFiltroRe()':'abrirCartaoEdificacaoPorId(\''+e.id+'\')')+'">'+(alvo.modo==='re'?'✕ Limpar':'Abrir')+'</button>'+
+      '<button class="btn" style="'+bs+(mapMarcandoVias?';background:#fff;color:var(--red2);font-weight:800':'')+'" onclick="toggleMarcarVias()">'+(mapMarcandoVias?'✅ Concluir caminho':'🛣️ Caminho'+(viasE.length?' ('+viasE.length+')':''))+'</button>'+
+    '</div>'+
+    (aberto ? '<div style="font-size:12px;margin-top:8px;opacity:.95;display:flex;flex-direction:column;gap:2px">'+detalhes+'</div><div style="margin-top:6px"><button class="btn" style="'+bs+'" onclick="navegarComVias(\''+e.id+'\')">🗺️ Abrir no Google Maps</button></div>'+viasHtmlHud(e) : '')+
   '</div>';
+  if(wrap) wrap.style.setProperty('--hudh', (el.offsetHeight+4)+'px');
 }
-
 // ════════════════════════════════════════
 // PONTOS DE PASSAGEM (cruzamentos) até a edificação-alvo
-//  Liga "Marcar cruzamentos" e toca no NOSSO mapa (funciona sem internet) onde quer passar, na ordem.
-//  A seta e a distância do aviso passam a guiar de cruzamento em cruzamento até a edificação.
+//  Liga "Traçar caminho" e toca no NOSSO mapa (funciona sem internet) onde quer passar, na ordem.
+//  A seta e a distância do aviso passam a guiar de ponto em ponto até a edificação.
 //  Ficam gravados NA EDIFICAÇÃO (edificacao.vias): valem para as próximas vistorias ali, aparecem no
 //  mapa quando a rota é escolhida, entram no "Navegar rota inteira" e seguem no .vst para o Quartel.
 // ════════════════════════════════════════
@@ -5881,9 +5894,9 @@ function desenharViasNoMapa(e){
 function viasHtmlHud(e){
   var vias = viasDe(e.id), est = 'width:auto;padding:4px 8px;font-size:12px;background:rgba(255,255,255,.2);color:#fff';
   var idx = Math.min(viaProgLer().idx[e.id]||0, vias.length);
-  var dica = mapMarcandoVias ? '<div style="font-size:11px;margin-top:4px;background:rgba(0,0,0,.25);border-radius:6px;padding:4px 6px">Toque no mapa onde quer passar, na ordem (cruzamento 1, 2, 3…). Toque num número para apagá-lo. Funciona sem internet.</div>' : '';
+  var dica = mapMarcandoVias ? '<div style="font-size:11px;margin-top:4px;background:rgba(0,0,0,.25);border-radius:6px;padding:4px 6px">Toque no mapa nos pontos por onde quer passar, na ordem (1, 2, 3…): o app guia você por esse caminho, sem internet. Toque num número para apagá-lo.</div>' : '';
   return '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+
-    '<button class="btn" style="'+est+(mapMarcandoVias?';background:#fff;color:var(--red2);font-weight:800':'')+'" onclick="toggleMarcarVias()">'+(mapMarcandoVias?'✅ Concluir marcação':'📍 Marcar cruzamentos'+(vias.length?' ('+vias.length+')':''))+'</button>'+
+    '<button class="btn" style="'+est+(mapMarcandoVias?';background:#fff;color:var(--red2);font-weight:800':'')+'" onclick="toggleMarcarVias()">'+(mapMarcandoVias?'✅ Concluir caminho':'🛣️ Traçar caminho'+(vias.length?' ('+vias.length+')':''))+'</button>'+
     (vias.length ? '<button class="btn" style="'+est+'" onclick="desfazerUltimaVia(\''+e.id+'\')">↩️ Desfazer</button><button class="btn" style="'+est+'" onclick="limparVias(\''+e.id+'\')">🗑 Limpar</button>' : '')+
     (vias.length && idx < vias.length ? '<button class="btn" style="'+est+'" onclick="pularVia(\''+e.id+'\')">⏭ Pular ponto</button>' : '')+
     (vias.length && idx > 0 ? '<button class="btn" style="'+est+'" onclick="recomecarVias(\''+e.id+'\')">↺ Recomeçar</button>' : '')+
@@ -7286,7 +7299,8 @@ function navPainelEl(){
 }
 function navPainel(){
   var el = document.getElementById('navPainel');
-  if(!NAV.on){ if(el) el.remove(); return; }
+  var wrapN = document.getElementById('mapWrap');
+  if(!NAV.on){ if(el) el.remove(); if(wrapN) wrapN.style.setProperty('--hudh','0px'); try{ renderMapFiltroReBanner(); }catch(e){} return; }
   el = navPainelEl(); if(!el) return;
   var seta = '⬆️', titulo = '', sub = '', rest = navRestante(), tempo = Math.max(1, Math.round(rest/9.7/60));
   var temProx = NAV.fila.length > NAV.idx+1;
@@ -7316,6 +7330,7 @@ function navPainel(){
     '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">'+escHtmlNav(titulo)+'</div><div style="font-size:13px;opacity:.9">'+escHtmlNav(sub)+'</div></div>'+
     btnVoz+btnPular+btnParar+'</div>'+linha2+
     (window.speechSynthesis ? '' : '<div style="font-size:11px;color:#ffb340;margin-top:4px">Este aparelho não tem voz: só avisos na tela.</div>');
+  if(wrapN) wrapN.style.setProperty('--hudh', (el.offsetHeight+8)+'px');
 }
 function escHtmlNav(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
@@ -7356,6 +7371,7 @@ function navegarNoApp(id, fila){
   try{ if(window.speechSynthesis){ window.speechSynthesis.cancel(); } }catch(e){}
   var edAbre = document.getElementById('modalEdif'); if(edAbre) edAbre.style.display = 'none';
   navTo('mapa');
+  try{ renderMapFiltroReBanner(); }catch(e){}
   navRetomar();
 }
 function navegarNoAppRota(rotaId){
@@ -7390,6 +7406,8 @@ function navParar(){
   try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
   navDesenhar(null);
   var el = document.getElementById('navPainel'); if(el) el.remove();
+  var wr = document.getElementById('mapWrap'); if(wr) wr.style.setProperty('--hudh','0px');
+  try{ renderMapFiltroReBanner(); }catch(e){}
 }
 
 </script>
