@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v202</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v203</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -7052,6 +7052,7 @@ function renderRelatorios(){
 
 
 // ═══ Ciclo de vistorias: cobertura do ciclo (padrão 5 anos) e rotina anual de risco 4 e 5 ═══
+var cicloIdsFaltam = [];
 var cicloAba = 'r45', cicloRiscoSel = 0, cicloSel = {}, cicloAberto = {}, cicloFAno = '', cicloFMes = '';
 function cicloFiltroMudou(){ cicloFAno = document.getElementById('cicloFAno').value; cicloFMes = document.getElementById('cicloFMes').value; renderCicloRelatorio(); }
 function cicloCarregar(){
@@ -7182,11 +7183,12 @@ function renderCicloRelatorio(){
     }
     h += '<details '+((cicloAberto[k]||filtroAtivo)?'open':'')+' ontoggle="cicloAb(\''+k+'\',this.open)" style="margin-bottom:8px;background:var(--card2);border-radius:12px;padding:10px 14px">'+
       '<summary style="cursor:pointer;list-style:none"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+titulo+'</b><span style="font-size:13px"><span style="color:var(--verde)">'+nFei+' feitas</span> · <b style="color:'+(nFalt?'var(--red2)':'var(--verde)')+'">'+nFalt+' faltam</b> · '+nTot+' no total</span></div>'+
-      '<div style="font-size:12px;color:var(--sub)">'+regra+'</div>'+cicloBarra(pc,cor)+porAno+'</summary>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-size:12px;color:var(--sub)">'+regra+'</div>'+(falt.length ? '<button class="btn" style="width:auto;padding:4px 10px;font-size:12px" onclick="event.preventDefault();event.stopPropagation();cicloMarcarLote(\''+falt.map(function(x){return x.e.id;}).join(',')+'\',true)">☑ Marcar as '+falt.length+' que faltam</button>' : '')+'</div>'+cicloBarra(pc,cor)+porAno+'</summary>'+
       '<div style="padding-top:8px">'+conteudo+'</div></details>';
   });
+  cicloIdsFaltam = []; grupos.forEach(function(g){ g.itens.forEach(function(x){ if(!x.ok && buscaOk(x)) cicloIdsFaltam.push(x.e.id); }); });
   var nFil = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return !x.ok && buscaOk(x);}).length; },0), nFei = grupos.reduce(function(a,g){ return a+g.itens.filter(function(x){return x.ok && buscaOk(x);}).length; },0);
-  document.getElementById('cicloFInfo').innerHTML = filtroAtivo ? '<span style="font-size:13px">Filtro <b>'+rotuloFiltro+'</b>, todos os riscos: <b style="color:var(--verde)">'+nFei+' feitas</b> · <b style="color:var(--red2)">'+nFil+' faltam</b> · '+(nFei+nFil)+' no total.</span> <a href="#" onclick="cicloFAno=\'\';cicloFMes=\'\';renderCicloRelatorio();return false">limpar filtro</a>' : '';
+  document.getElementById('cicloFInfo').innerHTML = filtroAtivo ? '<span style="font-size:13px">Filtro <b>'+rotuloFiltro+'</b>, todos os riscos: <b style="color:var(--verde)">'+nFei+' feitas</b> · <b style="color:var(--red2)">'+nFil+' faltam</b> · '+(nFei+nFil)+' no total.</span> '+(nFil ? '<button class="btn primary" style="width:auto;padding:5px 12px;font-size:12px;margin-right:8px" onclick="cicloMarcarLote(cicloIdsFaltam.join(\',\'),true)">☑ Marcar todas que faltam no filtro ('+nFil+')</button>' : '')+'<a href="#" onclick="cicloFAno=\'\';cicloFMes=\'\';renderCicloRelatorio();return false">limpar filtro</a>' : '';
   document.getElementById('cicloRiscos').innerHTML = '';
   document.getElementById('cicloAbas').innerHTML = '';
   document.getElementById('cicloLista').innerHTML = h || '<div class="sub">Nenhuma edificação.</div>';
