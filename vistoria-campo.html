@@ -929,7 +929,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v143</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v144</div>
   </header>
 
   <main>
@@ -6152,6 +6152,63 @@ function proximoModoBase(){
 }
 function trocarFonteMapa(){ modoBaseMapa = proximoModoBase(); aplicarModoBaseMapa(); }
 // ao abrir o app: se o mapa de SC está instalado, ele vira o mapa padrão
+// ════════════════════════════════════════
+// DITADO POR VOZ nas observações: botão 🎤 ao lado de cada campo de texto de observação/motivo.
+// Usa o reconhecimento de voz do Android (funciona sem internet se o pacote de voz em português estiver baixado).
+// O texto ditado é acrescentado ao que já está escrito.
+// ════════════════════════════════════════
+var MIC_REC = null, MIC_ALVO = null, MIC_BTN = null;
+function micSuportado(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function micParar(){ try{ if(MIC_REC) MIC_REC.stop(); }catch(_){} }
+function micFinalizar(){ if(MIC_BTN){ MIC_BTN.classList.remove('gravando'); MIC_BTN.textContent = '🎤'; } MIC_REC = null; MIC_ALVO = null; MIC_BTN = null; }
+function micToggle(btn, campo){
+  if(MIC_REC){ var mesmo = (MIC_BTN===btn); micParar(); if(mesmo) return; }
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ scAvisoMapa('Este navegador não tem ditado por voz. Use o microfone do teclado.'); return; }
+  var r = new SR(); r.lang = 'pt-BR'; r.continuous = true; r.interimResults = false;
+  MIC_REC = r; MIC_ALVO = campo; MIC_BTN = btn;
+  btn.classList.add('gravando'); btn.textContent = '⏹';
+  r.onresult = function(ev){
+    var txt = '';
+    for(var i=ev.resultIndex;i<ev.results.length;i++){ if(ev.results[i].isFinal) txt += ev.results[i][0].transcript; }
+    txt = txt.trim(); if(!txt) return;
+    var atual = campo.value || '';
+    campo.value = atual + (atual && !/\s$/.test(atual) ? ' ' : '') + txt;
+    campo.dispatchEvent(new Event('input',{bubbles:true})); campo.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  r.onerror = function(ev){
+    var e = ev && ev.error;
+    if(e==='not-allowed' || e==='service-not-allowed') scAvisoMapa('Sem permissão para o microfone. Permita o microfone para este site nas configurações do navegador.');
+    else if(e==='network' || e==='language-not-supported') scAvisoMapa('Sem reconhecimento de voz offline. Baixe o pacote de voz em português nas configurações do Android (Idiomas, Entrada por voz).');
+    else if(e!=='no-speech' && e!=='aborted') scAvisoMapa('Ditado interrompido ('+e+').');
+  };
+  r.onend = function(){ micFinalizar(); };
+  try{ r.start(); }catch(_){ micFinalizar(); }
+}
+function micAnexar(){
+  if(!micSuportado()) return;
+  var campos = document.querySelectorAll('textarea, input[type=text]');
+  for(var i=0;i<campos.length;i++){
+    var c = campos[i];
+    if(c.dataset.mic) continue;
+    var rot = (c.id||'')+' '+(c.placeholder||'');
+    if(c.tagName!=='TEXTAREA' && !/obs|motivo|detalhe/i.test(rot)) continue;
+    c.dataset.mic = '1';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mic-btn'; b.textContent = '🎤'; b.title = 'Ditar por voz';
+    b.onmousedown = function(e){ e.preventDefault(); };
+    b.onclick = (function(btn,campo){ return function(){ micToggle(btn,campo); }; })(b,c);
+    c.insertAdjacentElement('afterend', b);
+  }
+}
+(function(){
+  var st = document.createElement('style');
+  st.textContent = '.mic-btn{display:block;margin:-4px 0 10px auto;min-width:46px;height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--border);background:var(--card2);color:var(--txt);font-size:18px}.mic-btn.gravando{background:#c0272d;color:#fff;border-color:#c0272d;animation:micpulso 1s infinite}@keyframes micpulso{50%{opacity:.6}}';
+  document.head.appendChild(st);
+  var t = null;
+  new MutationObserver(function(){ clearTimeout(t); t = setTimeout(micAnexar, 150); }).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded', micAnexar); micAnexar();
+})();
 function scAvisoMapa(txt){
   try{
     var d = document.getElementById('scAviso');
