@@ -929,7 +929,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v144</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v145</div>
   </header>
 
   <main>
@@ -6185,25 +6185,38 @@ function micToggle(btn, campo){
   r.onend = function(){ micFinalizar(); };
   try{ r.start(); }catch(_){ micFinalizar(); }
 }
+function micElegivel(c){
+  if(c.tagName==='TEXTAREA') return !c.readOnly && !c.disabled;
+  if(c.tagName!=='INPUT' || c.readOnly || c.disabled) return false;
+  var t = (c.getAttribute('type')||'text').toLowerCase();
+  if(t!=='text') return false;
+  if(c.inputMode==='numeric' || c.inputMode==='decimal' || c.inputMode==='tel') return false;
+  if((c.className||'').indexOf('prev-qty')>-1) return false;
+  var rot = ((c.id||'')+' '+(c.placeholder||'')).toLowerCase();
+  // campos que não são texto livre: busca, datas, números, documentos, telefone, RE, localização
+  if(/busca|pesquis|dd\/mm|data|cpf|cnpj|telefone|fone|qty|área|area|altura|número|numero|npav|protocolo|regi[aã]o|(^|[^a-z])re([^a-z]|$)|000\.|\(00\)/.test(rot)) return false;
+  return true;
+}
 function micAnexar(){
   if(!micSuportado()) return;
-  var campos = document.querySelectorAll('textarea, input[type=text]');
+  var campos = document.querySelectorAll('textarea, input');
   for(var i=0;i<campos.length;i++){
     var c = campos[i];
     if(c.dataset.mic) continue;
-    var rot = (c.id||'')+' '+(c.placeholder||'');
-    if(c.tagName!=='TEXTAREA' && !/obs|motivo|detalhe/i.test(rot)) continue;
+    if(!micElegivel(c)) continue;
     c.dataset.mic = '1';
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'mic-btn'; b.textContent = '🎤'; b.title = 'Ditar por voz';
     b.onmousedown = function(e){ e.preventDefault(); };
     b.onclick = (function(btn,campo){ return function(){ micToggle(btn,campo); }; })(b,c);
+    var pai = c.parentElement, disp = pai ? getComputedStyle(pai).display : '';
+    if(/flex|grid/.test(disp)) b.className += ' em-linha';
     c.insertAdjacentElement('afterend', b);
   }
 }
 (function(){
   var st = document.createElement('style');
-  st.textContent = '.mic-btn{display:block;margin:-4px 0 10px auto;min-width:46px;height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--border);background:var(--card2);color:var(--txt);font-size:18px}.mic-btn.gravando{background:#c0272d;color:#fff;border-color:#c0272d;animation:micpulso 1s infinite}@keyframes micpulso{50%{opacity:.6}}';
+  st.textContent = '.mic-btn{display:block;margin:-4px 0 10px auto;min-width:46px;height:38px;padding:0 12px;border-radius:19px;border:1px solid var(--border);background:var(--card2);color:var(--txt);font-size:18px}.mic-btn.em-linha{margin:0 0 0 6px;flex:none;align-self:center}.mic-btn.gravando{background:#c0272d;color:#fff;border-color:#c0272d;animation:micpulso 1s infinite}@keyframes micpulso{50%{opacity:.6}}';
   document.head.appendChild(st);
   var t = null;
   new MutationObserver(function(){ clearTimeout(t); t = setTimeout(micAnexar, 150); }).observe(document.body,{childList:true,subtree:true});
