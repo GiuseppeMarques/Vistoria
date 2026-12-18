@@ -929,7 +929,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v145</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v146</div>
   </header>
 
   <main>
@@ -1668,6 +1668,16 @@ var execTipo = null;
 // ABA VISTORIAS — lista tudo que existe no aparelho
 // ════════════════════════════════════════
 var vistFiltroRota = ''; // '' = todas, 'sem' = sem rota, ou id da rota
+var vistCatRota = '', vistBuscaRota = ''; // filtros para achar a rota: modelo (sug, anual, cartorio, mista, avulsa) e texto do nome
+function normBuscaRotaCampo(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+function rotaPassaFiltroCampo(db, r){
+  if(vistCatRota && modeloRotaCampo(db, r)!==vistCatRota) return false;
+  var b = normBuscaRotaCampo(vistBuscaRota);
+  return !b || normBuscaRotaCampo(r.nome).indexOf(b)>=0;
+}
+function filtroRotaAtivoCampo(){ return !!(vistCatRota || normBuscaRotaCampo(vistBuscaRota)); }
+function setVistCatRota(c){ vistCatRota = (vistCatRota===c ? '' : c); if(vistFiltroRota && vistFiltroRota!=='sem'){ var r0 = (loadDB().rotas||[]).find(function(x){return x.id===vistFiltroRota;}); if(r0 && !rotaPassaFiltroCampo(loadDB(), r0)) vistFiltroRota = ''; } renderVistoriasCampo(); }
+function setVistBuscaRota(v){ vistBuscaRota = v; renderVistoriasCampo(); }
 
 var vistFiltroProc = 'tecnica';   // históricos separados: vistorias técnicas x ciências (AF, multa, documentos)
 function setVistFiltroProc(p){ vistFiltroProc = p; renderVistoriasCampo(); }
@@ -1680,14 +1690,20 @@ function renderVistRotaFiltro(){
       return '<button class="chip '+(vistFiltroProc===x[0]?'on':'')+'" onclick="setVistFiltroProc(\''+x[0]+'\')">'+x[1]+'</button>';
     }).join('')+'</div>';
   if(!rotas.length){ el.innerHTML = procChips; return; }
+  var hadFocus = document.activeElement && document.activeElement.id==='vistBuscaRota', pos = hadFocus ? document.activeElement.selectionStart : 0;
+  var catChips = '<div class="btnrow" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
+    MODELOS_ROTA_CAMPO.map(function(M){ var n = rotas.filter(function(r){ return modeloRotaCampo(db, r)===M[0]; }).length; return n ? '<button class="chip '+(vistCatRota===M[0]?'on':'')+'" onclick="setVistCatRota(\''+M[0]+'\')">'+M[1]+' ('+n+')</button>' : ''; }).join('')+'</div>'+
+    '<input id="vistBuscaRota" type="search" placeholder="🔎 Buscar rota (nome, bairro, A1...)" value="'+String(vistBuscaRota).replace(/"/g,'&quot;')+'" oninput="setVistBuscaRota(this.value)" style="width:100%;margin-bottom:6px">';
+  var rotasSel = rotas.filter(function(r){ return rotaPassaFiltroCampo(db, r) || r.id===vistFiltroRota; });
   var opt = function(r){ return '<option value="'+r.id+'"'+(vistFiltroRota===r.id?' selected':'')+'>'+r.nome+(r.data?' · '+r.data:'')+'</option>'; };
   var seletor = '<select id="vistSelRota" onchange="setVistFiltroRota(this.value)" style="flex:1;min-width:0">'+
     '<option value=""'+(vistFiltroRota===''?' selected':'')+'>🧭 Todas as rotas (agrupadas)</option>'+
-    MODELOS_ROTA_CAMPO.map(function(M){ var rs = rotas.filter(function(r){ return modeloRotaCampo(db, r)===M[0]; }); return rs.length ? '<optgroup label="'+M[1]+'">'+rs.map(opt).join('')+'</optgroup>' : ''; }).join('')+
+    MODELOS_ROTA_CAMPO.map(function(M){ var rs = rotasSel.filter(function(r){ return modeloRotaCampo(db, r)===M[0]; }); return rs.length ? '<optgroup label="'+M[1]+'">'+rs.map(opt).join('')+'</optgroup>' : ''; }).join('')+
     '<option value="sem"'+(vistFiltroRota==='sem'?' selected':'')+'>📋 Sem rota</option></select>';
   var excluir = (vistFiltroRota && vistFiltroRota!=='sem') ? '<button class="chip" style="padding:6px 10px;background:var(--red2);color:#fff" onclick="excluirRotaCampo(\''+vistFiltroRota+'\')" title="Excluir esta rota">🗑️ Excluir rota</button>' : '';
   var chips = seletor + excluir;
-  el.innerHTML = procChips + '<div class="btnrow" style="gap:6px;align-items:center">'+chips+'</div>';
+  el.innerHTML = procChips + catChips + '<div class="btnrow" style="gap:6px;align-items:center">'+chips+'</div>'+(filtroRotaAtivoCampo() ? '<div class="sub" style="margin-top:4px">'+rotasSel.length+' rota(s) no filtro · <a href="#" onclick="vistCatRota=\'\';vistBuscaRota=\'\';renderVistoriasCampo();return false">limpar filtro</a></div>' : '');
+  if(hadFocus){ var i2 = document.getElementById('vistBuscaRota'); if(i2){ i2.focus(); try{ i2.setSelectionRange(pos,pos); }catch(e){} } }
 }
 function excluirRotaCampo(rotaId){
   var db = loadDB();
@@ -1774,9 +1790,10 @@ function vistCardHtmlCampo(v, db){
 var vistGrupoAberto = (function(){ try{ return JSON.parse(localStorage.getItem('vistoria_campo_grupos')||'null') || {}; }catch(e){ return {}; } })();
 function toggleGrupoVistCampo(k){ vistGrupoAberto[k] = !(vistGrupoAberto[k]===true); try{ localStorage.setItem('vistoria_campo_grupos', JSON.stringify(vistGrupoAberto)); }catch(e){} renderVistoriasCampo(); }
 function compararRotasPorNomeCampo(a,b){ return String(a.nome||'').localeCompare(String(b.nome||''), 'pt-BR', {numeric:true, sensitivity:'base'}); }
-var MODELOS_ROTA_CAMPO = [['anual','📆 Anual'],['cartorio','⚖️ Cartório'],['mista','🧩 Mista'],['avulsa','🎯 Avulsa']];
+var MODELOS_ROTA_CAMPO = [['sug','💡 Sugestões'],['anual','📆 Anual'],['cartorio','⚖️ Cartório'],['mista','🧩 Mista'],['avulsa','🎯 Avulsa']];
 // mesmo critério do Quartel: modelo gravado, senão deduzido (calendário/modelo fixo = anual; só cartório = cartório; técnica+cartório = mista; resto = avulsa)
 function modeloRotaCampo(db, r){
+  if(r.origem==='sugestao' || /^sugest/i.test(String(r.nome||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''))) return 'sug';
   if(['anual','cartorio','mista','avulsa'].indexOf(r.modelo)>=0) return r.modelo;
   if(r.rotaFixaId || r.origem==='calendario') return 'anual';
   var vs = (r.vistorias||[]).map(function(id){ return (db.vistorias||[]).find(function(x){return x.id===id;}); }).filter(Boolean);
@@ -1865,7 +1882,12 @@ function htmlAgendaCampo(db, rotas, porRota, rotaHtml){
 function htmlVistoriasAgrupadasCampo(db, lista){
   vistChavesReg = [];
   var porRota = {}, semRota = [];
-  lista.forEach(function(v){ if(v.rotaId && (db.rotas||[]).some(function(r){return r.id===v.rotaId;})) (porRota[v.rotaId] = porRota[v.rotaId] || []).push(v); else semRota.push(v); });
+  var filtrando = filtroRotaAtivoCampo();
+  lista.forEach(function(v){
+    var r0 = v.rotaId ? (db.rotas||[]).find(function(r){return r.id===v.rotaId;}) : null;
+    if(r0){ if(filtrando && !rotaPassaFiltroCampo(db, r0)) return; (porRota[v.rotaId] = porRota[v.rotaId] || []).push(v); }
+    else if(!filtrando) semRota.push(v);
+  });
   var rotas = (db.rotas||[]).filter(function(r){ return porRota[r.id]; });
   var rotaHtml = function(r, nivel){
     var vs = porRota[r.id], feitas = vs.filter(function(v){return v.concluida;}).length;
@@ -1893,7 +1915,7 @@ function htmlVistoriasAgrupadasCampo(db, lista){
     var rs = rotas.filter(function(r){ return modeloRotaCampo(db, r)===M[0]; });
     if(!rs.length) return;
     var chave = 'mod-'+M[0], corpo;
-    if(M[0]==='avulsa'){ corpo = porPrefixo(rs, chave, 1); }
+    if(M[0]==='avulsa' || M[0]==='sug'){ corpo = porPrefixo(rs, chave, 1); }
     else {
       var anos = {};
       rs.forEach(function(r){ var mm = mesDemandaRotaCampo(db, r); (anos[mm.ano] = anos[mm.ano]||{}); (anos[mm.ano][mm.mes] = anos[mm.ano][mm.mes]||[]).push(r); });
