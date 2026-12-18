@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v205</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v206</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -6157,7 +6157,7 @@ function sugItens(db, ano, mes){
     var h = porEdif[e.id] || {anos:{}, ultima:null};
     var anosF = Object.keys(h.anos).map(Number);
     var feitaCiclo = anosF.some(function(a){ return anosCiclo.indexOf(a)>=0; });
-    var o = {e:e, risco:risco, semRisco:semRisco, anual:anual, ultima:h.ultima, feitaCiclo:feitaCiclo};
+    var o = {e:e, risco:risco, semRisco:semRisco, anual:anual, ultima:h.ultima, feitaCiclo:feitaCiclo, doBI:(e.riscoOrigem&&/^BI/.test(e.riscoOrigem))};
     if(anual){ if(anosF.indexOf(ano)>=0) return; o.tier = 2; t2.push(o); }
     else { if(feitaCiclo) return; o.tier = 3; t3.push(o); }
   });
@@ -6173,8 +6173,8 @@ function sugItens(db, ano, mes){
   todos.forEach(function(x){
     var e = x.e, ult = x.ultima ? 'última vistoria em '+x.ultima.getFullYear() : 'sem vistoria registrada';
     x.motivo = x.tier===2
-      ? 'Sugestão: '+(x.semRisco?'sem risco informado (tratado como risco 4/5, todo ano)':'risco '+x.risco+' (todo ano)')+', '+ult
-      : 'Sugestão: risco '+x.risco+', sem vistoria no ciclo (meta de fechar em 4 anos)';
+      ? 'Sugestão: '+(x.semRisco?'sem risco informado (tratado como risco 4/5, todo ano)':'risco '+x.risco+(x.doBI?' (BI)':'')+' (todo ano)')+', '+ult
+      : 'Sugestão: risco '+x.risco+(x.doBI?' (BI)':'')+', sem vistoria no ciclo (meta de fechar em 4 anos)';
     x.k = e.id;
   });
   return {itens:todos, q2:q2, q3:q3, n2:t2.length, n3:t3.length, puladas:puladas, fimMeta:fimMeta};
@@ -6194,12 +6194,28 @@ function sugDesenhar(reset){
   if(reset){ sugSel = {}; r.itens.forEach(function(x){ sugSel[x.k] = x.noMes; }); }
   var sc = ov.querySelector('.sug-lista'); var pos = sc ? sc.scrollTop : 0;
   var tit = function(t){ return String(t).toLowerCase().replace(/(^|[\s\-\/])([a-zà-ú])/g, function(x,p,c){ return p+c.toUpperCase(); }); };
-  var linha = function(x){
-    return '<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer"><input type="checkbox" '+(sugSel[x.k]?'checked':'')+' onchange="sugMarcar(\''+x.k+'\')" style="margin-top:3px">'+
-      '<span style="flex:1;min-width:0"><b>'+(x.e.re||'Sem RE')+'</b> — '+(x.e.nome||'Sem nome')+' <span class="sub">· '+tit(x.e.bairro||'Sem bairro')+' · '+tit(x.e.municipio||'')+'</span><br><span class="sub">'+x.motivo.replace('Sugestão: ','')+' · até '+x.prazo+'</span></span></label>';
+  var hojeD = new Date(), mesIni = new Date(sugAno, sugMes, 1);
+  var vencInfo = function(e){
+    var vf = e.vigenciaFuncionamento || {}, d = parseDataBR(vf.vencimento);
+    if(!d || isNaN(d)) return {t:'⚪ Funcionamento: sem vencimento no sistema', ord:9e15, cor:'var(--sub)'};
+    var ds = vf.vencimento, difM = (d.getFullYear()-sugAno)*12 + (d.getMonth()-sugMes);
+    if(d < new Date(hojeD.getFullYear(), hojeD.getMonth(), hojeD.getDate())) return {t:'🔴 Funcionamento vencido em '+ds, ord:d.getTime(), cor:'#FF453A'};
+    if(difM<=0) return {t:'🟢 Funcionamento vence '+(difM===0?'neste mês':'antes do mês')+' ('+ds+')', ord:d.getTime(), cor:'#34C759'};
+    return {t:'🟠 Funcionamento vence só em '+ds+' (adiantando '+difM+' mês'+(difM>1?'es':'')+')', ord:d.getTime(), cor:'#FF9F0A'};
   };
-  var doMes = r.itens.filter(function(x){return x.noMes;}).sort(function(a,b){ return String(a.e.municipio||'').localeCompare(String(b.e.municipio||'')) || String(a.e.bairro||'').localeCompare(String(b.e.bairro||'')); });
-  var extras = r.itens.filter(function(x){return !x.noMes;}).slice(0,150);
+  var riscoTxt = function(x){ return x.semRisco ? 'sem risco (tratado como 4/5)' : 'risco '+x.risco+(x.doBI?' (BI)':''); };
+  var linha = function(x){
+    var vi = vencInfo(x.e);
+    return '<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer"><input type="checkbox" '+(sugSel[x.k]?'checked':'')+' onchange="sugMarcar(\''+x.k+'\')" style="margin-top:3px">'+
+      '<span style="flex:1;min-width:0"><b>'+(x.e.re||'Sem RE')+'</b> — '+(x.e.nome||'Sem nome')+' <span class="sub">· '+tit(x.e.bairro||'Sem bairro')+' · '+tit(x.e.municipio||'')+'</span><br>'+
+      '<span style="color:'+vi.cor+';font-weight:600">'+vi.t+'</span><br>'+
+      '<span class="sub">'+riscoTxt(x)+' · '+(x.ultima?'última vistoria em '+x.ultima.getFullYear():'sem vistoria registrada')+' · até '+x.prazo+'</span></span></label>';
+  };
+  var grupoDe = function(x){ return x.tier===2 ? (x.semRisco ? '2b' : '2a') : '3'; };
+  var GRUPO_T = {'2a':'Risco 4 e 5 (todo ano)','2b':'Sem risco informado (tratado como 4/5)','3':'Demais riscos, sem vistoria no ciclo'};
+  var comCab = function(lista){ var h='', ult=''; lista.forEach(function(x){ var g = grupoDe(x); if(g!==ult){ ult=g; h += '<div style="font-weight:700;font-size:12px;margin:10px 0 2px;color:var(--sub)">'+GRUPO_T[g]+'</div>'; } h += linha(x); }); return h; };
+  var doMes = r.itens.filter(function(x){return x.noMes;}).sort(function(a,b){ return grupoDe(a).localeCompare(grupoDe(b)) || vencInfo(a.e).ord-vencInfo(b.e).ord || String(a.e.bairro||'').localeCompare(String(b.e.bairro||'')); });
+  var extras = r.itens.filter(function(x){return !x.noMes;}).sort(function(a,b){ return vencInfo(a.e).ord-vencInfo(b.e).ord; }).slice(0,150);
   var n = r.itens.filter(function(x){return sugSel[x.k];}).length;
   var anoOpt = ''; for(var a=sugAno-1;a<=sugAno+1;a++) anoOpt += '<option value="'+a+'"'+(a===sugAno?' selected':'')+'>'+a+'</option>';
   ov.innerHTML = '<div class="modal"><h3>💡 Sugestões do mês</h3>'+
@@ -6208,8 +6224,8 @@ function sugDesenhar(reset){
     '<div class="sub" style="margin-bottom:6px"><b>Do mês:</b> '+doMes.length+' ('+Math.min(r.q2,r.n2)+' de risco 4/5 e '+Math.min(r.q3,r.n3)+' dos demais). Marcadas: '+n+'. Faltam no ano: '+r.n2+' de risco 4/5 · '+r.n3+' dos demais sem vistoria no ciclo.</div>'+
     '<div class="btnrow" style="gap:8px;margin-bottom:6px"><button class="btn" onclick="sugTodos(true)">Marcar as do mês</button><button class="btn" onclick="sugTodos(false)">Desmarcar todas</button></div>'+
     '<div class="sug-lista" style="max-height:48vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0 8px">'+
-    (doMes.length ? doMes.map(linha).join('') : '<div class="sub" style="padding:12px">Nada sugerido para este mês.</div>')+
-    (extras.length ? '<div style="font-weight:700;margin:12px 0 2px">⏩ Adiantar (marque para levar também)</div>'+extras.map(linha).join('') : '')+'</div>'+
+    (doMes.length ? comCab(doMes) : '<div class="sub" style="padding:12px">Nada sugerido para este mês.</div>')+
+    (extras.length ? '<div style="font-weight:700;margin:12px 0 2px">⏩ Adiantar (marque para levar também)</div>'+extras.map(linha).join('')+'' : '')+'</div>'+
     '<div class="btnrow" style="gap:8px;margin-top:10px"><button class="btn" onclick="document.getElementById(\'modalSug\').style.display=\'none\'">Cancelar</button>'+
     '<button class="btn primary" style="flex:1" onclick="sugCriar()" '+(n?'':'disabled')+'>Criar rotas de 5 em 5 por proximidade ('+n+')</button></div></div>';
   var sc2 = ov.querySelector('.sug-lista'); if(sc2) sc2.scrollTop = pos;
@@ -7177,7 +7193,7 @@ function cicloRiscoNum(r){
   if(r==null || r==='') return 0;
   var n = Number(r); if(!isNaN(n)) return (n>=1 && n<=5) ? Math.round(n) : 0;
   var t = String(r).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  var m = {'DESPREZIVEL':1,'LEVE':2,'BAIXO':2,'MEDIO':3,'ELEVADO':4,'ALTO':4,'MUITO ELEVADO':5,'MUITO ALTO':5,'EXTREMO':5};
+  var m = {'DESPREZIVEL':2,'LEVE':3,'BAIXO':3,'MEDIO':4,'ELEVADO':5,'ALTO':5,'MUITO ELEVADO':5,'MUITO ALTO':5,'EXTREMO':5};
   return m[t] || 0;
 }
 function cicloBarra(pct, cor){ return '<div style="height:8px;background:var(--card2);border-radius:5px;overflow:hidden;margin-top:6px"><div style="height:100%;width:'+Math.min(100,pct)+'%;background:'+cor+'"></div></div>'; }
