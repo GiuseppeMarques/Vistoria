@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v209</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v210</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -301,7 +301,6 @@
       <div class="sec-title">Minhas rotas</div>
       <div class="toolbar">
         <button class="btn primary" onclick="abrirFormRota()">+ Nova rota</button>
-        <button class="btn" onclick="mistaAbrir()">🧩 Montar Mista do mês</button>
         <button class="btn" onclick="sugAbrir()">💡 Sugestões do mês</button>
         <button class="btn" style="background:var(--red2)" onclick="abrirGerarRotasAuto()">🤖 Gerar rotas automáticas</button>
       </div>
@@ -6106,18 +6105,21 @@ function mistaDesenhar(reset){
     '<button class="btn primary" style="flex:1" onclick="mistaCriar()" '+(n?'':'disabled')+'>Criar rotas de 5 em 5 por proximidade ('+n+')</button></div></div>';
   var sc2 = ov.querySelector('.mista-lista'); if(sc2) sc2.scrollTop = pos;
 }
+function vistoriaCartorioDe(e, m, agora){
+  var ciente = !!m.cienciaDadaEm;
+  var v2 = {id:novoId('vis'), edificacaoId:e.id, tipo:'cartorio', motivo: ciente ? (m.tipo==='af'?'Conferir cumprimento da AF':'Tratar a multa')+' nº '+(m.numero||'(sem número)') : '',
+    checklist:{}, situacaoHS:'', obs:'', concluida:false, concluidaEm:null, trajetoriaId:null, rotaId:null, criadoEm:agora, atualizadoEm:agora, criadaPelaRota:true, cartorioItemRef:m.id};
+  if(!ciente){ v2.cartorioSubtipo='ciencia'; v2.cienciaDe=m.tipo; v2.cienciaItemId=m.id; v2.afSistemas=[]; v2.cienciaBaixas=[]; }
+  else { v2.cartorioSubtipo=m.tipo; v2.cienciaDe=null; v2.cienciaItemId=m.id; v2.afSistemas = m.tipo==='af' ? sistemasDaAF(m) : []; v2.cienciaBaixas=[]; v2.conferirCumpridos=[]; }
+  return v2;
+}
 function mistaCriar(){
   var db = loadDB(), itens = mistaItens(db).filter(function(it){ return mistaSel[it.k]; });
   if(!itens.length) return;
   var agora = new Date().toISOString();
   var vists = itens.map(function(it){
     if(it.t==='F'){ var v = vistoriaParaRota(db, it.e.id); v.tipo='funcionamento'; v.atualizadoEm=agora; return v; }
-    var e = it.e, m = it.m, ciente = !!m.cienciaDadaEm;
-    var v2 = {id:novoId('vis'), edificacaoId:e.id, tipo:'cartorio', motivo: ciente ? (m.tipo==='af'?'Conferir cumprimento da AF':'Tratar a multa')+' nº '+(m.numero||'(sem número)') : '',
-      checklist:{}, situacaoHS:'', obs:'', concluida:false, concluidaEm:null, trajetoriaId:null, rotaId:null, criadoEm:agora, atualizadoEm:agora, criadaPelaRota:true, cartorioItemRef:m.id};
-    if(!ciente){ v2.cartorioSubtipo='ciencia'; v2.cienciaDe=m.tipo; v2.cienciaItemId=m.id; v2.afSistemas=[]; v2.cienciaBaixas=[]; }
-    else { v2.cartorioSubtipo=m.tipo; v2.cienciaDe=null; v2.cienciaItemId=m.id; v2.afSistemas = m.tipo==='af' ? sistemasDaAF(m) : []; v2.cienciaBaixas=[]; v2.conferirCumpridos=[]; }
-    return v2;
+    return vistoriaCartorioDe(it.e, it.m, agora);
   });
   // uma vistoria por parada: se a edificação aparece como funcionamento e cartório, as duas entram (a divisão agrupa pela edificação)
   var criadas = criarRotasRespeitandoLimite(db, vists, 'Mista '+MESES_PT[mistaMes]+' '+mistaAno, {modelo:'mista', mesRef:{ano:mistaAno, mes:mistaMes}}, true);
@@ -6132,7 +6134,7 @@ function mistaCriar(){
 
 // ===== Sugestões do mês (ciclo): risco 4 e 5 todo ano (sem risco informado = tratado como 4/5), depois completa com os demais riscos sem vistoria no ciclo (meta 4 anos). F e multa/AF ficam na rota Mista, não aqui =====
 var sugAno = new Date().getFullYear(), sugMes = new Date().getMonth(), sugSel = {}, sugAba = 'mes';
-var SUG_ABAS = [['mes','📅 Do mês'],['venc','🔴 Vencidas'],['adi','⏩ Adiantar'],['sem','⚪ Sem data']];
+var SUG_ABAS = [['mes','📅 Do mês'],['venc','🔴 Vencidas'],['cart','⚖️ AF e multa (cartório)'],['adi','⏩ Adiantar'],['sem','⚪ Sem data']];
 // classifica pelo vencimento do funcionamento em relação ao mês escolhido
 function sugCat(e, ano, mes){
   var vf = e.vigenciaFuncionamento || {}, d = parseDataBR(vf.vencimento);
@@ -6152,22 +6154,18 @@ function sugItens(db, ano, mes){
   });
   var abertas = {};
   (db.vistorias||[]).forEach(function(v){ if(!v.concluida && v.rotaId && v.tipo!=='cartorio') abertas[v.edificacaoId] = true; });
-  var emMista = {};
-  mistaAno = ano; mistaMes = mes; var _at = mistaAtras; mistaAtras = false;
-  try{ mistaItens(db).forEach(function(it){ emMista[it.e.id] = true; }); }catch(_){}
-  mistaAtras = _at;
   var t2 = [], t3 = [], puladas = {aberta:0, mista:0};
   (db.edificacoes||[]).forEach(function(e){
     if(e.competencia==='fora' || e.desocupada) return;
     if(abertas[e.id]){ puladas.aberta++; return; }
-    if(emMista[e.id]){ puladas.mista++; return; }
     var risco = cicloRiscoNum(riscoEfetivo(e)), semRisco = risco===0, anual = risco>=4 || semRisco;
     var h = porEdif[e.id] || {anos:{}, ultima:null};
     var anosF = Object.keys(h.anos).map(Number);
     var feitaCiclo = anosF.some(function(a){ return anosCiclo.indexOf(a)>=0; });
     var o = {e:e, risco:risco, semRisco:semRisco, anual:anual, ultima:h.ultima, feitaCiclo:feitaCiclo, doBI:(e.riscoOrigem&&/^BI/.test(e.riscoOrigem))};
-    if(anual){ if(anosF.indexOf(ano)>=0) return; o.tier = 2; t2.push(o); }
-    else { if(feitaCiclo) return; o.tier = 3; t3.push(o); }
+    var cc = sugCat(e, ano, mes).cat, forca = (cc==='mes' || cc==='venc'); // funcionamento vencendo no mês ou vencido entra sempre
+    if(anual){ if(anosF.indexOf(ano)>=0 && !forca) return; o.tier = 2; t2.push(o); }
+    else { if(feitaCiclo && !forca) return; o.tier = 3; t3.push(o); }
   });
   var ord = function(a,b){ var ua = a.ultima?a.ultima.getTime():0, ub = b.ultima?b.ultima.getTime():0; return (ua-ub) || String(a.e.re||'').localeCompare(String(b.e.re||'')); };
   t2.sort(ord); t3.sort(ord);
@@ -6182,7 +6180,7 @@ function sugItens(db, ano, mes){
     var e = x.e, ult = x.ultima ? 'última vistoria em '+x.ultima.getFullYear() : 'sem vistoria registrada';
     x.motivo = x.tier===2
       ? 'Sugestão: '+(x.semRisco?'sem risco informado (tratado como risco 4/5, todo ano)':'risco '+x.risco+(x.doBI?' (BI)':'')+' (todo ano)')+', '+ult
-      : 'Sugestão: risco '+x.risco+(x.doBI?' (BI)':'')+', sem vistoria no ciclo (meta de fechar em 4 anos)';
+      : (x.feitaCiclo ? 'Sugestão: risco '+x.risco+(x.doBI?' (BI)':'')+', renovação do funcionamento' : 'Sugestão: risco '+x.risco+(x.doBI?' (BI)':'')+', sem vistoria no ciclo (meta de fechar em 4 anos)');
     x.k = e.id;
     var sc = sugCat(e, ano, mes); x.cat = sc.cat; x.venc = sc.ds; x.vord = sc.ord;
     if(x.cat==='venc') { x.prazo = sc.ds; x.motivo += '; funcionamento vencido em '+sc.ds; }
@@ -6190,6 +6188,15 @@ function sugItens(db, ano, mes){
     else if(x.cat==='adi') x.motivo += '; funcionamento vence só em '+sc.ds+' (adiantando)';
     else x.motivo += '; funcionamento sem vencimento no sistema';
   });
+  // AF e multa (cartório): o que tem prazo no mês ou antes, sem rota aberta
+  var _a = mistaAno, _m = mistaMes, _t = mistaAtras; mistaAno = ano; mistaMes = mes; mistaAtras = true;
+  try{ mistaItens(db).forEach(function(it){
+    if(it.t!=='C' || it.rota) return;
+    var ds = it.d.toLocaleDateString('pt-BR'), ate = it.d < new Date(ano, mes, 1);
+    todos.push({k:it.k, e:it.e, m:it.m, cart:true, cat:'cart', vord:it.d.getTime(), venc:ds, prazo:ds, risco:0, semRisco:false, tier:0, noMes:!ate,
+      motivo:(it.m.cienciaDadaEm ? (it.m.tipo==='af'?'Conferir cumprimento da AF':'Tratar a multa') : 'Colher ciência de '+(it.m.tipo==='af'?'AF':'multa'))+' nº '+(it.m.numero||'(sem número)')+', prazo '+ds});
+  }); }catch(_){}
+  mistaAno = _a; mistaMes = _m; mistaAtras = _t;
   return {itens:todos, q2:q2, q3:q3, n2:t2.length, n3:t3.length, puladas:puladas, fimMeta:fimMeta};
 }
 function sugAbrir(){
@@ -6208,7 +6215,7 @@ function sugAlternar(k){ sugAberto[k] = !sugAberto[k]; sugDesenhar(false); }
 function sugMarcarGrupo(cat, bairro, v){ var r = sugItens(loadDB(), sugAno, sugMes); r.itens.forEach(function(x){ if(x.cat===cat && (bairro===null || (x.e.bairro||'Sem bairro')===bairro)) sugSel[x.k] = v; }); sugDesenhar(false); }
 function sugDesenhar(reset){
   var db = loadDB(), r = sugItens(db, sugAno, sugMes), ov = document.getElementById('modalSug');
-  if(reset){ sugSel = {}; r.itens.forEach(function(x){ sugSel[x.k] = (x.cat==='mes'); }); }
+  if(reset){ sugSel = {}; r.itens.forEach(function(x){ sugSel[x.k] = (x.cat==='mes' || (x.cat==='cart' && x.noMes)); }); }
   var sc = ov.querySelector('.sug-lista'); var pos = sc ? sc.scrollTop : 0;
   var tit = function(t){ return String(t).toLowerCase().replace(/(^|[\s\-\/])([a-zà-ú])/g, function(x,p,c){ return p+c.toUpperCase(); }); };
   var hojeD = new Date(), mesIni = new Date(sugAno, sugMes, 1);
@@ -6222,6 +6229,7 @@ function sugDesenhar(reset){
   };
   var riscoTxt = function(x){ return x.semRisco ? 'sem risco (tratado como 4/5)' : 'risco '+x.risco+(x.doBI?' (BI)':''); };
   var linha = function(x){
+    if(x.cart){ return '<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer"><input type="checkbox" '+(sugSel[x.k]?'checked':'')+' onchange="sugMarcar(\''+x.k+'\')" style="margin-top:3px"><span style="flex:1;min-width:0"><b>'+(x.e.re||'Sem RE')+'</b> — '+(x.e.nome||'Sem nome')+'<br><span class="sub">'+(x.m.tipo==="af"?"📋 AF ":"💰 Multa ")+(x.m.numero||"")+' · '+(x.m.cienciaDadaEm?'ciente':'aguardando ciência')+' · prazo '+x.venc+(x.noMes?'':' · <span style="color:var(--red2)">vencido</span>')+'</span></span></label>'; }
     var vi = vencInfo(x.e);
     return '<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid var(--border);font-size:13px;cursor:pointer"><input type="checkbox" '+(sugSel[x.k]?'checked':'')+' onchange="sugMarcar(\''+x.k+'\')" style="margin-top:3px">'+
       '<span style="flex:1;min-width:0"><b>'+(x.e.re||'Sem RE')+'</b> — '+(x.e.nome||'Sem nome')+' <span class="sub">· '+tit(x.e.bairro||'Sem bairro')+' · '+tit(x.e.municipio||'')+'</span><br>'+
@@ -6231,9 +6239,9 @@ function sugDesenhar(reset){
   var grupoDe = function(x){ return x.tier===2 ? (x.semRisco ? '2b' : '2a') : '3'; };
   var GRUPO_T = {'2a':'Risco 4 e 5 (todo ano)','2b':'Sem risco informado (tratado como 4/5)','3':'Demais riscos, sem vistoria no ciclo'};
   var comCab = function(lista){ var h='', ult=''; lista.forEach(function(x){ var g = grupoDe(x); if(g!==ult){ ult=g; h += '<div style="font-weight:700;font-size:12px;margin:10px 0 2px;color:var(--sub)">'+GRUPO_T[g]+'</div>'; } h += linha(x); }); return h; };
-  var porAba = {mes:[],venc:[],adi:[],sem:[]}; r.itens.forEach(function(x){ porAba[x.cat].push(x); });
+  var porAba = {mes:[],venc:[],cart:[],adi:[],sem:[]}; r.itens.forEach(function(x){ porAba[x.cat].push(x); });
   Object.keys(porAba).forEach(function(k){ porAba[k].sort(function(a,b){ return a.vord-b.vord || String(a.e.bairro||'').localeCompare(String(b.e.bairro||'')); }); });
-  var DESC = {mes:'Vencem em '+MESES_PT[sugMes]+'/'+sugAno+'. Os que já estão na Mista do mês não aparecem aqui.',venc:'Venceram antes de '+MESES_PT[sugMes]+'/'+sugAno+', do mais antigo ao mais recente: colocar em dia.',adi:'Vencem depois deste mês: adiantar só com o mês e as vencidas em dia.',sem:'Sem vencimento no sistema (sem atestado ou ainda não conferido no BI).'};
+  var DESC = {mes:'Vencem em '+MESES_PT[sugMes]+'/'+sugAno+'. Inclui o que ficaria na antiga Mista.',cart:'AF e multa com prazo até '+MESES_PT[sugMes]+'/'+sugAno+' (inclui as atrasadas): ciência, conferência de cumprimento e multas. Antes ficava na rota Mista.',venc:'Venceram antes de '+MESES_PT[sugMes]+'/'+sugAno+', do mais antigo ao mais recente: colocar em dia.',adi:'Vencem depois deste mês: adiantar só com o mês e as vencidas em dia.',sem:'Sem vencimento no sistema (sem atestado ou ainda não conferido no BI).'};
   var contaMarc = function(l){ return l.filter(function(x){return sugSel[x.k];}).length; };
   var btnG = function(cat, bairro, v, txt){ return '<button class="btn" style="padding:2px 8px;font-size:11px;width:auto" onclick="event.stopPropagation();sugMarcarGrupo(\''+cat+'\','+(bairro===null?'null':JSON.stringify(bairro).replace(/"/g,'&quot;'))+','+v+')">'+txt+'</button>'; };
   var secao = function(A){
@@ -6255,7 +6263,7 @@ function sugDesenhar(reset){
   var anoOpt = ''; for(var a=sugAno-1;a<=sugAno+1;a++) anoOpt += '<option value="'+a+'"'+(a===sugAno?' selected':'')+'>'+a+'</option>';
   ov.innerHTML = '<div class="modal"><h3>💡 Sugestões do mês</h3>'+
     '<div class="btnrow" style="gap:8px;margin-bottom:8px"><select id="sug-mes" onchange="sugMudou()" style="flex:2">'+MESES_PT.map(function(x,i){return '<option value="'+i+'"'+(i===sugMes?' selected':'')+'>'+x+'</option>';}).join('')+'</select><select id="sug-ano" onchange="sugMudou()" style="flex:1">'+anoOpt+'</select></div>'+
-    '<div class="sub" style="margin-bottom:6px">Toque numa linha para abrir. Risco 4/5 e sem risco entram todo ano; os demais, só se sem vistoria no ciclo (meta de 4 anos). Fora da lista: '+r.puladas.mista+' na Mista do mês e '+r.puladas.aberta+' já em rota aberta. <b>Marcadas no total: '+n+'</b></div>'+
+    '<div class="sub" style="margin-bottom:6px">Toque numa linha para abrir. Risco 4/5 e sem risco entram todo ano; os demais, só se sem vistoria no ciclo (meta de 4 anos). Fora da lista: '+r.puladas.aberta+' já em rota aberta. <b>Marcadas no total: '+n+'</b></div>'+
     '<div class="sug-lista" style="max-height:55vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:0 8px">'+SUG_ABAS.map(secao).join('')+'</div>'+
     '<div class="btnrow" style="gap:8px;margin-top:10px"><button class="btn" onclick="document.getElementById(\'modalSug\').style.display=\'none\'">Cancelar</button>'+
     '<button class="btn primary" style="flex:1" onclick="sugCriar()" '+(n?'':'disabled')+'>Criar rotas de 5 em 5 por proximidade ('+n+')</button></div></div>';
@@ -6266,14 +6274,15 @@ function sugCriar(){
   if(!itens.length) return;
   var agora = new Date().toISOString();
   var vists = itens.map(function(x){
+    if(x.cart){ var vc = vistoriaCartorioDe(x.e, x.m, agora); vc.prazoLimite = x.prazo; return vc; }
     var v = vistoriaParaRota(db, x.e.id); v.tipo = 'funcionamento'; v.motivo = x.motivo; v.prazoLimite = x.prazo; v.atualizadoEm = agora; return v;
   });
   var mm = ('0'+(sugMes+1)).slice(-2);
   var criadas = criarRotasRespeitandoLimite(db, vists, 'Sugestão '+mm+'/'+sugAno, {origem:'sugestao', modelo:'avulsa', mesRef:{ano:sugAno, mes:sugMes}}, true);
   if(!criadas.length) return;
-  var catDe = {}; itens.forEach(function(x){ catDe[x.e.id] = x.cat; });
-  var NOMES_CAT = {mes:'Do mês', venc:'Vencidas', adi:'Adiantar', sem:'Sem data'};
-  var rotuloCat = function(rt){ var cs = {}; (rt.vistorias||[]).forEach(function(id){ var v = db.vistorias.find(function(x){return x.id===id;}); if(v && catDe[v.edificacaoId]) cs[catDe[v.edificacaoId]] = 1; }); var ks = Object.keys(cs); return ks.length===1 ? NOMES_CAT[ks[0]] : 'Variadas'; };
+  var catDe = {}; itens.forEach(function(x){ if(catDe[x.e.id] && catDe[x.e.id]!==x.cat) catDe[x.e.id] = 'var'; else catDe[x.e.id] = x.cat; });
+  var NOMES_CAT = {mes:'Do mês', venc:'Vencidas', cart:'AF e multa', adi:'Adiantar', sem:'Sem data'};
+  var rotuloCat = function(rt){ var cs = {}; (rt.vistorias||[]).forEach(function(id){ var v = db.vistorias.find(function(x){return x.id===id;}); if(v && catDe[v.edificacaoId]) cs[catDe[v.edificacaoId]] = 1; }); var ks = Object.keys(cs); return ks.length===1 && NOMES_CAT[ks[0]] ? NOMES_CAT[ks[0]] : 'Variadas'; };
   criadas.forEach(function(rt, i){
     var bs = []; (rt.vistorias||[]).forEach(function(id){ var v = db.vistorias.find(function(x){return x.id===id;}); var e = v && db.edificacoes.find(function(y){return y.id===v.edificacaoId;}); var b = e && (e.bairro||''); if(b && bs.indexOf(b)<0) bs.push(b); });
     rt.nome = 'Sugestão '+mm+'/'+sugAno+' · '+rotuloCat(rt)+' · Presencial '+String.fromCharCode(65+Math.floor(i/3))+((i%3)+1)+(bs.length ? ' · '+bs.slice(0,2).join(' e ') : '');
