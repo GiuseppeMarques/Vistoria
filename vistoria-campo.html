@@ -929,7 +929,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v148</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v149</div>
   </header>
 
   <main>
@@ -997,6 +997,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="traj-box"><div class="v" id="tPts">0</div><div class="l">por perto</div></div>
       </div>
 
+      <label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub);margin:0 2px 8px"><input type="checkbox" id="chkTelaAcesa" onchange="setTelaAcesa(this.checked)"> 🔆 Manter a tela acesa durante a gravação (evita falha no trajeto)</label>
       <div class="traj-status">
         <div class="dot" id="tDot"></div>
         <span id="tStatusTxt">Nenhuma trajetória ativa</span>
@@ -4337,7 +4338,7 @@ function compactarFotosAoAbrir(){
     });
   }catch(_){}
 }
-window.addEventListener('load', function(){ setTimeout(compactarFotosAoAbrir, 2000); });
+window.addEventListener('load', function(){ setTimeout(compactarFotosAoAbrir, 2000); var c = document.getElementById('chkTelaAcesa'); if(c) c.checked = telaAcesaLigada(); });
 
 function novoId(prefixo){
   return prefixo+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
@@ -4420,7 +4421,21 @@ function iniciarTrajetoria(rotaId, nomeAuto){
 }
 
 document.addEventListener('visibilitychange', function(){ if(traj && traj.status==='ativa') traj.cortarProximo = true; });
+// Mantém a tela acesa enquanto a trajetória grava (com a tela apagada o GPS do navegador para)
+var telaLock = null, TELA_KEY = 'vistoria_campo_tela_acesa';
+function telaAcesaLigada(){ try{ return localStorage.getItem(TELA_KEY)!=='0'; }catch(_){ return true; } }
+function manterTelaAcesa(){
+  if(!telaAcesaLigada() || !navigator.wakeLock || telaLock) return;
+  navigator.wakeLock.request('screen').then(function(l){
+    telaLock = l; l.addEventListener('release', function(){ telaLock = null; });
+  }).catch(function(){});
+}
+function soltarTela(){ try{ if(telaLock){ telaLock.release(); telaLock = null; } }catch(_){} }
+function setTelaAcesa(v){ try{ localStorage.setItem(TELA_KEY, v?'1':'0'); }catch(_){} if(v && traj && traj.status==='ativa') manterTelaAcesa(); else soltarTela(); }
+// ao voltar para o app o navegador solta o bloqueio: pede de novo
+document.addEventListener('visibilitychange', function(){ if(!document.hidden && traj && traj.status==='ativa') manterTelaAcesa(); });
 function iniciarWatch(){
+  manterTelaAcesa();
   watchId = navigator.geolocation.watchPosition(onGPS, onGPSErro, {
     enableHighAccuracy:true, maximumAge:2000, timeout:15000
   });
@@ -5373,6 +5388,7 @@ function pausarTrajetoria(){
   traj.status='pausada';
   pausaIniciada = new Date().toISOString();
   if(watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  soltarTela();
   persistirTrajAtiva();
   renderTrajUI();
 }
@@ -5392,6 +5408,7 @@ function finalizarTrajetoria(semConfirmar){
   if(semConfirmar!==true && !confirm('Finalizar esta trajetória? Você poderá consultá-la no histórico.')) return;
 
   if(watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; }
+  soltarTela();
   pararTimer();
 
   traj.horaFim = new Date().toISOString();
