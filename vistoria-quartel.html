@@ -195,7 +195,7 @@
 <div id="app">
   <aside>
     <div class="brand">Vistoria Quartel<div class="sub">Cadastro · Planejamento · Administração</div>
-      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v214</div>
+      <div style="margin-top:8px;display:inline-block;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v215</div>
     </div>
     <button data-v="edif" onclick="navTo('edif')"><span class="ic">🏢</span>Edificações</button>
     <button data-v="vist" onclick="navTo('vist')"><span class="ic">🗄️</span>Histórico</button>
@@ -5815,6 +5815,22 @@ function renderExecucaoQuartel(){
 // ════════════════════════════════════════
 // ROTAS — planejamento e otimização (Fase 10)
 // ════════════════════════════════════════
+// Divide a trajetória em trechos contínuos: um salto longo no tempo e no espaço (tela apagada, GPS parado)
+// não é percurso real e não pode virar linha reta no mapa nem "rua" na navegação.
+var TRAJ_GAP_S = 30, TRAJ_GAP_M = 60;
+function trajSegmentos(pts){
+  var segs = [], cur = [];
+  (pts||[]).forEach(function(p, i){
+    if(i>0){
+      var a = pts[i-1], dt = (Date.parse(p.timestamp) - Date.parse(a.timestamp))/1000, d = haversineKm(a.lat,a.lng,p.lat,p.lng)*1000;
+      if(p.quebra || (dt>TRAJ_GAP_S && d>TRAJ_GAP_M)){ if(cur.length) segs.push(cur); cur = []; }
+    }
+    cur.push(p);
+  });
+  if(cur.length) segs.push(cur);
+  return segs.filter(function(s){ return s.length>=2; });
+}
+
 function haversineKm(lat1,lng1,lat2,lng2){
   var R=6371;
   var dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
@@ -9399,9 +9415,8 @@ function renderQMapaConteudo(){
 
   (db.trajetorias||[]).forEach(function(t){
     if(!t.pontosGPS || t.pontosGPS.length<2) return;
-    var ll = t.pontosGPS.map(function(p){ return [p.lat,p.lng]; });
     var info = '<b>'+escHtmlCampo(t.nome||'Trajeto')+'</b><br>'+(t.horaInicio?new Date(t.horaInicio).toLocaleDateString('pt-BR')+' · ':'')+(t.distanciaKm!=null?Number(t.distanciaKm).toFixed(2)+' km':'');
-    L.polyline(ll, {color:'#0A84FF', weight:4, opacity:.85}).addTo(qlyTrajs).bindTooltip(info, {sticky:true}).bindPopup(info);
+    trajSegmentos(t.pontosGPS).forEach(function(sg){ L.polyline(sg.map(function(p){ return [p.lat,p.lng]; }), {color:'#0A84FF', weight:4, opacity:.85}).addTo(qlyTrajs).bindTooltip(info, {sticky:true}).bindPopup(info); });
   });
 }
 

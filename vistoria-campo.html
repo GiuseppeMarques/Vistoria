@@ -929,7 +929,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <header>
     <h1 id="hdrTitle">Trajetória</h1>
     <div class="sub" id="hdrSub">Vistoria Campo</div>
-    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v147</div>
+    <div style="position:absolute;top:10px;right:14px;font-size:10px;color:var(--sub);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:8px">v148</div>
   </header>
 
   <main>
@@ -4359,6 +4359,22 @@ function haversineKm(lat1,lng1,lat2,lng2){
   return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 }
 
+// Divide a trajetória em trechos contínuos: um salto longo no tempo e no espaço (tela apagada, GPS parado)
+// não é percurso real e não pode virar linha reta no mapa nem "rua" na navegação.
+var TRAJ_GAP_S = 30, TRAJ_GAP_M = 60;
+function trajSegmentos(pts){
+  var segs = [], cur = [];
+  (pts||[]).forEach(function(p, i){
+    if(i>0){
+      var a = pts[i-1], dt = (Date.parse(p.timestamp) - Date.parse(a.timestamp))/1000, d = haversineKm(a.lat,a.lng,p.lat,p.lng)*1000;
+      if(p.quebra || (dt>TRAJ_GAP_S && d>TRAJ_GAP_M)){ if(cur.length) segs.push(cur); cur = []; }
+    }
+    cur.push(p);
+  });
+  if(cur.length) segs.push(cur);
+  return segs.filter(function(s){ return s.length>=2; });
+}
+
 function fmtTempo(ms){
   var s=Math.floor(ms/1000);
   var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
@@ -4403,6 +4419,7 @@ function iniciarTrajetoria(rotaId, nomeAuto){
   renderTrajUI();
 }
 
+document.addEventListener('visibilitychange', function(){ if(traj && traj.status==='ativa') traj.cortarProximo = true; });
 function iniciarWatch(){
   watchId = navigator.geolocation.watchPosition(onGPS, onGPSErro, {
     enableHighAccuracy:true, maximumAge:2000, timeout:15000
@@ -4424,13 +4441,19 @@ function onGPS(pos){
 
   atualizarRadar(lat, lng);
 
-  var ultimo = traj.pontosGPS[traj.pontosGPS.length-1];
+  var ultimo = traj.pontosGPS[traj.pontosGPS.length-1], quebra = false;
   if(ultimo){
     var dKm = haversineKm(ultimo.lat, ultimo.lng, lat, lng);
     if(dKm*1000 < DIST_MIN_M) return; // parado — não acumula
-    traj.distanciaKm += dKm;
+    var dtS = (Date.now() - Date.parse(ultimo.timestamp))/1000;
+    // tela apagada / GPS sem sinal: o salto até aqui não é percurso, então não soma distância e abre novo trecho
+    quebra = (dtS > TRAJ_GAP_S && dKm*1000 > TRAJ_GAP_M) || (traj.cortarProximo && dKm*1000 > 30);
+    if(!quebra) traj.distanciaKm += dKm;
   }
-  traj.pontosGPS.push({lat:lat, lng:lng, acc:acc, timestamp:new Date().toISOString()});
+  traj.cortarProximo = false;
+  var pt = {lat:lat, lng:lng, acc:acc, timestamp:new Date().toISOString()};
+  if(quebra) pt.quebra = true;
+  traj.pontosGPS.push(pt);
   persistirTrajAtiva();
   renderTrajUI();
   renderMapLive();
@@ -6800,8 +6823,7 @@ function renderMapLive(){
   if(!map) return;
   lyrTrajAtual.clearLayers();
   if(traj && traj.pontosGPS.length>1){
-    var latlngs = traj.pontosGPS.map(function(p){return [p.lat,p.lng];});
-    L.polyline(latlngs, {color:'#E0393F', weight:4, opacity:.9}).addTo(lyrTrajAtual);
+    trajSegmentos(traj.pontosGPS).forEach(function(sg){ L.polyline(sg.map(function(p){return [p.lat,p.lng];}), {color:'#E0393F', weight:4, opacity:.9}).addTo(lyrTrajAtual); });
   }
 }
 
@@ -6810,9 +6832,11 @@ function renderMapTrajAnteriores(){
   var db = loadDB();
   (db.trajetorias||[]).forEach(function(t){
     if(t.pontosGPS.length<2) return;
-    var latlngs = t.pontosGPS.map(function(p){return [p.lat,p.lng];});
-    if(t.id===trajDestacadaId) L.polyline(latlngs, {color:'#E0393F', weight:5, opacity:.95}).addTo(lyrTrajAnt).bindTooltip(t.nome||'Trajeto', {sticky:true});
-    else L.polyline(latlngs, {color:'#8E8E93', weight:3, opacity:.6, dashArray:'4,6'}).addTo(lyrTrajAnt).bindTooltip((t.nome||'Trajeto')+' · '+new Date(t.horaInicio).toLocaleDateString('pt-BR'), {sticky:true});
+    trajSegmentos(t.pontosGPS).forEach(function(sg){
+      var latlngs = sg.map(function(p){return [p.lat,p.lng];});
+      if(t.id===trajDestacadaId) L.polyline(latlngs, {color:'#E0393F', weight:5, opacity:.95}).addTo(lyrTrajAnt).bindTooltip(t.nome||'Trajeto', {sticky:true});
+      else L.polyline(latlngs, {color:'#8E8E93', weight:3, opacity:.6, dashArray:'4,6'}).addTo(lyrTrajAnt).bindTooltip((t.nome||'Trajeto')+' · '+new Date(t.horaInicio).toLocaleDateString('pt-BR'), {sticky:true});
+    });
   });
 }
 
@@ -7897,14 +7921,14 @@ function navPolilinhas(){
   if(typeof traj!=='undefined' && traj && traj.pontosGPS && traj.pontosGPS.length) lista.push(traj);
   lista.forEach(function(t){
     var p = t.pontosGPS || []; if(p.length < 5) return;
-    var vs = [];
-    for(var i=1;i<p.length;i++){
-      var dt = (Date.parse(p[i].timestamp) - Date.parse(p[i-1].timestamp))/1000;
-      if(dt>0 && dt<120) vs.push(haversineKm(p[i-1].lat,p[i-1].lng,p[i].lat,p[i].lng)*1000/dt);
-    }
+    var segs = trajSegmentos(p), vs = [];
+    segs.forEach(function(sg){ for(var i=1;i<sg.length;i++){
+      var dt = (Date.parse(sg[i].timestamp) - Date.parse(sg[i-1].timestamp))/1000;
+      if(dt>0 && dt<120) vs.push(haversineKm(sg[i-1].lat,sg[i-1].lng,sg[i].lat,sg[i].lng)*1000/dt);
+    } });
     vs.sort(function(a,b){return a-b;});
     if(vs.length>=4 && vs[Math.floor(vs.length/2)] < 3) return; // trajeto a pé não vale como rua de carro
-    out.push(p.map(function(q){ return [q.lat,q.lng]; }));
+    segs.forEach(function(sg){ if(sg.length>=2) out.push(sg.map(function(q){ return [q.lat,q.lng]; })); });
   });
   (db.edificacoes||[]).forEach(function(e){
     if(e.vias && e.vias.length && e.lat && e.lng) out.push(e.vias.concat([[e.lat,e.lng]]));
