@@ -1,6 +1,19 @@
-const CACHE_NAME = 'eventos-quartel-v25';
+const CACHE_NAME = 'eventos-quartel-v26';
 const PREFIXO = 'eventos-quartel-';           // só mexe nos caches deste app
 const PAGINA = './eventos-quartel.html';
+
+// Bibliotecas de fora que a página usa (mapa etc.), guardadas junto para funcionar sem internet.
+const LIBS = [
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+];
+function guardarLibs(){
+  return caches.open(CACHE_NAME).then(function(c){
+    return Promise.all(LIBS.map(function(u){
+      return fetch(u, {mode:'cors'}).then(function(r){ if(r.ok) return c.put(u, r); }).catch(function(){});
+    }));
+  });
+}
 
 // Só troca de versão depois de guardar a página nova; se o sinal cair no meio, a versão antiga continua valendo.
 self.addEventListener('install', function(e){
@@ -8,7 +21,7 @@ self.addEventListener('install', function(e){
     fetch(PAGINA, {cache:'no-cache'}).then(function(resp){
       if(!resp || resp.status!==200) throw new Error('página não baixou');
       return caches.open(CACHE_NAME).then(function(c){ return c.put(PAGINA, resp); });
-    }).then(function(){ return self.skipWaiting(); })
+    }).then(guardarLibs).then(function(){ return self.skipWaiting(); })
   );
 });
 
