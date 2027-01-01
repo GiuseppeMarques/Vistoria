@@ -66,7 +66,7 @@ nav button.on{color:#fff;border-bottom-color:#ffb43a;font-weight:600}
 <body>
 <header>
 <svg viewBox="0 0 64 64" id="logo"><path d="M32 3 7 12v18c0 15 10 26 25 31 15-5 25-16 25-31V12Z" fill="#fff"/><path d="M32 8 12 15v15c0 12 8 21 20 26 12-5 20-14 20-26V15Z" fill="#8f1d1d"/><path d="M33 17c1 6-5 8-5 15 0 4 2 7 5 8-1-3 0-5 3-7 0 3 2 4 2 7 3-2 4-5 4-8 0-7-6-9-9-15Z" fill="#ffb43a"/><rect x="20" y="42" width="24" height="3" rx="1.5" fill="#fff"/><rect x="20" y="47" width="16" height="3" rx="1.5" fill="#fff"/></svg>
-<div><h1>Preventivos exigidos · CBMSC</h1><small>IN 1 Parte 2 (2024) · versão 12 · conferida · estimativa para conferência</small></div>
+<div><h1>Preventivos exigidos · CBMSC</h1><small>IN 1 Parte 2 (2024) · versão 12.1 · conferida · estimativa para conferência</small></div>
 </header>
 <nav><button data-t="calc" class="on">Cálculo</button><button data-t="enq">Enquadramento (mista, secundária, subsidiária)</button><button data-t="ris">Subsolos e riscos específicos</button><button data-t="sal">Salvas</button><button data-t="glo">Glossário</button><button data-t="man">Manual</button></nav>
 <main class="tab on" id="t-calc">
@@ -116,7 +116,7 @@ nav button.on{color:#fff;border-bottom-color:#ffb43a;font-weight:600}
 <div id="impbox" style="position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:21;padding:16px"><div class="box" style="background:#fff;border-radius:12px;max-width:560px;width:100%;padding:18px"><h3 style="margin:0 0 8px">Importar dados da edificação</h3><p class="hint">Cole a mensagem que o solicitante enviou pelo formulário "Dados da edificação" da triagem.</p><textarea id="imptxt" style="width:100%;height:220px;font-size:14px"></textarea><div class="btns"><button class="btn" id="impok">Importar</button><button class="btn sec" id="impx">Cancelar</button></div></div></div>
 <main class="tab" id="t-man" style="grid-template-columns:1fr"><section class="card"><div class="man">
 <h2>Manual do app Preventivos CBMSC</h2>
-<p class="rf">Versão 12 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: INs do CBMSC vigentes (2024)</p>
+<p class="rf">Versão 12.1 · GBM Alfredo Wagner (5º/1º/2ª/10º BBM) · base: INs do CBMSC vigentes (2024)</p>
 
 <h3>1. Finalidade</h3>
 <p>O app estima quais sistemas e medidas de segurança contra incêndio (preventivos) uma edificação precisa, com base na IN 1 Parte 2 (Anexo B) e nas INs de cada sistema. Mostra também as isenções possíveis, o dimensionamento básico, os documentos que o responsável técnico (RT) apresenta em cada fase e a periodicidade dos laudos no funcionamento. O resultado é uma estimativa para conferência: não substitui a análise do PPCI nem o dimensionamento feito pelo RT.</p>
@@ -1331,6 +1331,8 @@ OCS=[newOc('pred')];drawOcs();dimForm();riscosRender();initImp();initSalvas();
 const c=document.createElement('canvas');c.width=c.height=512;const im=new Image();im.onload=()=>{const x=c.getContext('2d');x.fillStyle='#8f1d1d';x.fillRect(0,0,512,512);x.drawImage(im,56,56,400,400);window._png=c.toDataURL()};im.src=uri;
 const man={name:'Preventivos CBMSC',short_name:'Preventivos',start_url:location.href,display:'standalone',background_color:'#f4f1ee',theme_color:'#8f1d1d',icons:[{src:uri,sizes:'192x192',type:'image/svg+xml',purpose:'any maskable'},{src:uri,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
 const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l)})();
+// Guarda o app para abrir sem internet, sem mexer nos outros apps
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw-preventivos.js',{scope:location.pathname}).catch(function(){}); }
 </script>
 </body>
 </html>

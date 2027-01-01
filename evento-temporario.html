@@ -210,7 +210,7 @@ footer.credit{padding:20px 26px;font-size:11px;color:var(--gray);}
 <body>
 <header>
   <div>
-    <h1>Evento Temporário — CBMSC</h1>
+    <h1>Evento Temporário — CBMSC <small id="versao" style="font-size:.6em;opacity:.8">v2</small></h1>
     <div class="sub">Classificação de porte e checklist de documentos — IN 24/CBMSC e normas correlatas</div>
   </div>
   <div class="toolbar">
@@ -1727,9 +1727,9 @@ function alternarEntregue(k){
 
 /* ===================== PDF (salvar ou compartilhar) =====================
    Monta um documento com as partes pedidas (checklist, texto padrão, anexo) e gera o PDF com a
-   biblioteca html2pdf, carregada só na hora (precisa de internet na primeira vez). Compartilhar usa
+   biblioteca html2pdf, carregada só na hora; a cópia fica guardada com o app e funciona sem internet. Compartilhar usa
    o menu do celular/computador (WhatsApp, e-mail, Drive); onde não houver, o PDF é baixado. */
-var PDF_LIBS = ['https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js',
+var PDF_LIBS = ['html2pdf-0.10.1.min.js', 'https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js',
                 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'];
 var pdfLibPromise = null;
 function carregarPdfLib(){
@@ -2717,6 +2717,8 @@ document.getElementById('waImportar').addEventListener('click', function(){
 toggleDetails();
 recalc();
 refreshSavedList();
+// Guarda o app para abrir sem internet, sem mexer nos outros apps
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw-evento-temporario.js',{scope:location.pathname}).catch(function(){}); }
 </script>
 </body>
 </html>
